@@ -32,7 +32,7 @@ const cfg: NewPageConfig = {
   areas: {
     title: "Sculptra treatment areas in London",
     intro:
-      "At YourHealthFirst we use Sculptra for the cheeks and mid face, the temples, the jawline and chin, and the lower face, as well as for creases, folds and skin laxity. Book a consultation to talk through which areas are right for you. We are at 2 Wimpole Street in Marylebone, in the Harley Street medical district of central London, a few minutes' walk from Oxford Circus and Bond Street.",
+      "At YourHealthFirst we offer Sculptra London treatment for the cheeks and mid face, the temples, the jawline and chin, and the lower face, as well as for creases, folds and skin laxity. Book a consultation to talk through which areas are right for you. We are at 2 Wimpole Street in Marylebone, in the Harley Street medical district of central London, a few minutes' walk from Oxford Circus and Bond Street.",
     cards: [
       {
         icon: "cheek",
@@ -95,7 +95,7 @@ const cfg: NewPageConfig = {
   },
   prices: {
     title: "Sculptra — price list in London",
-    intro: `Sculptra is priced per session. Most patients need 2 to 3 sessions, about 6 weeks apart.${saving}`,
+    intro: `Our Sculptra London prices are per session. Most patients need 2 to 3 sessions, about 6 weeks apart.${saving}`,
     cards: [
       { title: "One session", icon: "bolt", accent: 1, rows: [{ l: "1 session", p: one }], note: "Each session takes about 30 to 45 minutes." },
       { title: "Package of 2 sessions", icon: "layers", accent: 2, rows: [{ l: "2 sessions (package)", p: two }], note: saving.trim() || undefined },
@@ -177,7 +177,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "Can I see Sculptra before and after photos?",
-      answer: `Yes. Our gallery shows real before and after results from patients treated with Sculptra at YourHealthFirst Clinic in London. Sculptra works gradually, so results build over 3 to 6 months, and every face is different, so your own results will vary. At YourHealthFirst we will explain what is realistic for you at your consultation.`,
+      answer: `Yes. Our gallery shows real before and after results from patients who had Sculptra London treatment at YourHealthFirst Clinic. Sculptra works gradually, so results build over 3 to 6 months, and every face is different, so your own results will vary. At YourHealthFirst we will explain what is realistic for you at your consultation.`,
     },
     {
       question: "Which areas of the face can Sculptra treat?",
@@ -201,7 +201,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "Where can I have Sculptra in London? Is there a clinic near me?",
-      answer: "At YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
+      answer: "For Sculptra London treatment, visit YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
     },
     {
       question: "Can I travel to you for Sculptra from outside London?",
