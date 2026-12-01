@@ -217,17 +217,13 @@ const cfg: NewPageConfig = {
       answer: "At YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
     },
     {
-      question: "Can I travel to you for PRP from outside London?",
-      answer: `Yes. Our clinic is in central London, a few minutes' walk from Oxford Circus and Bond Street stations. PRP is usually 2 to 3 treatments, 4 to 6 weeks apart, so we plan your appointments with you at your consultation.${draftNote("many people search for PRP in Surrey, Kent and Essex. Do patients travel to you, and can the treatments be planned around travel?")}`,
-    },
-    {
       question: "Who carries out the treatment?",
       answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, carries out your consultation and your treatment.${draftNote("please confirm how you want your title written")}`,
     },
   ],
   sofia: {
     stats:
-      'In Google Search Console the current page was shown 4,927 times in the last 3 months and clicked 0 times, averaging position 57 (about page six). In the UK about 3,600 people a month search for "vampire facial", 1,300 for "PRP facial" and 1,000 for "PRP under the eyes". Many searches come from outside London too, for example Surrey.',
+      'In Google Search Console the current page was shown 4,927 times in the last 3 months and clicked 0 times, averaging position 57 (about page six). In the UK about 3,600 people a month search for "vampire facial", 1,300 for "PRP facial" and 1,000 for "PRP under the eyes".',
     found: [
       "PRP, PRP treatment and PRP London, and PRP facial London",
       "Vampire facial, and PRP for the face and skin rejuvenation",
@@ -251,7 +247,6 @@ const cfg: NewPageConfig = {
       "Some people search for PRF (platelet-rich fibrin). Do you offer PRF, or only PRP?",
       "Your current page has no before and after photos. People search for PRP facial before and after about 480 times a month. Do you have patient photos (with consent) we can add?",
       'Please check the card for each area, the timeline, the steps under "How PRP treatment works", and the comparison with Profhilo and Sunekos. They are written from the text already on your page. Please correct anything that is not how you work.',
-      "Do patients travel to you from outside London (many searches come from Surrey)? Can treatments 4 to 6 weeks apart be planned around travel?",
     ],
   },
 };

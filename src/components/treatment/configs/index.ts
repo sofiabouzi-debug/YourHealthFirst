@@ -4,3 +4,4 @@ import "./cryolipolysis";
 import "./sculptra";
 import "./sclerotherapy";
 import "./emsculpt-neo";
+import "./prp-hair-loss";

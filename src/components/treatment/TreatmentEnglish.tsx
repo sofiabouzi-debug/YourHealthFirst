@@ -126,6 +126,8 @@ export default async function TreatmentEnglish(props: TemplateProps) {
   const headingVariant = Boolean(treatment.treatmentAreasHeading && treatment.treatmentAreasImage);
   const rows = treatment.introRows ?? [];
   const showLegacyBody = !rows.length || treatment.introRowsShowLegacyBody;
+  /* A short intro beside a tall sidebar leaves an empty block, so those pages stack the price and booking cards under the intro */
+  const stackedMain = !lead && !showLegacyBody && !treatment.videoId && !treatment.videoUrl;
   const care = treatment.careInstructions;
   const contra = treatment.contraindications;
   const adv = treatment.advantages;
@@ -244,13 +246,13 @@ export default async function TreatmentEnglish(props: TemplateProps) {
       {/* Main content: the existing text, the existing lists and a sidebar */}
       <section className="w-full px-5">
         <div className="mx-auto max-w-[1400px] pt-[48px] pb-[48px] lg:pt-[56px] lg:pb-[56px]">
-          <div className="flex flex-col gap-12 lg:flex-row lg:gap-16">
+          <div className={stackedMain ? "flex flex-col gap-10" : "flex flex-col gap-12 lg:flex-row lg:gap-16"}>
             <div className="flex flex-col gap-8 lg:flex-1">
               {lead ? (
                 lead
               ) : intro ? (
                 <p
-                  className="text-[18px] leading-[30px] font-medium tracking-[-0.3px] text-forest"
+                  className={`text-[18px] leading-[30px] font-medium tracking-[-0.3px] text-forest ${stackedMain ? "max-w-[1000px]" : ""}`}
                   data-sanity={getSanityAttribute(docId, "treatment", "intro")}
                 >
                   {intro}
@@ -287,7 +289,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
 
             </div>
 
-            <div className="flex flex-col gap-6 lg:w-[340px] lg:shrink-0">
+            <div className={stackedMain ? "grid grid-cols-1 gap-6 md:grid-cols-2" : "flex flex-col gap-6 lg:w-[340px] lg:shrink-0"}>
               <div className="rounded-[12px] bg-cream p-6">
                 <h3 className="font-subheading text-[14px] font-semibold tracking-[2px] text-forest uppercase">{cfg.sidebar.title}</h3>
                 <ul className="mt-3 flex flex-col">

@@ -204,10 +204,6 @@ const cfg: NewPageConfig = {
       answer: "For Sculptra London treatment, visit YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
     },
     {
-      question: "Can I travel to you for Sculptra from outside London?",
-      answer: `Yes. Our clinic is in central London, a few minutes' walk from Oxford Circus and Bond Street stations. Sculptra is usually 2 to 3 sessions about 6 weeks apart, so we plan your appointments with you at your consultation.${draftNote("many people search for Sculptra in Surrey, South London and North London. Do patients travel to you?")}`,
-    },
-    {
       question: "Who carries out the treatment?",
       answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, carries out your consultation and your treatment.${draftNote("please confirm how you want your title written")}`,
     },
@@ -239,7 +235,6 @@ const cfg: NewPageConfig = {
       "Your current page names celebrities (Bella Hadid, Demi Moore, Kendall Jenner, Ariana Grande and the Kardashians). Are you happy for this to stay on the page?",
       "Your page says no skin test is needed, and that Sculptra contains lidocaine. Are both still right for the product you use?",
       'Please check the card for each area, the timeline, the steps under "How Sculptra treatment works" and the comparison with dermal fillers and Profhilo. They are written from the text already on your page. Please correct anything that is not how you work.',
-      "Do patients travel to you from outside central London? Many searches come from Surrey, South London and North London.",
     ],
   },
 };

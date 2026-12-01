@@ -178,17 +178,13 @@ const cfg: NewPageConfig = {
       answer: "At YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
     },
     {
-      question: "Can I travel to you for Emsculpt Neo from outside London?",
-      answer: `Yes. Our clinic is in central London, a few minutes' walk from Oxford Circus and Bond Street stations. A course of 4 sessions is spaced 5 to 10 days apart, so we plan your appointments with you at your consultation.${draftNote("many people search for Emsculpt Neo in Hertfordshire, Essex and Wembley. Do patients travel to you, and can the sessions be planned around travel?")}`,
-    },
-    {
       question: "Who carries out the treatment?",
       answer: `Every treatment is carried out by fully certified, experienced practitioners, and Sofia Bouzian, Aesthetic Practitioner & Clinical Director, leads your consultation.${draftNote("please confirm who carries out the treatment, and how you want titles written")}`,
     },
   ],
   sofia: {
     stats:
-      'In Google Search Console the current page was shown 2,183 times in the last 3 months and clicked 0 times, averaging position 62 (about page six). In the UK about 1,900 people a month search for "Emsculpt Neo", and many searches are for "Emsculpt London" and "Emsculpt Neo near me", including from Hertfordshire, Essex and Wembley.',
+      'In Google Search Console the current page was shown 2,183 times in the last 3 months and clicked 0 times, averaging position 62 (about page six). In the UK about 1,900 people a month search for "Emsculpt Neo", and many searches are for "Emsculpt London" and "Emsculpt Neo near me".',
     found: [
       "Emsculpt Neo, Emsculpt and EM Sculpt",
       "Emsculpt Neo London, Harley Street and near me",
@@ -212,7 +208,6 @@ const cfg: NewPageConfig = {
       "Your page quotes clinical studies (25% more muscle volume and 30% less fat). Are you happy for these figures to stay?",
       "Who carries out the treatment: you, or other practitioners? Your page says certified practitioners carry out every treatment.",
       'Please check the card for each area, the timeline, the steps under "How Emsculpt Neo works" and the comparison with fat freezing. They are written from the text already on your page. Please correct anything that is not how you work.',
-      "Do patients travel to you from outside central London? Many searches come from Hertfordshire, Essex and Wembley.",
     ],
   },
 };

@@ -189,17 +189,13 @@ const cfg: NewPageConfig = {
       answer: "At YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
     },
     {
-      question: "Can I travel to you for sclerotherapy from outside London?",
-      answer: `Yes. Our clinic is in central London, a few minutes' walk from Oxford Circus and Bond Street stations. Most patients achieve optimal clearance in 1 to 3 sessions spaced 4 to 6 weeks apart, so we plan your appointments with you at your consultation.${draftNote("many people search for sclerotherapy in Hertfordshire and North London. Do patients travel to you?")}`,
-    },
-    {
       question: "Who carries out the treatment?",
       answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, carries out your consultation and your treatment. Sofia is a member of the British Association of Sclerotherapists.${draftNote("please confirm how you want your title written")}`,
     },
   ],
   sofia: {
     stats:
-      'In Google Search Console the current page was shown 3,105 times in the last 3 months and clicked 3 times, averaging position 67 (about page seven). In the UK about 5,400 people a month search for "sclerotherapy", 2,400 for "spider vein treatment" and 1,000 for "thread veins face". Many searches come from outside London too, for example Hertfordshire.',
+      'In Google Search Console the current page was shown 3,105 times in the last 3 months and clicked 3 times, averaging position 67 (about page seven). In the UK about 5,400 people a month search for "sclerotherapy", 2,400 for "spider vein treatment" and 1,000 for "thread veins face".',
     found: [
       "Sclerotherapy, sclerotherapy London and sclerotherapy cost",
       "Spider vein removal and spider vein treatment, on the legs",
@@ -226,7 +222,6 @@ const cfg: NewPageConfig = {
       "Your page says normally around 80% disappearance is expected. Are you happy for this to stay on the page?",
       "The gallery has 4 photos. Do you have more (with consent) we can add?",
       'Please check the card for each type of vein, the timeline, the steps under "How sclerotherapy works" and the comparison of microsclerotherapy and foam sclerotherapy. They are written from the text already on your page. Please correct anything that is not how you work.',
-      "Do patients travel to you from outside central London? Many searches come from Hertfordshire.",
     ],
   },
 };

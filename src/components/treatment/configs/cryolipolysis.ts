@@ -200,10 +200,6 @@ const cfg: NewPageConfig = {
       answer: "At YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
     },
     {
-      question: "Can I travel to you for fat freezing from outside London?",
-      answer: `Yes. Our clinic is in central London, a few minutes' walk from Oxford Circus and Bond Street stations, and many people have their fat freezing in a single session per area, so we plan your appointment with you at your consultation.${draftNote("many people search for fat freezing outside central London (for example Wembley). Do patients travel to you?")}`,
-    },
-    {
       question: "Who carries out the treatment?",
       answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, carries out your consultation and your treatment. Sofia has worked with cryolipolysis since its early days at one of Harley Street's pioneering clinics, and has successfully treated thousands of patients.${draftNote("please confirm how you want your title written")}`,
     },
@@ -234,7 +230,6 @@ const cfg: NewPageConfig = {
       "Your page says fat cells are reduced by typically 20 to 25% per session. Are you happy for this to stay on the page?",
       "The gallery has 19 photos. We show the first 6 on the page, with a link to all of them. Do you want a different selection?",
       'Please check the card for each area, the timeline, the steps under "How fat freezing works" and the comparison with Emsculpt Neo. They are written from the text already on your page. Please correct anything that is not how you work.',
-      "Do patients travel to you from outside central London? Many searches come from places such as Wembley.",
     ],
   },
 };
