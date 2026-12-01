@@ -271,10 +271,6 @@ export default async function SunekosEnglish(props: Props) {
         "For Sunekos London treatment, visit YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
     },
     {
-      question: "Can I travel to you for Sunekos from outside London?",
-      answer: `Yes. Our clinic is in central London, a few minutes' walk from Oxford Circus and Bond Street stations. A standard Sunekos course is 4 sessions spaced 7 to 10 days apart, so we plan your appointments with you at your consultation.${draftNote("many people search for Sunekos in Surrey, Kent, Essex, Hertfordshire and Scotland. Do patients travel to you, and can the sessions be planned around travel?")}`,
-    },
-    {
       question: "Who carries out the treatment?",
       answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, carries out your consultation and your treatment.${draftNote("please confirm how you want your title written")}`,
     },
@@ -1073,7 +1069,7 @@ export default async function SunekosEnglish(props: Props) {
                 Why this page should work better in Google
               </h2>
               <p className="mt-4 text-[15px] leading-[24px] text-body-text">
-                In Google Search Console the current page was shown 3,941 times in the last 3 months and clicked 0 times, averaging position 64 (about page six or seven). Many searches come from outside London too, for example Surrey, Essex, Hertfordshire and Glasgow. In the UK about 3,600 people a month search for Sunekos and another 3,600 search for &ldquo;Sune Kos&rdquo;, and about 1,600 a month search for Sunekos before and after photos. The new page keeps every word of the current page and adds what people look for before they book.
+                In Google Search Console the current page was shown 3,941 times in the last 3 months and clicked 0 times, averaging position 64 (about page six or seven). In the UK about 3,600 people a month search for Sunekos and another 3,600 search for &ldquo;Sune Kos&rdquo;, and about 1,600 a month search for Sunekos before and after photos. The new page keeps every word of the current page and adds what people look for before they book.
               </p>
               <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div>
@@ -1126,7 +1122,6 @@ export default async function SunekosEnglish(props: Props) {
                   "The gallery photos have older clinic branding baked into the pictures (\"Health & Skin Clinic\"). Do you want us to replace them with updated versions?",
                   "The consultation is shown as £50, free of charge if you go ahead with treatment, as on your price list. Is this right for Sunekos?",
                   "Many people search for \"Sunekos body\" and \"Sunekos body protocol\", and \"where is Sunekos injected\". How do you place Sunekos on the face, under the eyes and on the body, and which body areas do you treat?",
-                  "Do patients travel to you from outside London (many searches come from Surrey, Essex, Hertfordshire and Scotland)? Can the 4 sessions be planned around travel?",
                 ].map((q, i) => (
                   <li key={q} className="flex gap-4 border-t border-[#d9a400]/40 pt-3 text-[15px] leading-[23px] text-body-text">
                     <span className="w-6 shrink-0 font-semibold text-forest">{i + 1}.</span>
