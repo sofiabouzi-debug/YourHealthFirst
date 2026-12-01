@@ -12,6 +12,10 @@ import { SCLEROTHERAPY_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/quer
 import { getSanityAttribute } from "@/sanity/lib/dataAttribute";
 import { urlFor } from "@/sanity/lib/image";
 import { seoMeta } from "@/data/seoMeta";
+import TreatmentEnglish from "@/components/treatment/TreatmentEnglish";
+import { getNewPageConfig } from "@/components/treatment/registry";
+import { SclerotherapyHowItWorks, SclerotherapyMore } from "@/components/treatment/SclerotherapyExtras";
+import "@/components/treatment/configs";
 
 export async function generateMetadata({
   params,
@@ -303,6 +307,138 @@ export default async function SclerotherapyPage({
     { icon: "sock", title: t("tip3Title"), description: t("tip3Desc") },
     { icon: "ban", title: t("tip4Title"), description: t("tip4Desc") },
   ];
+
+  // English: the new design. It is built from this page's own text (translations and content editor), so
+  // every word of the current page is kept, and new content is added around it. Other languages and the
+  // live site (until the page is approved) keep the current design below.
+  const newPageConfig = isEn ? getNewPageConfig("sclerotherapy") : null;
+  if (newPageConfig) {
+    const stripColon = (x: string) => x.replace(/:\s*$/, "");
+    const lead = (
+      <div className="flow-root">
+        <div className="relative float-right mb-4 ml-6 w-[170px] overflow-hidden rounded-[14px] border border-black/8 shadow-md sm:w-[230px]" style={{ aspectRatio: "1126/1397" }}>
+          <Image src={introImageSrc} alt="Sclerotherapy injection being carried out on a leg with spider veins" fill sizes="230px" className="object-cover" />
+        </div>
+        <h2 className="mb-4 font-display text-[26px] leading-[32px] font-bold tracking-[-0.5px] text-forest uppercase lg:text-[30px] lg:leading-[36px]">{whatIsHeading}</h2>
+        <p className="mb-5 text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{whatIsP1}</p>
+        <p className="mb-5 text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{whatIsP2}</p>
+        <ul className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {facts.map((fact) => (
+            <li key={fact} className="flex items-center gap-3 rounded-[10px] border border-tan/25 bg-cream px-4 py-3">
+              <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-tan" />
+              <span className="text-[14px] font-medium leading-[20px] text-forest">{fact}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{t("journeysNote")}</p>
+      </div>
+    );
+    const synthetic = {
+      ...treatment,
+      body: [] as string[],
+      benefits: [] as string[],
+      suitableFor: [] as string[],
+      diagramImage: undefined,
+      careInstructions: undefined,
+      gallery: undefined,
+      introRows: [
+        {
+          image: { src: practitionerImageSrc, alt: "Sclerotherapy consultation and injection in the clinic treatment room" },
+          imageAspect: "906/1259",
+          imageMaxWidth: 300,
+          imageSide: "right" as const,
+          heading: whatToExpectHeading,
+          body: [whatToExpectP],
+        },
+        {
+          heading: techniquesHeading,
+          body: [techniquesP],
+          items: [
+            { title: stripColon(techniqueLiquidTitle), description: techniqueLiquidDesc },
+            { title: stripColon(techniqueFoamTitle), description: techniqueFoamDesc },
+          ],
+        },
+      ],
+      premiumFeatures: {
+        eyebrow: benefitsBadge,
+        main: t("whyChoosePrefix"),
+        accent: t("whyChooseHighlight"),
+        subtitle: benefitsSubtitle,
+        items: [
+          { icon: "target", title: t("benefit1Title"), description: `${t("benefit1Desc")}.` },
+          { icon: "clock", title: t("benefit2Title"), description: `${t("benefit2Desc")}.` },
+          { icon: "shield", title: t("benefit3Title"), description: `${t("benefit3Desc")}.` },
+          { icon: "sparkle", title: t("benefit4Title"), description: `${t("benefit4Desc")}.` },
+        ],
+      },
+    };
+    const cfg = {
+      ...newPageConfig,
+      moments: {
+        title: afterTreatmentHeading,
+        intro: "",
+        items: [
+          { when: t("timelineImmediately"), icon: "drop" as const, text: t("timelineImmediatelyP") },
+          { when: t("timelineFirstDays"), icon: "clock" as const, text: t("timelineFirstDaysP") },
+          { when: t("timelineAfter4Weeks"), icon: "sparkle" as const, text: t("timelineAfter4WeeksP") },
+          { when: t("timeline2to6Months"), icon: "calendar" as const, text: t("timeline2to6MonthsP") },
+        ],
+      },
+    };
+    return (
+      <TreatmentEnglish
+        locale={locale}
+        docId={docId}
+        slug="sclerotherapy"
+        treatment={synthetic}
+        title={heroTitle}
+        tagline={heroTagline}
+        intro=""
+        body={[]}
+        benefits={[]}
+        suitableFor={[]}
+        faqs={pageFaqs}
+        priceFrom={treatment.priceFrom}
+        category={treatment.category}
+        related={[]}
+        sanitySettings={sanitySettings}
+        cfg={cfg}
+        lead={lead}
+        faqsEyebrow={t("faqsHeading")}
+        contact={{
+          weekdays: t("openingWeekdays"),
+          saturday: t("openingSaturday"),
+          sunday: t("openingSunday"),
+          phone: t("byPhone"),
+          email: t("byEmail"),
+        }}
+        extraAfterRows={
+          <SclerotherapyHowItWorks
+            heading={howWorksHeading}
+            text={howWorksP}
+            beforeSrc={howWorksImageBeforeSrc}
+            afterSrc={howWorksImageAfterSrc}
+            beforeBadge={t("beforeBadge")}
+            afterBadge={t("afterBadge")}
+            processBadge={processBadge}
+            processHeading={processHeading}
+            processP1={processP1}
+            processP2={processP2}
+            processImage={treatmentProcessImageSrc}
+          />
+        }
+        extra={
+          <SclerotherapyMore
+            recommended={{ badge: t("whenConsiderBadge"), prefix: t("recommendedTitlePrefix"), highlight: t("recommendedTitleHighlight"), items: recommendedIf, image: considerTreatmentImageSrc }}
+            aftercare={{ badge: t("aftercareBadge"), prefix: t("aftercareTitlePrefix"), highlight: t("aftercareTitleHighlight"), items: afterProcedure, image: aftercareImageSrc }}
+            tips={{ badge: tipsBadge, heading: tipsHeading, subtitle: tipsSubtitle, items: tips, infographic: howSclerotherapyWorksInfographicSrc }}
+            gallery={{ heading: t("galleryHeading"), pairs: displayedGalleryPairs, beforeBadge: t("beforeBadge"), afterBadge: t("afterBadge"), cta: t("viewGalleryCta") }}
+            costNote={t("costNote")}
+          />
+        }
+      />
+    );
+  }
 
   return (
     <div className="flex flex-col">

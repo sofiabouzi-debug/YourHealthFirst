@@ -8,6 +8,7 @@ const advanced = priceOf("prp-face-body", /^A-PRP/i);
 const cfg: NewPageConfig = {
   status: "draft",
   emailSubject: "PRP consultation",
+  whoImage: { src: "/images/treatments/prp-face-body/who-plasma.jpg", alt: "A droplet of golden platelet-rich plasma falling onto ivory silk in a clinic treatment room" },
   facts: [
     { label: "Results", value: "Visible from 2 weeks, full collagen regeneration at 3 months, lasting up to 12–18 months", icon: "calendar" },
     { label: "Starting from", value: `${standard} (Standard PRP) / ${advanced} (A-PRP HA Cellular Matrix)`, sub: "Prices are per treatment", icon: "target" },

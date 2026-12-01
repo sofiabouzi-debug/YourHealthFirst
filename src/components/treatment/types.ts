@@ -44,6 +44,8 @@ export type NewPageConfig = {
   /** Appended to the page title in the H1, default " in London" */
   h1Suffix?: string;
   facts: { label: string; value: string; sub?: string; icon: IconName }[];
+  /** Optional picture for the "Who is it for" panel */
+  whoImage?: { src: string; alt: string };
   /** Small price list in the sidebar */
   sidebar: { title: string; rows: { label: string; value: string }[] };
   /** Extra bullet points added under the existing Suitable For list */

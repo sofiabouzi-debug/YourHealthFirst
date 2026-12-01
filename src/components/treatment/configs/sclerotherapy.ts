@@ -10,7 +10,7 @@ const cfg: NewPageConfig = {
   facts: [
     { label: "Results", value: "Visible improvement from 4 weeks, true effect at 2–3 months", icon: "calendar" },
     { label: "Starting from", value: "£350 per session (up to 4–5 veins)", icon: "target" },
-    { label: "Course", value: "2 to 4 sessions, 2 weeks apart", sub: "Normally around 80% disappearance is expected", icon: "layers" },
+    { label: "Course", value: "1 to 3 sessions, 4 to 6 weeks apart", sub: "Normally around 80% disappearance is expected", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
   sidebar: {
@@ -86,7 +86,7 @@ const cfg: NewPageConfig = {
   },
   prices: {
     title: "Sclerotherapy — price list in London",
-    intro: "Sclerotherapy is priced per session. The total cost and the number of sessions depend on the extent and number of veins treated. Most patients need 2 to 4 sessions.",
+    intro: "Sclerotherapy is priced per session. The total cost and the number of sessions depend on the extent and number of veins treated. Most patients achieve optimal clearance in 1 to 3 sessions, spaced 4 to 6 weeks apart.",
     cards: [
       { title: "One session", icon: "bolt", accent: 1, rows: [{ l: "Per session (up to 4–5 veins)", p: session }] },
       {
@@ -94,8 +94,8 @@ const cfg: NewPageConfig = {
         icon: "calendar",
         accent: 2,
         rows: [
-          { l: "Sessions advised", p: "2 to 4" },
-          { l: "Gap on the same area", p: "2 weeks" },
+          { l: "Sessions", p: "1 to 3" },
+          { l: "Spaced", p: "4 to 6 weeks apart" },
           { l: "Expected result", p: "About 80%" },
         ],
       },
@@ -120,7 +120,7 @@ const cfg: NewPageConfig = {
         rows: [
           { k: "What it does", v: "A solution is injected with a very fine needle, superficially into the vein. The lining becomes sticky, the vein is closed with compression and is gradually absorbed." },
           { k: "Good for", v: "Small varicose veins near the surface of the skin, spider veins and thread veins, sometimes called bug veins." },
-          { k: "Course", v: "2 to 4 sessions, with a two-week gap between treatments on the same area." },
+          { k: "Course", v: "The number of sessions depends on the extent and number of veins treated. Most patients achieve optimal clearance in 1 to 3 sessions." },
         ],
       },
       {
@@ -135,7 +135,7 @@ const cfg: NewPageConfig = {
   },
   steps: {
     title: "How sclerotherapy works in London",
-    note: "Most patients need 2 to 4 sessions, with a two-week gap on the same area",
+    note: "Most patients achieve optimal clearance in 1 to 3 sessions, spaced 4 to 6 weeks apart",
     items: [
       { icon: "consult", title: "Book", text: "Email us (preferred), or call or WhatsApp. Tell us which veins you would like to look at." },
       { icon: "assess", title: "Consultation", text: "At YourHealthFirst we talk through your expectations of the cosmetic effect, review your medical history and ask you to sign a consent form that confirms you understand the procedure and its potential side effects." },
@@ -149,7 +149,7 @@ const cfg: NewPageConfig = {
   extraFaqs: [
     {
       question: "How much does sclerotherapy cost in London?",
-      answer: `At YourHealthFirst sclerotherapy is ${session} per session, for up to 4 to 5 veins. The total cost and the number of sessions depend on the extent and number of veins treated, and most patients need 2 to 4 sessions. The consultation is ${consultationLine()}. See the price table on this page or our full price list.`,
+      answer: `At YourHealthFirst sclerotherapy is ${session} per session, for up to 4 to 5 veins. The total cost and the number of sessions depend on the extent and number of veins treated, and most patients achieve optimal clearance in 1 to 3 sessions spaced 4 to 6 weeks apart. The consultation is ${consultationLine()}. See the price table on this page or our full price list.`,
     },
     {
       question: "How does spider vein removal work?",
@@ -189,7 +189,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "Can I travel to you for sclerotherapy from outside London?",
-      answer: `Yes. Our clinic is in central London, a few minutes' walk from Oxford Circus and Bond Street stations. Most patients need 2 to 4 sessions with a two-week gap on the same area, so we plan your appointments with you at your consultation.${draftNote("many people search for sclerotherapy in Hertfordshire and North London. Do patients travel to you?")}`,
+      answer: `Yes. Our clinic is in central London, a few minutes' walk from Oxford Circus and Bond Street stations. Most patients achieve optimal clearance in 1 to 3 sessions spaced 4 to 6 weeks apart, so we plan your appointments with you at your consultation.${draftNote("many people search for sclerotherapy in Hertfordshire and North London. Do patients travel to you?")}`,
     },
     {
       question: "Who carries out the treatment?",
@@ -218,6 +218,8 @@ const cfg: NewPageConfig = {
       "Is foam sclerotherapy the same price as the £350 per session (up to 4 to 5 veins), or priced differently? Do you treat varicose veins larger than \"small\" ones?",
       "About 1,000 people a month search for thread veins on the face. Do you treat facial veins with sclerotherapy, and how would you describe it?",
       "Which other areas of the body besides the legs do you treat, and at what price?",
+      "Your page says in one place to leave a two-week gap between treatments on the same area, and in your FAQ that most patients need 1 to 3 sessions spaced 4 to 6 weeks apart. Which is right? We have used the FAQ wording.",
+      "This page says you are open Monday to Friday 10am to 7pm and Saturday 12pm to 4pm. Your other treatment pages say Monday to Friday 10am to 6pm, Saturday 12pm to 4pm (doctor appointments only). Which hours are right? We have kept this page's own hours for now.",
       "Your page says compression stockings are worn for up to three days in one place and up to 3 weeks in another. Which is right?",
       "People search for laser spider vein treatment. Do you want the page to say how sclerotherapy compares with laser, or leave it out?",
       "Your page says normally around 80% disappearance is expected. Are you happy for this to stay on the page?",
