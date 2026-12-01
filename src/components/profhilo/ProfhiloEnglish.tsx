@@ -236,7 +236,7 @@ export default async function ProfhiloEnglish(props: Props) {
     },
     {
       question: "How much does Profhilo cost in London?",
-      answer: `At YourHealthFirst Profhilo for the face is ${facePrice} for one treatment and ${faceCourse} for a course of 2. Profhilo for the neck is ${neckPrice} for one treatment and ${neckCourse} for a course of 2.${Number.isFinite(courseSaving) && courseSaving > 0 ? ` A course of 2 costs £${courseSaving} less than two single treatments.` : ""} The standard protocol is 2 sessions, 4 weeks apart. The consultation is ${consultationLine}. See the price table on this page or our full price list.`,
+      answer: `Our Profhilo London prices at YourHealthFirst are as follows. Profhilo for the face is ${facePrice} for one treatment and ${faceCourse} for a course of 2. Profhilo for the neck is ${neckPrice} for one treatment and ${neckCourse} for a course of 2.${Number.isFinite(courseSaving) && courseSaving > 0 ? ` A course of 2 costs £${courseSaving} less than two single treatments.` : ""} The standard protocol is 2 sessions, 4 weeks apart. The consultation is ${consultationLine}. See the price table on this page or our full price list.`,
     },
     {
       question: "Is Profhilo a filler? What is the difference between Profhilo and dermal fillers?",
@@ -264,7 +264,7 @@ export default async function ProfhiloEnglish(props: Props) {
     },
     {
       question: "Can I see Profhilo before and after photos?",
-      answer: `Yes. Our gallery shows real before and after results from patients treated with Profhilo at YourHealthFirst Clinic in London. Profhilo improves skin quality gradually over 4 to 6 weeks, and every skin is different, so your own results will vary. At YourHealthFirst we will explain what is realistic for you at your consultation.`,
+      answer: `Yes. Our gallery shows real before and after results from patients who had Profhilo London treatment at YourHealthFirst Clinic. Profhilo improves skin quality gradually over 4 to 6 weeks, and every skin is different, so your own results will vary. At YourHealthFirst we will explain what is realistic for you at your consultation.`,
     },
     {
       question: "What does Profhilo look like after 1 week?",
@@ -281,7 +281,7 @@ export default async function ProfhiloEnglish(props: Props) {
     {
       question: "Where can I have Profhilo in London?",
       answer:
-        "At YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
+        "For Profhilo London treatment, visit YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
     },
     {
       question: "Who carries out the treatment?",
@@ -662,7 +662,7 @@ export default async function ProfhiloEnglish(props: Props) {
           <div className="max-w-[760px]">
             <SectionBars>Profhilo treatment areas in London</SectionBars>
             <p className="mt-4 text-[16px] leading-[26px] text-body-text">
-              At YourHealthFirst we offer Profhilo for the face, neck, décolleté, hands, upper arms and knees. Book a consultation to talk through which areas are right for you. We are at 2 Wimpole Street in Marylebone, in the Harley Street medical district of central London, a few minutes&apos; walk from Oxford Circus and Bond Street.
+              At YourHealthFirst we offer Profhilo London treatment for the face, neck, décolleté, hands, upper arms and knees. Book a consultation to talk through which areas are right for you. We are at 2 Wimpole Street in Marylebone, in the Harley Street medical district of central London, a few minutes&apos; walk from Oxford Circus and Bond Street.
               {SHOW_DRAFT_MARKERS ? (
                 <>
                   {" "}
