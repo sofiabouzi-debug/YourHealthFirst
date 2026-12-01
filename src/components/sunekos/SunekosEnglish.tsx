@@ -219,7 +219,7 @@ export default async function SunekosEnglish(props: Props) {
     },
     {
       question: "How much does Sunekos cost in London?",
-      answer: `At YourHealthFirst a single Sunekos treatment is ${singlePrice}. A course of 4 for the face is ${faceCourse}, and a course of 4 for the neck is ${neckCourse}.${Number.isFinite(faceSaving) && faceSaving > 0 ? ` A course of 4 for the face costs £${faceSaving} less than four single treatments.` : ""} A standard course is 4 sessions, spaced 7 to 10 days apart. The consultation is ${consultationLine}. See the price table on this page or our full price list.`,
+      answer: `Our Sunekos London prices at YourHealthFirst are as follows. A single Sunekos treatment is ${singlePrice}. A course of 4 for the face is ${faceCourse}, and a course of 4 for the neck is ${neckCourse}.${Number.isFinite(faceSaving) && faceSaving > 0 ? ` A course of 4 for the face costs £${faceSaving} less than four single treatments.` : ""} A standard course is 4 sessions, spaced 7 to 10 days apart. The consultation is ${consultationLine}. See the price table on this page or our full price list.`,
     },
     {
       question: "What is the difference between Sunekos Performa (previously Sunekos 200) and Sunekos 1200?",
@@ -247,7 +247,7 @@ export default async function SunekosEnglish(props: Props) {
     },
     {
       question: "Can I see Sunekos before and after photos?",
-      answer: `Yes. Our gallery shows real before and after results from patients treated with Sunekos at YourHealthFirst Clinic in London, including under-eye results. Every skin is different, so your own results will vary, and at YourHealthFirst we will explain what is realistic for you at your consultation.`,
+      answer: `Yes. Our gallery shows real before and after results from patients who had Sunekos London treatment at YourHealthFirst Clinic, including under-eye results. Every skin is different, so your own results will vary, and at YourHealthFirst we will explain what is realistic for you at your consultation.`,
     },
     {
       question: "What aftercare is needed after Sunekos?",
@@ -268,7 +268,7 @@ export default async function SunekosEnglish(props: Props) {
     {
       question: "Where can I have Sunekos in London? Is there a clinic near me?",
       answer:
-        "At YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
+        "For Sunekos London treatment, visit YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
     },
     {
       question: "Can I travel to you for Sunekos from outside London?",
@@ -562,7 +562,7 @@ export default async function SunekosEnglish(props: Props) {
           <div className="max-w-[760px]">
             <SectionBars>Sunekos treatment areas in London</SectionBars>
             <p className="mt-4 text-[16px] leading-[26px] text-body-text">
-              At YourHealthFirst we offer Sunekos for the eye area, face, neck, décolleté, hands and arms. Book a consultation to talk through which areas are right for you. We are at 2 Wimpole Street in Marylebone, in the Harley Street medical district of central London, a few minutes&apos; walk from Oxford Circus and Bond Street.
+              At YourHealthFirst we offer Sunekos London treatment for the eye area, face, neck, décolleté, hands and arms. Book a consultation to talk through which areas are right for you. We are at 2 Wimpole Street in Marylebone, in the Harley Street medical district of central London, a few minutes&apos; walk from Oxford Circus and Bond Street.
               {SHOW_DRAFT_MARKERS ? (
                 <>
                   {" "}
