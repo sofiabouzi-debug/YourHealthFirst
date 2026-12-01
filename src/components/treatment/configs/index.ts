@@ -3,3 +3,4 @@ import "./prp-face-body";
 import "./cryolipolysis";
 import "./sculptra";
 import "./sclerotherapy";
+import "./emsculpt-neo";

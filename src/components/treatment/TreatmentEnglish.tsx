@@ -111,6 +111,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
     : [];
 
   const iconVariant = Boolean(treatment.treatmentAreaIcons);
+  const headingVariant = Boolean(treatment.treatmentAreasHeading && treatment.treatmentAreasImage);
   const rows = treatment.introRows ?? [];
   const showLegacyBody = !rows.length || treatment.introRowsShowLegacyBody;
   const care = treatment.careInstructions;
@@ -269,13 +270,17 @@ export default async function TreatmentEnglish(props: TemplateProps) {
               ) : null}
 
               <div className="flex flex-col gap-4 rounded-[14px] border border-tan/50 bg-tan/20 p-6">
-                {iconVariant ? (
+                {iconVariant || headingVariant ? (
                   <>
-                    <span className="font-nav text-[11px] font-semibold tracking-[2px] text-tan uppercase">{t("idealCandidates")}</span>
+                    <span className="font-nav text-[11px] font-semibold tracking-[2px] text-tan uppercase">
+                      {headingVariant ? `Is ${title} Right For You?` : t("idealCandidates")}
+                    </span>
                     <h2 className="font-subheading text-[20px] leading-[26px] font-semibold tracking-[-0.8px] text-forest uppercase">{t("whoIsItFor")}</h2>
-                    <p className="text-[13px] tracking-[0.5px] text-body-text/60 uppercase">
-                      {title} {t("isIdealFor")}
-                    </p>
+                    {iconVariant ? (
+                      <p className="text-[13px] tracking-[0.5px] text-body-text/60 uppercase">
+                        {title} {t("isIdealFor")}
+                      </p>
+                    ) : null}
                   </>
                 ) : (
                   <h2 className="font-subheading text-[20px] leading-[26px] font-semibold tracking-[-0.8px] text-forest uppercase">{t("suitableFor")}</h2>
@@ -294,7 +299,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                     </li>
                   ))}
                 </ul>
-                {iconVariant ? (
+                {iconVariant || headingVariant ? (
                   <Link href="/contact-us" className="inline-flex h-12 w-fit items-center gap-2 rounded-[8px] bg-tan px-6 font-nav text-[13px] font-semibold tracking-[0.5px] text-forest uppercase transition-opacity hover:opacity-90">
                     {t("bookConsultationNow")}
                   </Link>
@@ -660,6 +665,13 @@ export default async function TreatmentEnglish(props: TemplateProps) {
               </div>
             )}
             <div className={`mt-8 grid grid-cols-1 gap-8 ${treatment.treatmentAreasImage ? "lg:grid-cols-[1.4fr_1fr]" : ""}`}>
+              <div className="flex flex-col gap-4">
+              {headingVariant ? (
+                <>
+                  <span className="font-nav text-[11px] font-semibold tracking-[2px] text-tan uppercase">Treatment Areas</span>
+                  <h3 className="font-subheading text-[19px] leading-[24px] font-semibold text-forest">Where {title} Can Be Used</h3>
+                </>
+              ) : null}
               <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {treatment.treatmentAreas.map((area, i) => {
                   const a = ACCENTS[i % ACCENTS.length];
@@ -674,6 +686,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                   );
                 })}
               </ul>
+              </div>
               {treatment.treatmentAreasImage ? (
                 <div className="relative min-h-[300px] w-full overflow-hidden rounded-[16px] border border-black/8 shadow-md">
                   <Image src={treatment.treatmentAreasImage.src} alt={treatment.treatmentAreasImage.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
