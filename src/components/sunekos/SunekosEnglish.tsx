@@ -254,13 +254,25 @@ export default async function SunekosEnglish(props: Props) {
       answer: `For 6 hours after treatment: no make-up, avoid alcohol, do not rub, massage or touch the treated area, and stay upright. For 24 hours: avoid vigorous exercise and extreme facial expressions, and have no facials for two weeks. For 2 weeks: avoid extreme heat or cold (saunas, ice, sunbeds) and laser or radiofrequency treatments in the treated area. Before treatment, avoid laser and chemical peels for 6 weeks, and ask your GP about stopping aspirin, ibuprofen, ginkgo biloba and ginseng one week before. Pain and discharge are not normal, so please call the clinic straight away if you have them. A complimentary review is booked six weeks after your final treatment.`,
     },
     {
+      question: "Is Sunekos worth it?",
+      answer: `Sunekos suits people who want better skin quality rather than more volume: firmer, more hydrated and more luminous skin, with fewer fine lines and less crepey texture. Results from a full course typically last 6 to 9 months, and a maintenance session every 3 to 6 months is recommended. Whether it is worth it for you depends on your skin and your goals, which is why we start with a consultation at YourHealthFirst and only recommend Sunekos if it is suitable for you.`,
+    },
+    {
+      question: "Where is Sunekos injected?",
+      answer: `Sunekos is injected with very fine needles across the treatment area, for example the face, the neck, the décolleté, the hands or around the eyes. At your consultation at YourHealthFirst we agree the areas with you and explain how the treatment is placed.${draftNote("please tell us how you place Sunekos (for example the technique and the number of points) for the face, under the eyes and the body")}`,
+    },
+    {
       question: "Do I need a consultation first?",
       answer: `Yes. At YourHealthFirst we take a full medical history and look at your skin before any treatment, so that we can agree whether Sunekos is right for you and which areas to treat. The consultation is ${consultationLine}.`,
     },
     {
-      question: "Where can I have Sunekos in London?",
+      question: "Where can I have Sunekos in London? Is there a clinic near me?",
       answer:
         "At YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
+    },
+    {
+      question: "Can I travel to you for Sunekos from outside London?",
+      answer: `Yes. Our clinic is in central London, a few minutes' walk from Oxford Circus and Bond Street stations. A standard Sunekos course is 4 sessions spaced 7 to 10 days apart, so we plan your appointments with you at your consultation.${draftNote("many people search for Sunekos in Surrey, Kent, Essex, Hertfordshire and Scotland. Do patients travel to you, and can the sessions be planned around travel?")}`,
     },
     {
       question: "Who carries out the treatment?",
@@ -1061,7 +1073,7 @@ export default async function SunekosEnglish(props: Props) {
                 Why this page should work better in Google
               </h2>
               <p className="mt-4 text-[15px] leading-[24px] text-body-text">
-                In Google Search Console the current English page was shown 2,060 times in the last 3 months, clicked 3 times across all languages, and averaged position 64, which is about page six or seven. In the UK about 3,600 people a month search for Sunekos and another 3,600 search for &ldquo;Sune Kos&rdquo;, and about 1,600 a month search for Sunekos before and after photos. The new page keeps every word of the current page and adds what people look for before they book.
+                In Google Search Console the current page was shown 3,941 times in the last 3 months and clicked 0 times, averaging position 64 (about page six or seven). Many searches come from outside London too, for example Surrey, Essex, Hertfordshire and Glasgow. In the UK about 3,600 people a month search for Sunekos and another 3,600 search for &ldquo;Sune Kos&rdquo;, and about 1,600 a month search for Sunekos before and after photos. The new page keeps every word of the current page and adds what people look for before they book.
               </p>
               <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div>
@@ -1113,6 +1125,8 @@ export default async function SunekosEnglish(props: Props) {
                   "Please read the card for each area, the timeline and the steps under \"How Sunekos treatment works\". They are written from the text already on your page. Please correct anything that is not how you work.",
                   "The gallery photos have older clinic branding baked into the pictures (\"Health & Skin Clinic\"). Do you want us to replace them with updated versions?",
                   "The consultation is shown as £50, free of charge if you go ahead with treatment, as on your price list. Is this right for Sunekos?",
+                  "Many people search for \"Sunekos body\" and \"Sunekos body protocol\", and \"where is Sunekos injected\". How do you place Sunekos on the face, under the eyes and on the body, and which body areas do you treat?",
+                  "Do patients travel to you from outside London (many searches come from Surrey, Essex, Hertfordshire and Scotland)? Can the 4 sessions be planned around travel?",
                 ].map((q, i) => (
                   <li key={q} className="flex gap-4 border-t border-[#d9a400]/40 pt-3 text-[15px] leading-[23px] text-body-text">
                     <span className="w-6 shrink-0 font-semibold text-forest">{i + 1}.</span>
