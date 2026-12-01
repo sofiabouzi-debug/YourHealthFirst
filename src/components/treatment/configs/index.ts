@@ -1,2 +1,3 @@
 // Each page config registers itself here. Add an import line when a new page config is created.
 import "./prp-face-body";
+import "./cryolipolysis";
