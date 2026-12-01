@@ -91,8 +91,8 @@ export default async function TreatmentEnglish(props: TemplateProps) {
 
   const EMAIL_HREF = `mailto:info@yourhealthfirst.uk?subject=${encodeURIComponent(cfg.emailSubject)}`;
 
-  const allFaqs: TreatmentFaq[] = [...faqs, ...cfg.extraFaqs];
   const stripDraft = (s: string) => s.replace(/ \[Sofia to confirm:[^\]]*\]/g, "");
+  const allFaqs: TreatmentFaq[] = [...faqs, ...cfg.extraFaqs.map((f) => (draft ? f : { ...f, answer: stripDraft(f.answer) }))];
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -110,6 +110,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
       }))
     : [];
 
+  const iconVariant = Boolean(treatment.treatmentAreaIcons);
   const rows = treatment.introRows ?? [];
   const showLegacyBody = !rows.length || treatment.introRowsShowLegacyBody;
   const care = treatment.careInstructions;
@@ -268,7 +269,17 @@ export default async function TreatmentEnglish(props: TemplateProps) {
               ) : null}
 
               <div className="flex flex-col gap-4 rounded-[14px] border border-tan/50 bg-tan/20 p-6">
-                <h2 className="font-subheading text-[20px] leading-[26px] font-semibold tracking-[-0.8px] text-forest uppercase">{t("suitableFor")}</h2>
+                {iconVariant ? (
+                  <>
+                    <span className="font-nav text-[11px] font-semibold tracking-[2px] text-tan uppercase">{t("idealCandidates")}</span>
+                    <h2 className="font-subheading text-[20px] leading-[26px] font-semibold tracking-[-0.8px] text-forest uppercase">{t("whoIsItFor")}</h2>
+                    <p className="text-[13px] tracking-[0.5px] text-body-text/60 uppercase">
+                      {title} {t("isIdealFor")}
+                    </p>
+                  </>
+                ) : (
+                  <h2 className="font-subheading text-[20px] leading-[26px] font-semibold tracking-[-0.8px] text-forest uppercase">{t("suitableFor")}</h2>
+                )}
                 <ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
                   {suitableFor.map((item) => (
                     <li key={item} className="flex items-start gap-3">
@@ -283,6 +294,11 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                     </li>
                   ))}
                 </ul>
+                {iconVariant ? (
+                  <Link href="/contact-us" className="inline-flex h-12 w-fit items-center gap-2 rounded-[8px] bg-tan px-6 font-nav text-[13px] font-semibold tracking-[0.5px] text-forest uppercase transition-opacity hover:opacity-90">
+                    {t("bookConsultationNow")}
+                  </Link>
+                ) : null}
               </div>
             </div>
 
@@ -633,7 +649,15 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                 <p className="mt-3 text-[16px] leading-[26px] text-body-text">{treatment.treatmentAreasHeading.subtitle}</p>
               </div>
             ) : (
-              <SectionBars>{t("whatAreas")}</SectionBars>
+              <div className="max-w-[760px]">
+                {iconVariant ? <span className="font-nav text-[11px] font-semibold tracking-[2px] text-tan uppercase">{t("treatmentAreas")}</span> : null}
+                <SectionBars>{t("whatAreas")}</SectionBars>
+                {iconVariant ? (
+                  <p className="mt-3 text-[15px] leading-[24px] text-body-text">
+                    {title} {t("treatmentAreasDesc")}
+                  </p>
+                ) : null}
+              </div>
             )}
             <div className={`mt-8 grid grid-cols-1 gap-8 ${treatment.treatmentAreasImage ? "lg:grid-cols-[1.4fr_1fr]" : ""}`}>
               <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -820,7 +844,9 @@ export default async function TreatmentEnglish(props: TemplateProps) {
           <div className="mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
             <div className={`grid grid-cols-1 gap-8 ${contra.image ? "lg:grid-cols-[1.2fr_0.8fr]" : ""}`}>
               <div className="rounded-[18px] border-2 bg-[#fdecea] p-7" style={{ borderColor: "#c0392b" }}>
-                <h2 className="font-subheading text-[22px] leading-[28px] font-semibold text-[#9b2620]">{contra.title}</h2>
+                <span className="font-nav text-[11px] font-semibold tracking-[2px] text-[#9b2620] uppercase">{t("importantInformation")}</span>
+                <h2 className="mt-2 font-subheading text-[22px] leading-[28px] font-semibold text-[#9b2620]">{contra.title}</h2>
+                <p className="mt-3 text-[15px] leading-[24px] text-body-text">{t("contraindicationsNotice")}</p>
                 <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
                   {contra.items.map((it) => (
                     <li key={it} className="flex items-start gap-3 text-[15px] leading-[23px] text-body-text">
@@ -829,6 +855,13 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                     </li>
                   ))}
                 </ul>
+                <div className="mt-6 flex flex-col gap-2 rounded-[14px] border border-tan/30 bg-white/80 p-5">
+                  <h3 className="font-subheading text-[16px] font-semibold text-forest">{t("notSureSuitable")}</h3>
+                  <p className="text-[14px] leading-[22px] text-body-text">{t("notSureSuitableDesc")}</p>
+                  <Link href="/contact-us" className="mt-1 inline-flex h-11 w-fit items-center rounded-[8px] bg-tan px-5 font-nav text-[13px] font-semibold tracking-[0.3px] text-forest uppercase transition-opacity hover:opacity-90">
+                    {t("bookConsultation")}
+                  </Link>
+                </div>
               </div>
               {contra.image ? (
                 <div className="relative w-full overflow-hidden rounded-[16px] border border-black/8 shadow-md" style={{ aspectRatio: contra.imageAspect ?? "16/9", maxWidth: contra.imageMaxWidth }}>
