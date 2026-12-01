@@ -85,6 +85,14 @@ export type TemplateProps = {
   related: { slug: string; title: string; intro: string }[];
   sanitySettings: Record<string, unknown> | null;
   cfg: NewPageConfig;
-  /** Anything extra a page needs to render after the main text, kept out of the shared template */
+  /** Anything extra a page needs to render after the comparison, kept out of the shared template */
   extra?: ReactNode;
+  /** Extra sections placed straight after the existing intro rows */
+  extraAfterRows?: ReactNode;
+  /** Replaces the intro and body text in the main column, for pages whose text is built elsewhere */
+  lead?: ReactNode;
+  /** Small label above the FAQ heading */
+  faqsEyebrow?: string;
+  /** The page's own opening hours and contact lines, when they differ from the site default */
+  contact?: { weekdays: string; saturday: string; sunday: string; phone: string; email: string };
 };

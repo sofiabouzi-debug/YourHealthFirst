@@ -72,7 +72,7 @@ const draftBoxes = "rounded-[20px] border-2 border-dashed border-[#d9a400] bg-[#
 /* ------------------------------------------------------------------- page */
 
 export default async function TreatmentEnglish(props: TemplateProps) {
-  const { locale, docId, slug, treatment, title, tagline, intro, body, benefits, suitableFor, faqs, priceFrom, category, related, sanitySettings, cfg, extra } = props;
+  const { locale, docId, slug, treatment, title, tagline, intro, body, benefits, suitableFor, faqs, priceFrom, category, related, sanitySettings, cfg, extra, extraAfterRows, lead, faqsEyebrow, contact } = props;
 
   const draft = cfg.status !== "live";
   const SHOW_DRAFT_MARKERS = draft;
@@ -234,13 +234,17 @@ export default async function TreatmentEnglish(props: TemplateProps) {
         <div className="mx-auto max-w-[1400px] pt-[48px] pb-[48px] lg:pt-[56px] lg:pb-[56px]">
           <div className="flex flex-col gap-12 lg:flex-row lg:gap-16">
             <div className="flex flex-col gap-8 lg:flex-1">
-              <p
-                className="text-[18px] leading-[30px] font-medium tracking-[-0.3px] text-forest"
-                data-sanity={getSanityAttribute(docId, "treatment", "intro")}
-              >
-                {intro}
-              </p>
-              {showLegacyBody ? (
+              {lead ? (
+                lead
+              ) : intro ? (
+                <p
+                  className="text-[18px] leading-[30px] font-medium tracking-[-0.3px] text-forest"
+                  data-sanity={getSanityAttribute(docId, "treatment", "intro")}
+                >
+                  {intro}
+                </p>
+              ) : null}
+              {!lead && showLegacyBody ? (
                 <div className="flex flex-col gap-5">
                   {body.map((para, j) => (
                     <p
@@ -362,9 +366,20 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                 );
               }
               return (
-                <div key={ri} className={`grid grid-cols-1 items-start gap-8 ${hasMedia ? "lg:grid-cols-2 lg:gap-12" : ""}`}>
+                <div
+                  key={ri}
+                  className={`grid grid-cols-1 gap-8 ${
+                    hasMedia
+                      ? r.video
+                        ? "lg:grid-cols-2 lg:items-center lg:gap-12"
+                        : `${left ? "lg:grid-cols-[0.75fr_1.25fr]" : "lg:grid-cols-[1.25fr_0.75fr]"} lg:items-stretch lg:gap-12`
+                      : r.items && r.items.length > 0
+                        ? "lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12"
+                        : ""
+                  }`}
+                >
                   {hasMedia ? (
-                    <div className={left ? "lg:order-1" : "lg:order-2"}>
+                    <div className={`${left ? "lg:order-1" : "lg:order-2"} ${r.video || r.imageAspect ? "" : "lg:h-full"}`}>
                       {r.video ? (
                         <div className="relative w-full overflow-hidden rounded-[16px] shadow-md" style={{ aspectRatio: "16/9" }}>
                           <iframe
@@ -377,8 +392,10 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                         </div>
                       ) : r.image ? (
                         <div
-                          className={`relative mx-auto w-full overflow-hidden rounded-[16px] border border-black/8 shadow-md ${r.imageContain ? "bg-black" : ""}`}
-                          style={{ aspectRatio: r.imageAspect ?? "4/3", maxWidth: r.imageMaxWidth }}
+                          className={`relative mx-auto w-full overflow-hidden rounded-[16px] border border-black/8 shadow-md ${r.imageContain ? "bg-black" : ""} ${
+                            r.imageAspect ? "lg:self-start" : "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[240px]"
+                          }`}
+                          style={r.imageAspect ? { aspectRatio: r.imageAspect, maxWidth: r.imageMaxWidth ?? 460 } : undefined}
                         >
                           <Image
                             src={r.image.src}
@@ -402,7 +419,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                     {(r.body ?? []).map((p, i) => (
                       <p key={i} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
                     ))}
-                    {r.items && r.items.length > 0 ? (
+                    {hasMedia && r.items && r.items.length > 0 ? (
                       r.itemsLayout === "boxes" ? (
                         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                           {r.items.map((it, i) => (
@@ -424,12 +441,35 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                       </a>
                     ) : null}
                   </div>
+                  {!hasMedia && r.items && r.items.length > 0 ? (
+                    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {r.items.map((it, i) => {
+                        const a = ACCENTS[i % ACCENTS.length];
+                        return (
+                          <li
+                            key={i}
+                            className="flex items-start gap-3 rounded-[16px] border p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+                            style={{ background: a.tint, borderColor: a.line, borderLeft: `4px solid ${a.grad[0]}` }}
+                          >
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(a), color: a.ink }}>
+                              <Icon name="check" className="h-[18px] w-[18px]" />
+                            </span>
+                            <span className="text-[15px] leading-[23px] text-body-text">
+                              {typeof it === "string" ? it : (<><strong className="font-semibold text-forest">{it.title}:</strong> {it.description}</>)}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : null}
                 </div>
               );
             })}
           </div>
         </section>
       ) : null}
+
+      {extraAfterRows}
 
       {/* Technology showcase */}
       {tech ? (
@@ -567,11 +607,11 @@ export default async function TreatmentEnglish(props: TemplateProps) {
             {treatment.imageTextSections.map((s, i) => {
               const left = (s.imagePosition ?? (i % 2 === 0 ? "left" : "right")) === "left";
               return (
-                <div key={s.heading} className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
-                  <div className={`relative aspect-[4/3] w-full overflow-hidden rounded-[16px] border border-black/8 shadow-md ${left ? "lg:order-1" : "lg:order-2"}`}>
+                <div key={s.heading} className={`grid grid-cols-1 gap-8 lg:items-stretch lg:gap-12 ${left ? "lg:grid-cols-[0.75fr_1.25fr]" : "lg:grid-cols-[1.25fr_0.75fr]"}`}>
+                  <div className={`relative aspect-[4/3] w-full overflow-hidden rounded-[16px] border border-black/8 shadow-md lg:aspect-auto lg:min-h-[240px] ${left ? "lg:order-1" : "lg:order-2"}`}>
                     <Image src={s.image} alt={s.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
                   </div>
-                  <div className={`flex flex-col gap-4 ${left ? "lg:order-2" : "lg:order-1"}`}>
+                  <div className={`flex flex-col justify-center gap-4 ${left ? "lg:order-2" : "lg:order-1"}`}>
                     <h2 className="font-subheading text-[24px] leading-[30px] font-semibold tracking-[-0.6px] text-forest uppercase lg:text-[28px] lg:leading-[34px]">{s.heading}</h2>
                     {s.body.map((p, j) => (
                       <p key={j} className="text-[16px] leading-[27px] text-body-text">{p}</p>
@@ -623,6 +663,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
       ) : null}
 
       {/* Key benefits: all the existing points */}
+      {benefits.length > 0 ? (
       <section className="w-full px-5">
         <div className="mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
           <SectionBars>{t("keyBenefits")}</SectionBars>
@@ -641,6 +682,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
           </ul>
         </div>
       </section>
+      ) : null}
 
       {/* The existing treatment areas list, kept word for word */}
       {treatment.treatmentAreas && treatment.treatmentAreas.length > 0 ? (
@@ -790,8 +832,8 @@ export default async function TreatmentEnglish(props: TemplateProps) {
           <Image src="/images/treatments/anti-wrinkles/linen-texture.jpg" alt="" fill sizes="100vw" className="object-cover opacity-[0.14]" />
           <div className="relative mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
             <SectionBars light>{cfg.moments.title}</SectionBars>
-            <p className="mt-4 max-w-[640px] text-[16px] leading-[26px] text-white/80">{cfg.moments.intro}</p>
-            <ol className="relative mt-10 grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-6">
+            {cfg.moments.intro ? <p className="mt-4 max-w-[640px] text-[16px] leading-[26px] text-white/80">{cfg.moments.intro}</p> : null}
+            <ol className={`relative mt-10 grid grid-cols-1 gap-x-6 gap-y-8 ${cfg.moments.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-6"}`}>
               <span className="pointer-events-none absolute left-[22px] top-3 bottom-3 w-px bg-white/20 lg:left-6 lg:right-6 lg:top-[22px] lg:bottom-auto lg:h-px lg:w-auto" />
               {cfg.moments.items.map((m, i) => {
                 const a = ACCENTS[i % ACCENTS.length];
@@ -1043,6 +1085,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
       {/* FAQs: the existing questions first, then new ones */}
       <section id="faqs" className="w-full bg-cream px-5">
         <div className="mx-auto max-w-[900px] py-[80px] lg:py-[100px]">
+          {faqsEyebrow ? <p className="mb-2 text-center font-nav text-[12px] font-semibold tracking-[3px] text-tan uppercase">{faqsEyebrow}</p> : null}
           <h2 className="text-center font-subheading text-[26px] leading-[32px] font-medium tracking-[-1px] text-forest uppercase lg:text-[32px] lg:leading-[38px]">{t("faqsTitle")}</h2>
           <p className="mx-auto mt-3 max-w-[520px] text-center text-[15px] leading-[24px] text-body-text">Everything you need to know about {title.toLowerCase()} at YourHealthFirst Clinic.</p>
           <div className="mt-10">
@@ -1085,11 +1128,11 @@ export default async function TreatmentEnglish(props: TemplateProps) {
             </div>
             <div className="flex flex-col gap-2 border-t border-white/10 pt-4">
               <h3 className="font-subheading text-[14px] font-semibold tracking-[2px] text-tan uppercase">{t("getAppointment")}</h3>
-              <p className="text-[14px] leading-[22px] text-white/80">By phone: 0207 225 3582 / 078 1847 4041<br />By email: info@yourhealthfirst.uk</p>
+              <p className="text-[14px] leading-[22px] text-white/80">{contact ? contact.phone : "By phone: 0207 225 3582 / 078 1847 4041"}<br />{contact ? contact.email : "By email: info@yourhealthfirst.uk"}</p>
             </div>
             <div className="flex flex-col gap-2 border-t border-white/10 pt-4">
               <h3 className="font-subheading text-[14px] font-semibold tracking-[2px] text-tan uppercase">{t("openingHours")}</h3>
-              <p className="text-[14px] leading-[22px] text-white/80">{t("openingWeekdays")}<br />{t("openingSaturday")}<br />{t("openingSunday")}</p>
+              <p className="text-[14px] leading-[22px] text-white/80">{contact ? contact.weekdays : t("openingWeekdays")}<br />{contact ? contact.saturday : t("openingSaturday")}<br />{contact ? contact.sunday : t("openingSunday")}</p>
             </div>
           </div>
         </div>
