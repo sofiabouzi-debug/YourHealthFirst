@@ -9,6 +9,24 @@ const cfg: NewPageConfig = {
   status: "draft",
   emailSubject: "PRP consultation",
   whoImage: { src: "/images/treatments/prp-face-body/who-plasma.jpg", alt: "A droplet of golden platelet-rich plasma falling onto ivory silk in a clinic treatment room" },
+  video: {
+    src: "/videos/prp-face-body/prp-cellular-matrix.mp4",
+    poster: "/videos/prp-face-body/prp-cellular-matrix-poster.jpg",
+    label: "Watch: Biostimulator Treatment",
+    heading: "PRP & A-PRP Cellular Matrix – Natural Skin Rejuvenation & Restoration",
+    paragraphs: [
+      "Harness the power of your own platelets and growth factors to support skin rejuvenation, improve skin quality and promote hair restoration.",
+      "Our PRP and A-PRP Cellular Matrix HA treatment combines platelet-rich plasma with Hyaluronic Acid to support skin regeneration, collagen stimulation and a refreshed, healthier-looking appearance.",
+    ],
+    bullets: [
+      "Facial skin rejuvenation",
+      "Improved skin texture and elasticity",
+      "Under-eye rejuvenation",
+      "Neck and jawline skin quality",
+      "Collagen stimulation and tissue repair",
+    ],
+    closing: "A personalised treatment approach using your body’s own regenerative potential.",
+  },
   facts: [
     { label: "Results", value: "Visible from 2 weeks, full collagen regeneration at 3 months, lasting up to 12–18 months", icon: "calendar" },
     { label: "Starting from", value: `${standard} (Standard PRP) / ${advanced} (A-PRP HA Cellular Matrix)`, sub: "Prices are per treatment", icon: "target" },

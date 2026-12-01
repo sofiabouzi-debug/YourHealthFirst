@@ -6,6 +6,7 @@ const session = priceOf("sclerotherapy", /^Treatment/i);
 
 const cfg: NewPageConfig = {
   status: "draft",
+  whoImage: { src: "/images/treatments/sclerotherapy/who-panel.jpg", alt: "A folded compression sock and rolled white towel on a pale bench with eucalyptus" },
   emailSubject: "Sclerotherapy consultation",
   facts: [
     { label: "Results", value: "Visible improvement from 4 weeks, true effect at 2–3 months", icon: "calendar" },

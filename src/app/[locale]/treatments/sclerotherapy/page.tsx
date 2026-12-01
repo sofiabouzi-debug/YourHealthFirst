@@ -349,6 +349,12 @@ export default async function SclerotherapyPage({
           imageSide: "right" as const,
           heading: whatToExpectHeading,
           body: [whatToExpectP],
+          itemsLayout: "boxes" as const,
+          items: [
+            "Sclerotherapy is not painful.",
+            "Depending on the solution used, you may occasionally feel some discomfort in areas of the leg, and this varies from person to person.",
+            "Your practitioner may take photographs to compare before and after, so you can see how successful your treatment has been.",
+          ],
         },
         {
           heading: techniquesHeading,

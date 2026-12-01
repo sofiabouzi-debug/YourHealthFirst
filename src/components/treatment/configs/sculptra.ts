@@ -9,6 +9,7 @@ const saving = Number.isFinite(save) && save > 0 ? ` A package of 2 sessions cos
 
 const cfg: NewPageConfig = {
   status: "draft",
+  whoImage: { src: "/images/treatments/sculptra/who-panel.jpg", alt: "A clear glass vial and a single droplet on ivory silk in warm golden light" },
   emailSubject: "Sculptra consultation",
   facts: [
     { label: "Results", value: "Gradual improvement over 3–6 months, lasting up to 2+ years", icon: "calendar" },

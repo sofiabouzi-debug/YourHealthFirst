@@ -46,6 +46,8 @@ export type NewPageConfig = {
   facts: { label: string; value: string; sub?: string; icon: IconName }[];
   /** Optional picture for the "Who is it for" panel */
   whoImage?: { src: string; alt: string };
+  /** Optional portrait video shown beside a short text block, after the "Who is it for" panel */
+  video?: { src: string; poster: string; label: string; heading: string; paragraphs: string[]; bullets: string[]; closing?: string };
   /** Small price list in the sidebar */
   sidebar: { title: string; rows: { label: string; value: string }[] };
   /** Extra bullet points added under the existing Suitable For list */

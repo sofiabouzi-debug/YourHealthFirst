@@ -15,6 +15,7 @@ const saving =
 
 const cfg: NewPageConfig = {
   status: "draft",
+  whoImage: { src: "/images/treatments/cryolipolysis/who-panel.jpg", alt: "Frosted ice crystals on polished dark green stone with a soft pearl glow" },
   emailSubject: "Fat freezing consultation",
   facts: [
     { label: "Results", value: "Visible from 8 weeks, optimal results at 12–16 weeks", icon: "calendar" },

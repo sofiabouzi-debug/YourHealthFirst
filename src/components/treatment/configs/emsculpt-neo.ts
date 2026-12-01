@@ -9,6 +9,7 @@ const saving = Number.isFinite(save) && save > 0 ? ` A course of 4 sessions cost
 
 const cfg: NewPageConfig = {
   status: "draft",
+  whoImage: { src: "/images/treatments/emsculpt-neo/who-panel.jpg", alt: "A sleek body-contouring applicator on a folded ivory towel on dark green marble" },
   emailSubject: "Emsculpt Neo consultation",
   facts: [
     { label: "Results", value: "Visible improvements after 2–4 sessions, optimal at 12 weeks", icon: "calendar" },

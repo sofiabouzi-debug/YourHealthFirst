@@ -70,6 +70,8 @@ const consultationNote = consultation?.note ?? "";
 /** Grid placement that centres a short last row (for example 4 cards in a 3-column grid) instead of leaving a gap at the right */
 const cs = (bp: "lg" | "xl", i: number, n: number) => {
   if (n === 4 && bp === "lg") return "";
+  /* two cards (or four at xl) share the full width in halves so nothing is left empty at the sides */
+  if (n === 2 || (n === 4 && bp === "xl")) return bp === "lg" ? "lg:col-span-3" : "xl:col-span-3";
   const r = n % 3;
   let c = bp === "lg" ? "lg:col-span-2" : "xl:col-span-2";
   if (r === 1 && i === n - 1) c += bp === "lg" ? " lg:col-start-3" : " xl:col-start-3";
@@ -283,52 +285,6 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                 <video src={treatment.videoUrl} controls playsInline className="max-h-[480px] w-auto max-w-full rounded-[14px] bg-black" />
               ) : null}
 
-              {suitableFor.length + cfg.whoForExtra.length > 0 ? (
-                <div className="relative overflow-hidden rounded-[22px] bg-[linear-gradient(135deg,#0d2519_0%,#1d4430_100%)] shadow-xl">
-                  <div className="pointer-events-none absolute -right-[10%] -top-[30%] h-[320px] w-[320px] rounded-full bg-tan/20 blur-[90px]" />
-                  <div className={`relative grid grid-cols-1 ${cfg.whoImage ? "lg:grid-cols-[0.6fr_1.4fr]" : ""}`}>
-                    {cfg.whoImage ? (
-                      <div className="relative min-h-[240px] w-full lg:min-h-full">
-                        <Image src={cfg.whoImage.src} alt={cfg.whoImage.alt} fill sizes="(min-width: 1024px) 22vw, 100vw" className="object-cover object-[42%_50%]" />
-                        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,37,25,0)_55%,rgba(13,37,25,0.9)_100%)] max-lg:bg-[linear-gradient(0deg,rgba(13,37,25,0.9)_0%,rgba(13,37,25,0)_60%)]" />
-                      </div>
-                    ) : null}
-                    <div className="flex flex-col gap-5 p-7 lg:p-9">
-                      <div className="flex flex-col gap-2">
-                        <span className="font-nav text-[11px] font-semibold tracking-[3px] text-tan uppercase">
-                          {headingVariant ? `Is ${title} Right For You?` : iconVariant ? t("idealCandidates") : t("suitableFor")}
-                        </span>
-                        <h2 className="font-display text-[28px] leading-[34px] font-bold tracking-[-0.8px] text-cream uppercase lg:text-[32px] lg:leading-[38px]">
-                          {iconVariant || headingVariant ? t("whoIsItFor") : t("suitableFor")}
-                        </h2>
-                        {iconVariant ? (
-                          <p className="text-[13px] tracking-[0.5px] text-white/55 uppercase">
-                            {title} {t("isIdealFor")}
-                          </p>
-                        ) : null}
-                      </div>
-                      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        {[...suitableFor, ...cfg.whoForExtra].map((item, i) => {
-                          const a = ACCENTS[i % ACCENTS.length];
-                          return (
-                            <li key={item} className="flex items-start gap-3 rounded-[14px] border border-white/12 bg-white/[0.07] p-4">
-                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(a), color: a.ink }}>
-                                <Icon name="check" className="h-4 w-4" />
-                              </span>
-                              <span className="text-[15px] leading-[23px] text-white/90">{item}</span>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                      {iconVariant || headingVariant ? (
-                        <Link href="/contact-us" className={`${primaryBtn} h-12 w-fit px-6 text-[13px]`}>
-                          {t("bookConsultationNow")}
-                        </Link>
-                      ) : null}
-                    </div>
-                  </div>
-                </div>
-              ) : null}
             </div>
 
             <div className="flex flex-col gap-6 lg:w-[340px] lg:shrink-0">
@@ -364,6 +320,82 @@ export default async function TreatmentEnglish(props: TemplateProps) {
               </div>
             </div>
           </div>
+        {suitableFor.length + cfg.whoForExtra.length > 0 ? (
+          <div className="relative mt-10 overflow-hidden rounded-[22px] lg:mt-14 bg-[linear-gradient(135deg,#0d2519_0%,#1d4430_100%)] shadow-xl">
+            <div className="pointer-events-none absolute -right-[10%] -top-[30%] h-[320px] w-[320px] rounded-full bg-tan/20 blur-[90px]" />
+            <div className={`relative grid grid-cols-1 ${cfg.whoImage ? "lg:grid-cols-[0.7fr_1.3fr]" : ""}`}>
+              {cfg.whoImage ? (
+                <div className="relative min-h-[240px] w-full lg:min-h-full">
+                  <Image src={cfg.whoImage.src} alt={cfg.whoImage.alt} fill sizes="(min-width: 1024px) 28vw, 100vw" className="object-cover object-[42%_50%]" />
+                  <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,37,25,0)_55%,rgba(13,37,25,0.9)_100%)] max-lg:bg-[linear-gradient(0deg,rgba(13,37,25,0.9)_0%,rgba(13,37,25,0)_60%)]" />
+                </div>
+              ) : null}
+              <div className="flex flex-col gap-5 p-7 lg:p-9">
+                <div className="flex flex-col gap-2">
+                  <span className="font-nav text-[11px] font-semibold tracking-[3px] text-tan uppercase">
+                    {headingVariant ? `Is ${title} Right For You?` : iconVariant ? t("idealCandidates") : t("suitableFor")}
+                  </span>
+                  <h2 className="font-display text-[28px] leading-[34px] font-bold tracking-[-0.8px] text-cream uppercase lg:text-[32px] lg:leading-[38px]">
+                    {iconVariant || headingVariant ? t("whoIsItFor") : t("suitableFor")}
+                  </h2>
+                  {iconVariant ? (
+                    <p className="text-[13px] tracking-[0.5px] text-white/55 uppercase">
+                      {title} {t("isIdealFor")}
+                    </p>
+                  ) : null}
+                </div>
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {[...suitableFor, ...cfg.whoForExtra].map((item, i, all) => {
+                    const a = ACCENTS[i % ACCENTS.length];
+                    const lastOdd = all.length % 2 === 1 && i === all.length - 1;
+                    return (
+                      <li key={item} className={`flex items-start gap-3 rounded-[14px] border border-white/12 bg-white/[0.07] p-4 ${lastOdd ? "sm:col-span-2" : ""}`}>
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(a), color: a.ink }}>
+                          <Icon name="check" className="h-4 w-4" />
+                        </span>
+                        <span className="text-[15px] leading-[23px] text-white/90">{item}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {iconVariant || headingVariant ? (
+                  <Link href="/contact-us" className={`${primaryBtn} h-12 w-fit px-6 text-[13px]`}>
+                    {t("bookConsultationNow")}
+                  </Link>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        ) : null}
+
+          {cfg.video ? (
+            <div className="mt-10 grid grid-cols-1 items-center gap-8 rounded-[22px] bg-cream p-6 lg:mt-14 lg:grid-cols-[auto_1fr] lg:gap-12 lg:p-10">
+              <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-[18px] bg-black shadow-xl lg:mx-0" style={{ aspectRatio: "9/16" }}>
+                <video src={cfg.video.src} poster={cfg.video.poster} controls playsInline preload="metadata" className="h-full w-full object-cover" aria-label={cfg.video.label} />
+              </div>
+              <div className="flex flex-col gap-4">
+                <span className="font-nav text-[11px] font-semibold tracking-[3px] text-tan uppercase">{cfg.video.label}</span>
+                <h2 className="font-display text-[26px] leading-[32px] font-bold tracking-[-0.6px] text-forest lg:text-[30px] lg:leading-[36px]">{cfg.video.heading}</h2>
+                {cfg.video.paragraphs.map((p) => (
+                  <p key={p} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
+                ))}
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {cfg.video.bullets.map((b, i, all) => {
+                    const a = ACCENTS[i % ACCENTS.length];
+                    return (
+                      <li key={b} className={`flex items-center gap-3 rounded-[14px] border bg-white p-3.5 ${all.length % 2 === 1 && i === all.length - 1 ? "sm:col-span-2" : ""}`} style={{ borderColor: a.line }}>
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(a), color: a.ink }}>
+                          <Icon name="check" className="h-4 w-4" />
+                        </span>
+                        <span className="text-[15px] leading-[22px] text-forest">{b}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {cfg.video.closing ? <p className="text-[16px] leading-[27px] font-medium tracking-[-0.2px] text-forest">{cfg.video.closing}</p> : null}
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -392,7 +424,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                     hasMedia
                       ? r.video
                         ? "lg:grid-cols-2 lg:items-center lg:gap-12"
-                        : `${left ? "lg:grid-cols-[0.75fr_1.25fr]" : "lg:grid-cols-[1.25fr_0.75fr]"} lg:items-stretch lg:gap-12`
+                        : `${left ? "lg:grid-cols-[0.75fr_1.25fr]" : "lg:grid-cols-[1.25fr_0.75fr]"} ${r.imageAspect ? "lg:items-center" : "lg:items-stretch"} lg:gap-12`
                       : r.items && r.items.length > 0
                         ? "lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12"
                         : ""
@@ -415,7 +447,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                           className={`relative mx-auto w-full overflow-hidden rounded-[16px] border border-black/8 shadow-md ${r.imageContain ? "bg-black" : ""} ${
                             r.imageAspect ? "lg:self-start" : "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[240px]"
                           }`}
-                          style={r.imageAspect ? { aspectRatio: r.imageAspect, maxWidth: r.imageMaxWidth ?? 460 } : undefined}
+                          style={r.imageAspect ? { aspectRatio: r.imageAspect, maxWidth: Math.min(r.imageMaxWidth ?? 460, 480) } : undefined}
                         >
                           <Image
                             src={r.image.src}
@@ -442,8 +474,8 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                     {hasMedia && r.items && r.items.length > 0 ? (
                       r.itemsLayout === "boxes" ? (
                         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          {r.items.map((it, i) => (
-                            <li key={i} className="rounded-[12px] border border-tan/30 bg-cream/60 p-4 text-[15px] leading-[23px] text-body-text">
+                          {r.items.map((it, i, all) => (
+                            <li key={i} className={`rounded-[12px] border border-tan/30 bg-cream/60 p-4 text-[15px] leading-[23px] text-body-text ${all.length % 2 === 1 && i === all.length - 1 ? "sm:col-span-2" : ""}`}>
                               {typeof it === "string" ? it : (<><strong className="font-semibold text-forest">{it.title}:</strong> {it.description}</>)}
                             </li>
                           ))}
@@ -886,21 +918,24 @@ export default async function TreatmentEnglish(props: TemplateProps) {
       {care ? (
         <section className={creamBg}>
           <div className="relative mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
-            <div className="max-w-[760px]">
-              <p className="mb-4 w-fit rounded-full border border-forest/40 px-4 py-2 font-nav text-[12px] font-semibold tracking-[3px] text-forest uppercase">Important</p>
-              <SectionBars>{care.title}</SectionBars>
-              {care.intro ? <p className="mt-4 text-[16px] leading-[26px] text-body-text">{care.intro}</p> : null}
+            <div className={`grid grid-cols-1 gap-x-14 gap-y-4 ${care.intro ? "lg:grid-cols-[1fr_1fr] lg:items-end" : ""}`}>
+              <div>
+                <p className="mb-4 w-fit rounded-full border border-forest/40 px-4 py-2 font-nav text-[12px] font-semibold tracking-[3px] text-forest uppercase">Important</p>
+                <SectionBars>{care.title}</SectionBars>
+              </div>
+              {care.intro ? <p className="border-tan/60 text-[17px] leading-[28px] text-body-text lg:border-l-4 lg:pl-7">{care.intro}</p> : null}
             </div>
-            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-6">
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-6 xl:items-stretch">
               {care.groups.map((g, gi) => {
                 const a = ACCENTS[gi % ACCENTS.length];
                 return (
-                  <div key={g.heading} className={`flex flex-col gap-3 rounded-[18px] border p-6 ${g.warning ? "border-2 bg-[#fdecea]" : "bg-white shadow-sm"} ${cs("xl", gi, care.groups.length)}`} style={g.warning ? { borderColor: "#c0392b" } : { borderColor: a.line, borderTop: `4px solid ${a.grad[0]}` }}>
-                    <h3 className="font-subheading text-[14px] font-bold tracking-[1.2px] uppercase" style={{ color: g.warning ? "#9b2620" : a.text }}>{g.heading}</h3>
-                    <ul className="flex flex-col gap-2">
+                  <div key={g.heading} className={`flex flex-col gap-4 rounded-[20px] border p-6 lg:p-7 ${g.warning ? "border-2 bg-[#fdecea]" : "bg-white shadow-md"} ${cs("xl", gi, care.groups.length)}`} style={g.warning ? { borderColor: "#c0392b" } : { borderColor: a.line, borderTop: `5px solid ${a.grad[0]}` }}>
+                    <h3 className="font-subheading text-[15px] font-bold tracking-[1.4px] uppercase" style={{ color: g.warning ? "#9b2620" : a.text }}>{g.heading}</h3>
+                    {/* rows share the card height, so both cards end level with no empty block under the shorter one */}
+                    <ul className="flex flex-1 flex-col gap-2.5">
                       {g.points.map((p) => (
-                        <li key={p} className="flex items-start gap-3 text-[15px] leading-[23px] text-body-text">
-                          <span className="mt-[9px] h-[6px] w-[6px] shrink-0 rounded-full" style={{ background: g.warning ? "#c0392b" : a.grad[0] }} />
+                        <li key={p} className="flex flex-1 items-center gap-3 rounded-[12px] px-4 py-3 text-[15px] leading-[23px] text-body-text" style={{ background: g.warning ? "rgba(192,57,43,0.08)" : a.tint }}>
+                          <span className="h-[8px] w-[8px] shrink-0 rounded-full" style={{ background: g.warning ? "#c0392b" : a.grad[0] }} />
                           <span>{p}</span>
                         </li>
                       ))}
