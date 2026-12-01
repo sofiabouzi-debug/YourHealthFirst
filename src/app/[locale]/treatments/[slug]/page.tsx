@@ -2524,7 +2524,7 @@ async function TreatmentPageContent({ params }: Props) {
               {pageTitle} — {t("priceListTitle")}
             </h2>
             <p className="mx-auto mt-3 max-w-[560px] text-center text-[15px] leading-[24px] text-body-text">
-              Prices vary by treatment area and the amount of product used — confirmed exactly at your consultation.
+              {t("priceVaryNote")}
             </p>
             <div className="mt-10 overflow-hidden rounded-[12px] border border-black/8">
               {treatment.priceList.map((item, i) => (
@@ -2554,7 +2554,7 @@ async function TreatmentPageContent({ params }: Props) {
               {t("faqsTitle")}
             </h2>
             <p className="mx-auto mt-3 max-w-[520px] text-center text-[15px] leading-[24px] text-body-text">
-              Everything you need to know about {treatment.title.toLowerCase()} at YourHealthFirst Clinic.
+              {t("faqsSubtitle", { name: treatment.title.toLowerCase() })}
             </p>
             <div className="mt-10">
               <TreatmentFaqAccordion items={pageFaqs} docId={docId} />

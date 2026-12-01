@@ -363,6 +363,8 @@
     "whatAreas": "¿Qué zonas se pueden tratar?",
     "whoIsItFor": "¿Para quién está indicado?",
     "faqsTitle": "Preguntas Frecuentes",
+    "faqsSubtitle": "Todo lo que necesita saber sobre {name} en YourHealthFirst Clinic.",
+    "priceVaryNote": "Los precios varían según la zona de tratamiento y la cantidad de producto utilizado; se confirman con exactitud en su consulta.",
     "beforeAfter": "Antes y Después",
     "priceListTitle": "Lista de Precios",
     "galleryTitle": "Nuestra Galería",
