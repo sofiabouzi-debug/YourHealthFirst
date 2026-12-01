@@ -7,6 +7,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TreatmentFaqAccordion from "@/components/TreatmentFaqAccordion";
 import DermalFillersEnglish from "@/components/dermalfillers/DermalFillersEnglish";
+import TreatmentEnglish from "@/components/treatment/TreatmentEnglish";
+import { getNewPageConfig } from "@/components/treatment/registry";
+import "@/components/treatment/configs";
 import AntiWrinkleEnglish from "@/components/antiwrinkle/AntiWrinkleEnglish";
 import { treatmentDetails } from "@/data/treatments";
 import { getLocalizedTreatment } from "@/data/localizedTreatments";
@@ -651,6 +654,36 @@ export default async function TreatmentPage({ params }: Props) {
           intro: tServices.has(`${tItem.slug}.description`) ? tServices(`${tItem.slug}.description`) : tItem.intro,
         }))}
         sanitySettings={sanitySettings}
+      />
+    );
+  }
+
+  // English pages that use the shared new design (PRP, fat freezing, Sculptra, sclerotherapy, Emsculpt Neo).
+  // Every word of the current page is kept and shown by the template; new content is only added around it.
+  const newPageConfig = locale === "en" ? getNewPageConfig(slug) : null;
+  if (newPageConfig) {
+    return (
+      <TreatmentEnglish
+        locale={locale}
+        docId={docId}
+        slug={slug}
+        treatment={treatment}
+        title={pageTitle}
+        tagline={pageTagline}
+        intro={pageIntro}
+        body={pageBodyParagraphs}
+        benefits={pageBenefits}
+        suitableFor={pageSuitableFor}
+        faqs={pageFaqs}
+        priceFrom={pagePriceFrom}
+        category={pageCategory}
+        related={relatedTreatments.map((tItem) => ({
+          slug: tItem.slug,
+          title: tServices.has(`${tItem.slug}.title`) ? tServices(`${tItem.slug}.title`) : tItem.title,
+          intro: tServices.has(`${tItem.slug}.description`) ? tServices(`${tItem.slug}.description`) : tItem.intro,
+        }))}
+        sanitySettings={sanitySettings}
+        cfg={newPageConfig}
       />
     );
   }

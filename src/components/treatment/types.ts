@@ -1,0 +1,90 @@
+import type { ReactNode } from "react";
+import type { TreatmentFaq } from "@/data/treatments";
+import type { IconName } from "../phlebotomy/icons";
+import type { TreatmentStep } from "../antiwrinkle/TreatmentSteps";
+
+export type { TreatmentStep };
+
+export type AreaCard = {
+  icon: IconName;
+  title: string;
+  text: string;
+  /** Price line, for example "From £350". Leave out when the price is confirmed at consultation. */
+  price?: string;
+  /** Wording shown in front of the price, default "From" */
+  priceLabel?: string;
+  /** A question for Sofia, shown in yellow on the draft */
+  confirm?: string;
+};
+
+export type PriceCard = {
+  title: string;
+  icon: IconName;
+  accent: number;
+  rows: { l: string; p: string }[];
+  confirm?: string;
+  note?: string;
+};
+
+export type Moment = { when: string; text: string; icon: IconName; confirm?: string };
+
+export type CompareCard = {
+  name: string;
+  lead?: boolean;
+  href?: string;
+  linkLabel?: string;
+  rows: { k: string; v: string }[];
+};
+
+export type NewPageConfig = {
+  /** "draft" shows the draft markers and Sofia boxes and is hidden on the live site. "live" shows the clean page. */
+  status: "draft" | "live";
+  /** Used in the subject of the booking email */
+  emailSubject: string;
+  /** Appended to the page title in the H1, default " in London" */
+  h1Suffix?: string;
+  facts: { label: string; value: string; sub?: string; icon: IconName }[];
+  /** Small price list in the sidebar */
+  sidebar: { title: string; rows: { label: string; value: string }[] };
+  /** Extra bullet points added under the existing Suitable For list */
+  whoForExtra: string[];
+  areas: { title: string; intro: string; introConfirm?: string; cards: AreaCard[] };
+  gallery?: { heading: string; note: string };
+  moments?: { title: string; intro: string; items: Moment[] };
+  prices: {
+    title: string;
+    intro: string;
+    cards: PriceCard[];
+    footnote: string;
+    footnoteConfirm?: string;
+    consultationText: string;
+  };
+  compare?: { title: string; intro: string; introConfirm?: string; cards: CompareCard[] };
+  steps: { title: string; items: TreatmentStep[]; note: string };
+  approach: string;
+  extraFaqs: TreatmentFaq[];
+  sofia: { stats: string; found: string[]; better: string[]; questions: string[] };
+};
+
+export type TreatmentLike = import("@/data/treatments").TreatmentDetail;
+
+export type TemplateProps = {
+  locale: string;
+  docId: string;
+  slug: string;
+  treatment: TreatmentLike;
+  title: string;
+  tagline?: string;
+  intro: string;
+  body: string[];
+  benefits: string[];
+  suitableFor: string[];
+  faqs: TreatmentFaq[];
+  priceFrom?: string;
+  category: string;
+  related: { slug: string; title: string; intro: string }[];
+  sanitySettings: Record<string, unknown> | null;
+  cfg: NewPageConfig;
+  /** Anything extra a page needs to render after the main text, kept out of the shared template */
+  extra?: ReactNode;
+};
