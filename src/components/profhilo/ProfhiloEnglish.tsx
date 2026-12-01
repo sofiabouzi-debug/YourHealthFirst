@@ -956,7 +956,7 @@ export default async function ProfhiloEnglish(props: Props) {
                   </dl>
                   {c.href ? (
                     <Link href={c.href} className="mt-auto text-[14px] font-medium text-forest underline underline-offset-4 hover:text-tan">
-                      Read about {c.name.toLowerCase()}
+                      Read about {c.name === "Sunekos" ? c.name : c.name.toLowerCase()}
                     </Link>
                   ) : null}
                 </div>
