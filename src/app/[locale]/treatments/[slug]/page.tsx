@@ -8,6 +8,8 @@ import Footer from "@/components/Footer";
 import TreatmentFaqAccordion from "@/components/TreatmentFaqAccordion";
 import DermalFillersEnglish from "@/components/dermalfillers/DermalFillersEnglish";
 import AntiWrinkleEnglish from "@/components/antiwrinkle/AntiWrinkleEnglish";
+import { TreatmentJsonLd, FaqJsonLd } from "@/components/SchemaMarkup";
+import { shortenForSearch } from "@/lib/shortenForSearch";
 import { treatmentDetails } from "@/data/treatments";
 import { getLocalizedTreatment } from "@/data/localizedTreatments";
 import { getEnglishTreatmentSeo } from "@/data/seoMeta";
@@ -282,7 +284,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const seo = locale === "en" ? getEnglishTreatmentSeo(slug) : undefined;
   const metaTitle = seo?.title ?? treatment.metaTitle;
   const displayTitle = metaTitle ?? `${treatment.title} | YourHealthFirst Clinic — Harley Street`;
-  const description = seo?.description ?? treatment.metaDescription ?? treatment.intro;
+  // English pages without a planned description keep their own text. Other languages are cut to a length Google shows in full.
+  const rawDescription = seo?.description ?? treatment.metaDescription ?? treatment.intro;
+  const description = locale === "en" ? rawDescription : shortenForSearch(rawDescription);
   const imageUrl = treatment.image.startsWith("http")
     ? treatment.image
     : `${baseUrl}${treatment.image.startsWith("/") ? "" : "/"}${treatment.image}`;
@@ -331,7 +335,7 @@ function renderBold(text: string) {
   );
 }
 
-export default async function TreatmentPage({ params }: Props) {
+async function TreatmentPageContent({ params }: Props) {
   const { locale, slug } = await params;
   const treatment = getLocalizedTreatment(slug, locale) ?? treatmentDetails.find((t) => t.slug === slug);
   if (!treatment) notFound();
@@ -2520,7 +2524,7 @@ export default async function TreatmentPage({ params }: Props) {
               {pageTitle} — {t("priceListTitle")}
             </h2>
             <p className="mx-auto mt-3 max-w-[560px] text-center text-[15px] leading-[24px] text-body-text">
-              Prices vary by treatment area and the amount of product used — confirmed exactly at your consultation.
+              {t("priceVaryNote")}
             </p>
             <div className="mt-10 overflow-hidden rounded-[12px] border border-black/8">
               {treatment.priceList.map((item, i) => (
@@ -2544,12 +2548,13 @@ export default async function TreatmentPage({ params }: Props) {
       {/* FAQs */}
       {treatment.faqs.length > 0 && (
         <section className="w-full bg-cream px-5">
+          <FaqJsonLd items={pageFaqs} />
           <div className="mx-auto max-w-[900px] py-[80px] lg:py-[100px]">
             <h2 className="text-center font-subheading text-[26px] font-medium leading-[32px] tracking-[-1px] text-forest uppercase lg:text-[32px] lg:leading-[38px]">
               {t("faqsTitle")}
             </h2>
             <p className="mx-auto mt-3 max-w-[520px] text-center text-[15px] leading-[24px] text-body-text">
-              Everything you need to know about {treatment.title.toLowerCase()} at YourHealthFirst Clinic.
+              {t("faqsSubtitle", { name: treatment.title.toLowerCase() })}
             </p>
             <div className="mt-10">
               <TreatmentFaqAccordion items={pageFaqs} docId={docId} />
@@ -2760,5 +2765,25 @@ export default async function TreatmentPage({ params }: Props) {
 
       <Footer sanitySettings={sanitySettings} />
     </div>
+  );
+}
+
+/** Adds the structured data (service, lowest price, breadcrumb) around every version of the treatment page. */
+export default async function TreatmentPage(props: Props) {
+  const { locale, slug } = await props.params;
+  const treatment = getLocalizedTreatment(slug, locale) ?? treatmentDetails.find((t) => t.slug === slug);
+  const seo = locale === "en" ? getEnglishTreatmentSeo(slug) : undefined;
+  return (
+    <>
+      {treatment && slug !== "mounjaro" ? (
+        <TreatmentJsonLd
+          locale={locale}
+          slug={slug}
+          name={treatment.title}
+          description={seo?.description ?? treatment.metaDescription ?? treatment.intro}
+        />
+      ) : null}
+      <TreatmentPageContent {...props} />
+    </>
   );
 }

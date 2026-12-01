@@ -11,6 +11,7 @@ import { ABOUT_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { getSanityAttribute } from "@/sanity/lib/dataAttribute";
 import { urlFor } from "@/sanity/lib/image";
 import { seoMeta } from "@/data/seoMeta";
+import { PageJsonLd } from "@/components/SchemaMarkup";
 
 const trainingPhotos: SliderPhoto[] = [
   { src: "/images/about-us/training/training-01.jpg", alt: "Sofia Bouzian — postgraduate training programme in aesthetic medicine: workshops, anatomy laboratory sessions and hands-on training", width: 1206, height: 1181 },
@@ -70,7 +71,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function AboutMePage({
+async function AboutMePageContent({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -708,5 +709,31 @@ export default async function AboutMePage({
 
       <Footer sanitySettings={sanitySettings} />
     </div>
+  );
+}
+
+/** Adds the structured data for this page around the page itself. */
+export default async function AboutMePage(props: Parameters<typeof AboutMePageContent>[0]) {
+  const { locale } = await props.params;
+  return (
+    <>
+      <PageJsonLd
+        type="AboutPage"
+        locale={locale}
+        path={`/${locale}/about-us`}
+        name="About Sofia Bouzian, YourHealthFirst Clinic"
+        description="Sofia Bouzian is the founder of YourHealthFirst Clinic on Wimpole Street, London."
+        crumbs={[{ name: "Home", path: `/${locale}` }, { name: "About us", path: `/${locale}/about-us` }]}
+        extra={{
+          mainEntity: {
+            "@type": "Person",
+            name: "Sofia Bouzian",
+            jobTitle: "Founder & Medical Aesthetic Practitioner",
+            worksFor: { "@id": "https://www.yourhealthfirst.uk/#clinic" },
+          },
+        }}
+      />
+      <AboutMePageContent {...props} />
+    </>
   );
 }

@@ -7,6 +7,9 @@ import Footer from "@/components/Footer";
 import { routing } from "@/i18n/routing";
 import { getAllBlogSlugs, BlogPost } from "@/data/blogs";
 import { getLocalizedBlogPost, getAllLocalizedBlogPosts } from "@/data/localizedBlogs";
+import { getEnglishBlogSeo } from "@/data/seoMeta";
+import { BreadcrumbJsonLd } from "@/components/SchemaMarkup";
+import { shortenForSearch } from "@/lib/shortenForSearch";
 import { getTranslations } from "next-intl/server";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { BLOG_BY_SLUG_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
@@ -51,16 +54,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     languages[loc] = `${siteUrl}/${loc}/blog/${post.slug}`;
   }
 
+  // English articles use the planned search titles (60 characters or fewer, no doubled brand name).
+  // Other languages keep the translated title, with the brand added only if it is not already in it.
+  const seo = locale === "en" ? getEnglishBlogSeo(post.slug) : undefined;
+  const metaTitle = seo?.title ?? (post.title.includes("YourHealthFirst") ? post.title : `${post.title} | YourHealthFirst Clinic London`);
+  const metaDescription = seo?.description ?? (locale === "en" ? post.excerpt : shortenForSearch(post.excerpt));
+
   return {
-    title: `${post.title} | YourHealthFirst Clinic London`,
-    description: post.excerpt,
+    title: { absolute: metaTitle },
+    description: metaDescription,
     alternates: {
       canonical: canonicalUrl,
       languages,
     },
     openGraph: {
-      title: `${post.title} | YourHealthFirst Clinic London`,
-      description: post.excerpt,
+      title: metaTitle,
+      description: metaDescription,
       url: canonicalUrl,
       siteName: "YourHealthFirst Clinic London",
       locale: locale === "en" ? "en_GB" : locale,
@@ -78,8 +87,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} | YourHealthFirst Clinic London`,
-      description: post.excerpt,
+      title: metaTitle,
+      description: metaDescription,
       images: [post.image.startsWith("http") ? post.image : `${siteUrl}${post.image}`],
     },
   };
@@ -176,6 +185,13 @@ export default async function BlogDetailPage({ params }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: `/${locale}` },
+          { name: "Blogs", path: `/${locale}/blogs` },
+          { name: postTitle, path: `/${locale}/blog/${post.slug}` },
+        ]}
       />
 
       <Header sanitySettings={sanitySettings} />
@@ -318,6 +334,21 @@ export default async function BlogDetailPage({ params }: PageProps) {
                     ))}
                   </ul>
                 </div>
+
+                {/* Link to the treatment page near the top, so readers and Google reach it early */}
+                {post.relatedTreatment && (
+                  <p className="-mt-4 rounded-[12px] border border-tan/40 bg-cream/60 px-5 py-4 text-[15px] leading-[24px] text-body-text">
+                    <span className="font-semibold text-forest">{tBlog("relatedTreatment")}: </span>
+                    <Link
+                      href={`/${locale}${post.relatedTreatment.href}`}
+                      className="font-semibold text-forest underline underline-offset-4 hover:text-tan"
+                    >
+                      {post.relatedTreatment.title}
+                    </Link>
+                    {" — "}
+                    {post.relatedTreatment.description}
+                  </p>
+                )}
 
                 {/* Article Body Sections */}
                 <div className="flex flex-col gap-10">

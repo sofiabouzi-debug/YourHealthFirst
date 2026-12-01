@@ -9,6 +9,7 @@ import { sanityFetch } from "@/sanity/lib/fetch";
 import { PRICE_LIST_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { getSanityAttribute } from "@/sanity/lib/dataAttribute";
 import { seoMeta } from "@/data/seoMeta";
+import { PriceCatalogJsonLd, BreadcrumbJsonLd } from "@/components/SchemaMarkup";
 
 export async function generateMetadata({
   params,
@@ -55,7 +56,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function PriceListPage({
+async function PriceListPageContent({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -345,5 +346,17 @@ export default async function PriceListPage({
 
       <Footer sanitySettings={sanitySettings} />
     </div>
+  );
+}
+
+/** Adds the structured data for this page around the page itself. */
+export default async function PriceListPage(props: Parameters<typeof PriceListPageContent>[0]) {
+  const { locale } = await props.params;
+  return (
+    <>
+      <PriceCatalogJsonLd locale={locale} />
+      <BreadcrumbJsonLd items={[{ name: "Home", path: `/${locale}` }, { name: "Price list", path: `/${locale}/price-list` }]} />
+      <PriceListPageContent {...props} />
+    </>
   );
 }

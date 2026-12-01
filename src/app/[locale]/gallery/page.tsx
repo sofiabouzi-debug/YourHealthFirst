@@ -9,6 +9,7 @@ import { GALLERY_PAGE_QUERY, SITE_SETTINGS_QUERY, ALL_GALLERY_CASES_QUERY } from
 import { getSanityAttribute } from "@/sanity/lib/dataAttribute";
 import { urlFor } from "@/sanity/lib/image";
 import { seoMeta } from "@/data/seoMeta";
+import { PageJsonLd } from "@/components/SchemaMarkup";
 
 export async function generateMetadata({
   params,
@@ -55,7 +56,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function GalleryPage({
+async function GalleryPageContent({
   params,
   searchParams,
 }: {
@@ -211,5 +212,23 @@ export default async function GalleryPage({
 
       <Footer sanitySettings={sanitySettings} />
     </div>
+  );
+}
+
+/** Adds the structured data for this page around the page itself. */
+export default async function GalleryPage(props: Parameters<typeof GalleryPageContent>[0]) {
+  const { locale } = await props.params;
+  return (
+    <>
+      <PageJsonLd
+        type="CollectionPage"
+        locale={locale}
+        path={`/${locale}/gallery`}
+        name="Gallery | YourHealthFirst Clinic"
+        description="Gallery at YourHealthFirst Clinic, 2 Wimpole Street, London."
+        crumbs={[{ name: "Home", path: `/${locale}` }, { name: "Gallery", path: `/${locale}/gallery` }]}
+      />
+      <GalleryPageContent {...props} />
+    </>
   );
 }

@@ -9,6 +9,7 @@ import { sanityFetch } from "@/sanity/lib/fetch";
 import { TREATMENTS_OVERVIEW_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { getSanityAttribute } from "@/sanity/lib/dataAttribute";
 import { seoMeta } from "@/data/seoMeta";
+import { PageJsonLd } from "@/components/SchemaMarkup";
 
 export async function generateMetadata({
   params,
@@ -118,7 +119,7 @@ function getHref(slug: string) {
   return slugToHref[slug] ?? `/treatments/${slug}`;
 }
 
-export default async function TreatmentsPage({
+async function TreatmentsPageContent({
   params,
 }: {
   params?: Promise<{ locale: string }>;
@@ -352,5 +353,23 @@ export default async function TreatmentsPage({
 
       <Footer sanitySettings={sanitySettings} />
     </div>
+  );
+}
+
+/** Adds the structured data for this page around the page itself. */
+export default async function TreatmentsPage(props: Parameters<typeof TreatmentsPageContent>[0]) {
+  const locale = (props.params ? await props.params : { locale: "en" }).locale || "en";
+  return (
+    <>
+      <PageJsonLd
+        type="CollectionPage"
+        locale={locale}
+        path={`/${locale}/treatments`}
+        name="Treatments | YourHealthFirst Clinic"
+        description="Treatments at YourHealthFirst Clinic, 2 Wimpole Street, London."
+        crumbs={[{ name: "Home", path: `/${locale}` }, { name: "Treatments", path: `/${locale}/treatments` }]}
+      />
+      <TreatmentsPageContent {...props} />
+    </>
   );
 }

@@ -12,6 +12,7 @@ import { SCLEROTHERAPY_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/quer
 import { getSanityAttribute } from "@/sanity/lib/dataAttribute";
 import { urlFor } from "@/sanity/lib/image";
 import { seoMeta } from "@/data/seoMeta";
+import { TreatmentJsonLd } from "@/components/SchemaMarkup";
 
 export async function generateMetadata({
   params,
@@ -180,7 +181,7 @@ function Icon({ name, className }: { name: string; className?: string }) {
   }
 }
 
-export default async function SclerotherapyPage({
+async function SclerotherapyPageContent({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -883,5 +884,16 @@ export default async function SclerotherapyPage({
 
       <Footer sanitySettings={sanitySettings} />
     </div>
+  );
+}
+
+/** Adds the structured data for this page around the page itself. */
+export default async function SclerotherapyPage(props: Parameters<typeof SclerotherapyPageContent>[0]) {
+  const { locale } = await props.params;
+  return (
+    <>
+      <TreatmentJsonLd locale={locale} slug="sclerotherapy" name="Sclerotherapy" description="Sclerotherapy for spider and thread veins at YourHealthFirst Clinic, 2 Wimpole Street, London." />
+      <SclerotherapyPageContent {...props} />
+    </>
   );
 }

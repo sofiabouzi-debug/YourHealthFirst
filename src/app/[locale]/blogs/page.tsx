@@ -9,6 +9,7 @@ import { sanityFetch } from "@/sanity/lib/fetch";
 import { BLOGS_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { getSanityAttribute } from "@/sanity/lib/dataAttribute";
 import { seoMeta } from "@/data/seoMeta";
+import { PageJsonLd } from "@/components/SchemaMarkup";
 
 export async function generateMetadata({
   params,
@@ -72,7 +73,7 @@ const categoryColorBySlug: Record<string, string> = {
   "prp-injections-for-hair-loss": "text-tan bg-tan/10",
 };
 
-export default async function BlogsPage({
+async function BlogsPageContent({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -254,5 +255,23 @@ export default async function BlogsPage({
 
       <Footer sanitySettings={sanitySettings} />
     </div>
+  );
+}
+
+/** Adds the structured data for this page around the page itself. */
+export default async function BlogsPage(props: Parameters<typeof BlogsPageContent>[0]) {
+  const { locale } = await props.params;
+  return (
+    <>
+      <PageJsonLd
+        type="CollectionPage"
+        locale={locale}
+        path={`/${locale}/blogs`}
+        name="Blogs | YourHealthFirst Clinic"
+        description="Blogs at YourHealthFirst Clinic, 2 Wimpole Street, London."
+        crumbs={[{ name: "Home", path: `/${locale}` }, { name: "Blogs", path: `/${locale}/blogs` }]}
+      />
+      <BlogsPageContent {...props} />
+    </>
   );
 }

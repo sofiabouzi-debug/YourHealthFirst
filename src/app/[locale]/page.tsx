@@ -12,6 +12,7 @@ import Footer from "@/components/Footer";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { HOME_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { seoMeta } from "@/data/seoMeta";
+import { WebSiteJsonLd } from "@/components/SchemaMarkup";
 
 export async function generateMetadata({
   params,
@@ -58,7 +59,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function Home() {
+async function HomeContent() {
   const [sanityHome, sanitySettings] = await Promise.all([
     sanityFetch<any>({
       query: HOME_PAGE_QUERY,
@@ -83,5 +84,15 @@ export default async function Home() {
       <BookingSection sanityData={sanityHome} />
       <Footer sanitySettings={sanitySettings} />
     </div>
+  );
+}
+
+/** Adds the structured data for this page around the page itself. */
+export default async function Home() {
+  return (
+    <>
+      <WebSiteJsonLd />
+      <HomeContent />
+    </>
   );
 }

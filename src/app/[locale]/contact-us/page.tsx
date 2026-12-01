@@ -15,6 +15,7 @@ import { CONTACT_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { getSanityAttribute } from "@/sanity/lib/dataAttribute";
 import { urlFor } from "@/sanity/lib/image";
 import { seoMeta } from "@/data/seoMeta";
+import { PageJsonLd } from "@/components/SchemaMarkup";
 
 export async function generateMetadata({
   params,
@@ -61,7 +62,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ContactUsPage({
+async function ContactUsPageContent({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -347,5 +348,23 @@ export default async function ContactUsPage({
 
       <Footer sanitySettings={sanitySettings} />
     </div>
+  );
+}
+
+/** Adds the structured data for this page around the page itself. */
+export default async function ContactUsPage(props: Parameters<typeof ContactUsPageContent>[0]) {
+  const { locale } = await props.params;
+  return (
+    <>
+      <PageJsonLd
+        type="ContactPage"
+        locale={locale}
+        path={`/${locale}/contact-us`}
+        name="Contact YourHealthFirst Clinic"
+        description="How to contact YourHealthFirst Clinic, 2 Wimpole Street, London W1G 0EB."
+        crumbs={[{ name: "Home", path: `/${locale}` }, { name: "Contact us", path: `/${locale}/contact-us` }]}
+      />
+      <ContactUsPageContent {...props} />
+    </>
   );
 }

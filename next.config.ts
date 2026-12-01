@@ -31,7 +31,55 @@ const legacyRedirects: [string, string][] = [
   ["/sofia-bouzian", "/en/about-us"],
   ["/dr-malgorzata-stanzek", "/en/about-us"],
   ["/refund-policy", "/en/price-list"],
+  // Old WordPress pages that Search Console still lists and that used to end in a 404 (checked 1 Dec 2026)
+  ["/polynucleotides", "/en/treatments/polynucleotides"],
+  ["/sclerotherapy-spider-veins", "/en/treatments/sclerotherapy"],
+  ["/sculptra", "/en/treatments/sculptra"],
+  ["/sunekos-treatment", "/en/treatments/sunekos"],
+  ["/our-services/profhilo", "/en/treatments/profhilo"],
+  ["/find-us", "/en/contact-us"],
+  ["/our-services", "/en/treatments"],
+  ["/contactus", "/en/contact-us"],
+  ["/hair-loss-treatment", "/en/treatments/prp-hair-loss"],
+  ["/vitamin-b12-injections-near-me", "/en/treatments/vitamin-b12"],
+  ["/prp-face-body-rejuvenation", "/en/treatments/prp-face-body"],
+  ["/photodynamic-therapy", "/en/photobiodynamic-therapy"],
+  ["/our-services/photodinamic-aesthetic-medicine", "/en/photobiodynamic-therapy"],
+  ["/pricing", "/en/price-list"],
+  ["/mesotherapy", "/en/treatments/mesotherapy"],
+  ["/our-services/mesotherapy", "/en/treatments/mesotherapy"],
+  ["/our-services/cryolipolysis-lose-weight", "/en/treatments/cryolipolysis"],
+  ["/phlebotomy-blood-drawn-and-centrifugal-london", "/en/treatments/phlebotomy"],
+  ["/phlebotomy-blood-drawn-centrifugal-service", "/en/treatments/phlebotomy"],
+  ["/tag/phlebotomy-service", "/en/treatments/phlebotomy"],
+  ["/tag/prp-clinic-in-harley-street", "/en/treatments/prp-hair-loss"],
+  ["/tag/hair-loss-clinic-in-harley-street", "/en/treatments/prp-hair-loss"],
 ];
+
+// Pages that Google already lists without a language in the address (for example /treatments/sculptra).
+// The language middleware sends them to /en with a temporary 307, so Google keeps both addresses and splits the
+// credit between them. A permanent redirect tells Google to use the /en address. The home page "/" is left alone
+// because it chooses the language.
+const noLocaleSections = [
+  "treatments",
+  "price-list",
+  "about-us",
+  "contact-us",
+  "gallery",
+  "press",
+  "blogs",
+  "blog",
+  "photobiodynamic-therapy",
+  "longevity",
+  "home-skincare",
+  "cookie-policy",
+  "privacy-policy",
+  "terms",
+];
+const noLocaleRedirects = noLocaleSections.flatMap((section) => [
+  { source: `/${section}`, destination: `/en/${section}`, permanent: true },
+  { source: `/${section}/:path*`, destination: `/en/${section}/:path*`, permanent: true },
+]);
 
 const nextConfig: NextConfig = {
   images: {
@@ -157,6 +205,7 @@ const nextConfig: NextConfig = {
         destination,
         permanent: true,
       })),
+      ...noLocaleRedirects,
       // Safety nets for old WordPress pages not listed above (specific rules above win)
       { source: "/our-services/:slug", destination: "/en/treatments", permanent: true },
       { source: "/tag/:slug", destination: "/en/blogs", permanent: true },
