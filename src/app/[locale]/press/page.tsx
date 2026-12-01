@@ -8,6 +8,7 @@ import { PRESS_PAGE_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { getSanityAttribute } from "@/sanity/lib/dataAttribute";
 import { urlFor } from "@/sanity/lib/image";
 import { seoMeta } from "@/data/seoMeta";
+import { PageJsonLd } from "@/components/SchemaMarkup";
 
 export async function generateMetadata({
   params,
@@ -81,7 +82,7 @@ const pressImages = [
   { src: "/images/press/press-74.jpg", alt: "Featured press — YourHealthFirst fat-freezing introductory offer" },
 ];
 
-export default async function PressPage({
+async function PressPageContent({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -199,5 +200,23 @@ export default async function PressPage({
 
       <Footer sanitySettings={sanitySettings} />
     </div>
+  );
+}
+
+/** Adds the structured data for this page around the page itself. */
+export default async function PressPage(props: Parameters<typeof PressPageContent>[0]) {
+  const { locale } = await props.params;
+  return (
+    <>
+      <PageJsonLd
+        type="CollectionPage"
+        locale={locale}
+        path={`/${locale}/press`}
+        name="Press | YourHealthFirst Clinic"
+        description="Press at YourHealthFirst Clinic, 2 Wimpole Street, London."
+        crumbs={[{ name: "Home", path: `/${locale}` }, { name: "Press", path: `/${locale}/press` }]}
+      />
+      <PressPageContent {...props} />
+    </>
   );
 }

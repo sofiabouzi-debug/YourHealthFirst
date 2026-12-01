@@ -13,6 +13,7 @@ import { getSanityAttribute } from "@/sanity/lib/dataAttribute";
 import { urlFor } from "@/sanity/lib/image";
 import { seoMeta } from "@/data/seoMeta";
 import PhlebotomyEnglish from "@/components/phlebotomy/PhlebotomyEnglish";
+import { TreatmentJsonLd } from "@/components/SchemaMarkup";
 
 export async function generateMetadata({
   params,
@@ -699,10 +700,21 @@ async function LegacyPhlebotomyPage({
   );
 }
 
-export default async function PhlebotomyPage(props: {
+async function PhlebotomyPageContent(props: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await props.params;
   if (locale === "en") return <PhlebotomyEnglish />;
   return LegacyPhlebotomyPage(props);
+}
+
+/** Adds the structured data for this page around the page itself. */
+export default async function PhlebotomyPage(props: Parameters<typeof PhlebotomyPageContent>[0]) {
+  const { locale } = await props.params;
+  return (
+    <>
+      <TreatmentJsonLd locale={locale} slug="phlebotomy" name="Private Phlebotomy" description="Private blood draws and a centrifuge service at YourHealthFirst Clinic, 2 Wimpole Street, London." />
+      <PhlebotomyPageContent {...props} />
+    </>
+  );
 }
