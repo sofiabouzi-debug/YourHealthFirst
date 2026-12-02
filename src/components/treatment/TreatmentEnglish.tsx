@@ -409,6 +409,9 @@ export default async function TreatmentEnglish(props: TemplateProps) {
               const left = (r.imageSide ?? (ri % 2 === 0 ? "right" : "left")) === "left";
               const hasMedia = Boolean(r.image || r.video);
               const outro = r.outro ? (Array.isArray(r.outro) ? r.outro : [r.outro]) : [];
+              // A row with no picture and only a little text beside a list: stack it, so the left column is not mostly empty
+              const leftChars = (r.heading?.length ?? 0) + (r.subheading?.length ?? 0) + [...(r.text ?? []), ...(r.body ?? []), ...outro].join("").length;
+              const stack = !hasMedia && Boolean(r.items && r.items.length > 0) && leftChars < 380;
               if (r.fullImage) {
                 return (
                   <div key={ri} className="flex flex-col gap-4">
@@ -427,7 +430,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                       ? r.video
                         ? "lg:grid-cols-2 lg:items-center lg:gap-12"
                         : `${left ? "lg:grid-cols-[0.75fr_1.25fr]" : "lg:grid-cols-[1.25fr_0.75fr]"} ${r.imageAspect ? "lg:items-center" : "lg:items-stretch"} lg:gap-12`
-                      : r.items && r.items.length > 0
+                      : r.items && r.items.length > 0 && !stack
                         ? "lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12"
                         : ""
                   }`}
@@ -486,9 +489,11 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                         <ul className={`flex flex-col gap-3 ${r.itemsColumns === 2 ? "sm:grid sm:grid-cols-2 sm:gap-x-8" : ""}`}>{r.items.map(renderItem)}</ul>
                       )
                     ) : null}
-                    {outro.map((p, i) => (
-                      <p key={i} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
-                    ))}
+                    {!stack
+                      ? outro.map((p, i) => (
+                          <p key={i} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
+                        ))
+                      : null}
                     {r.link ? (
                       <a href={r.link.href} target="_blank" rel="noopener noreferrer" className="text-[15px] font-medium text-forest underline underline-offset-4 hover:text-tan">
                         {r.link.text}
@@ -496,7 +501,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                     ) : null}
                   </div>
                   {!hasMedia && r.items && r.items.length > 0 ? (
-                    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <ul className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${stack && r.items.length === 3 ? "lg:grid-cols-3" : ""}`}>
                       {r.items.map((it, i) => {
                         const a = ACCENTS[i % ACCENTS.length];
                         return (
@@ -516,6 +521,11 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                       })}
                     </ul>
                   ) : null}
+                  {stack
+                    ? outro.map((p, i) => (
+                        <p key={i} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
+                      ))
+                    : null}
                 </div>
               );
             })}

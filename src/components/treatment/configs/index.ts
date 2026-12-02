@@ -5,3 +5,7 @@ import "./sculptra";
 import "./sclerotherapy";
 import "./emsculpt-neo";
 import "./prp-hair-loss";
+import "./aqualyx";
+import "./exosome";
+import "./mesotherapy";
+import "./vitamin-b12";

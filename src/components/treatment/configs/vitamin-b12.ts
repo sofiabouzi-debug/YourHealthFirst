@@ -1,0 +1,228 @@
+import type { NewPageConfig } from "../types";
+import { registerNewPage } from "../registry";
+import { consultationLine, draftNote, priceOf } from "./util";
+
+const single = priceOf("vitamin-b12", /^Single injection/i);
+const double = priceOf("vitamin-b12", /^Double injection/i);
+const course4 = priceOf("vitamin-b12", /^Course of 4 single/i);
+const course4Double = priceOf("vitamin-b12", /^Course of 4 double/i);
+
+const cfg: NewPageConfig = {
+  status: "draft",
+  whoImage: { src: "/images/treatments/vitamin-b12/who-panel.jpg", alt: "A glass ampoule of deep rose-red liquid and a sterile syringe on ivory silk in warm golden light" },
+  emailSubject: "Vitamin B12 injection",
+  facts: [
+    { label: "Results", value: "Noticeable within 24 hours, effects typically last about a week", icon: "calendar" },
+    { label: "Starting from", value: `${single} for a single injection`, sub: `Course of 4 ${course4}`, icon: "target" },
+    { label: "Appointment", value: "The injection takes just a few minutes", sub: "Effects typically last about a week", icon: "clock" },
+    { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
+  ],
+  sidebar: {
+    title: "Vitamin B12 injection prices",
+    rows: [
+      { label: "Single injection", value: single },
+      { label: "Double injection", value: double },
+      { label: "Course of 4 single injections", value: course4 },
+      { label: "Course of 4 double injections", value: course4Double },
+    ],
+  },
+  whoForExtra: [
+    "You have a confirmed or suspected vitamin B12 deficiency and want to talk through your options.",
+    "You follow a vegan or vegetarian diet and want a reliable source of B12.",
+    "You feel tired and low on energy, and want to find out whether a B12 injection could help.",
+  ],
+  areas: {
+    title: "B12 injections in London: who they are for",
+    intro:
+      "At YourHealthFirst we offer a B12 injection London service, as single booster shots and as courses. A B12 injection goes straight into the muscle, bypassing the digestive system, so it can help people who do not absorb B12 well from food or tablets. Not everyone who feels tired needs one, so every patient is assessed first. We are at 2 Wimpole Street in Marylebone, in the Harley Street medical district of central London.",
+    cards: [
+      {
+        icon: "shield",
+        title: "Vitamin B12 deficiency",
+        text: "Adults with a confirmed or suspected B12 deficiency may benefit from vitamin B12 injections, which give a direct, highly bioavailable dose.",
+        price: single,
+        priceLabel: "From",
+      },
+      {
+        icon: "user",
+        title: "Vegans and vegetarians",
+        text: "B12 is found naturally in animal products, so vegans, vegetarians and people with coeliac disease can find it hard to get enough from diet alone.",
+        price: single,
+        priceLabel: "From",
+      },
+      {
+        icon: "bolt",
+        title: "Tiredness, brain fog and low mood",
+        text: "Low B12 reduces the body's ability to make healthy red blood cells, which can leave you tired, weak and low on energy. These symptoms can have other causes, so we assess them first.",
+        price: single,
+        priceLabel: "From",
+      },
+      {
+        icon: "box",
+        title: "Absorption problems and some medicines",
+        text: "Some digestive conditions, pernicious anaemia and certain medicines, such as long-term heartburn medication and the contraceptive pill, can increase the risk of low B12.",
+        price: single,
+        priceLabel: "From",
+      },
+      {
+        icon: "clock",
+        title: "Older adults",
+        text: "Low B12 is more common in older adults, and an injection bypasses the digestive system entirely.",
+        price: single,
+        priceLabel: "From",
+      },
+      {
+        icon: "layers",
+        title: "A wellness or weight management programme",
+        text: "B12 injections are sometimes included in a wider wellness or weight management programme. They are not a standalone weight-loss solution, and work best alongside a healthy diet and regular exercise.",
+        price: single,
+        priceLabel: "From",
+      },
+    ],
+  },
+  moments: {
+    title: "What to expect from a B12 injection",
+    intro: "A B12 injection is a short appointment with no downtime. This is how it usually goes.",
+    items: [
+      { when: "Your appointment", icon: "clipboard", text: "The injection takes just a few minutes. It is usually given into the deltoid muscle of the arm, or into the thigh, hip or buttock, depending on what is most comfortable for you." },
+      { when: "During the injection", icon: "check", text: "There is only brief, mild discomfort at the injection site." },
+      { when: "Afterwards", icon: "drop", text: "Mild redness or tenderness at the injection site is the most commonly reported effect. Occasionally patients notice mild diarrhoea, itching or a feeling of swelling, which settles quickly." },
+      { when: "Within about 24 hours", icon: "sparkle", text: "Many patients report a noticeable improvement in energy levels, mental clarity and overall wellbeing within around 24 hours." },
+      { when: "About a week", icon: "calendar", text: "The effect of a single injection typically lasts about a week, although it varies between individuals. B12 is the one water-soluble vitamin your body can store." },
+      { when: "Longer term", icon: "layers", text: "For a diagnosed deficiency, a typical protocol starts with more frequent injections and then tapers to a monthly maintenance shot. Others choose single top-up shots. Sofia advises a schedule that suits you." },
+    ],
+  },
+  prices: {
+    title: "Vitamin B12 injections — price list in London",
+    intro: `B12 injections are priced per injection, or as a course of 4. The consultation is ${consultationLine()}.`,
+    cards: [
+      {
+        title: "Single booster shot",
+        icon: "bolt",
+        accent: 1,
+        rows: [
+          { l: "Single injection", p: single },
+          { l: "Double injection", p: double },
+        ],
+        note: "A quick energy lift, or a top-up between courses.",
+      },
+      {
+        title: "Course of 4",
+        icon: "layers",
+        accent: 2,
+        rows: [
+          { l: "4 single injections", p: course4 },
+          { l: "4 double injections", p: course4Double },
+        ],
+        note: "A course for sustained benefit, particularly for a confirmed deficiency.",
+      },
+    ],
+    footnote: "How many injections you need, and how often, is agreed with Sofia after your consultation.",
+    footnoteConfirm: `the live page says "£50 single shot / £190 course of 4 / £260 course of 6", but the price list says ${single} for a single injection and ${course4} for a course of 4, and has no course of 6. Which prices are current? And what does a "double injection" mean?`,
+    consultationText: "At YourHealthFirst we take your medical history, talk through your symptoms and agree with you whether a B12 injection is right for you, and the schedule to follow.",
+  },
+  compare: {
+    title: "B12 injection or B12 tablets?",
+    intro: "There are two common ways to take extra vitamin B12. At your consultation we explain which is suitable for you.",
+    cards: [
+      {
+        name: "B12 injection",
+        lead: true,
+        rows: [
+          { k: "How it works", v: "An intramuscular injection bypasses the digestive system and delivers the vitamin directly into the bloodstream, so it is far more bioavailable." },
+          { k: "Good for", v: "Patients with absorption problems, and anyone who wants a rapid, highly bioavailable boost." },
+          { k: "Price", v: `${single} for a single injection, ${course4} for a course of 4` },
+        ],
+      },
+      {
+        name: "B12 tablets and food",
+        rows: [
+          { k: "How it works", v: "B12 from food and tablets has to be absorbed through the digestive system. It is found in meat, fish, eggs and dairy, and in some fortified foods." },
+          { k: "Good for", v: "Treatment of deficiency depends on the cause. It may involve tablets or prescribed injections, and a clinician can recommend a plan after an assessment." },
+        ],
+      },
+    ],
+  },
+  steps: {
+    title: "How a B12 injection works in London",
+    note: "A short appointment, with a schedule that suits you",
+    items: [
+      { icon: "consult", title: "Book", text: "Email us (preferred), or call or WhatsApp. Tell us whether you would like a single shot or a course." },
+      { icon: "assess", title: "Consultation", text: "At YourHealthFirst we take your medical history and talk through your symptoms. Do not assume that tiredness means you need a B12 injection." },
+      { icon: "prepare", title: "Your plan", text: "We agree whether a single shot or a course suits you, and how often to repeat it." },
+      { icon: "inject", title: "Injection", text: "The injection takes just a few minutes, into the arm, thigh, hip or buttock, depending on what is most comfortable for you." },
+      { icon: "aftercare", title: "Afterwards", text: "Mild redness or tenderness at the injection site is the most common effect, and it settles quickly." },
+      { icon: "results", title: "Results", text: "Many patients notice more energy and mental clarity within about 24 hours. Sofia advises a schedule that suits you." },
+    ],
+  },
+  approach: "A personalised approach. Sofia advises whether a B12 injection is suitable for you, and a schedule to match, and persistent or worsening symptoms should be discussed with a healthcare professional.",
+  extraFaqs: [
+    {
+      question: "How much does a B12 injection cost in London?",
+      answer: `At YourHealthFirst a single B12 injection is ${single} and a double injection is ${double}. A course of 4 single injections is ${course4} and a course of 4 double injections is ${course4Double}. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says £50 single and £190 course of 4. Please confirm the current prices")}`,
+    },
+    {
+      question: "Where can I have a B12 injection in London?",
+      answer: "At YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
+    },
+    {
+      question: "What are the symptoms of low vitamin B12?",
+      answer: "Symptoms can include tiredness or weakness, pins and needles, problems with balance, and changes in memory, understanding or concentration. These symptoms do not necessarily mean you have a B12 deficiency, and a healthcare professional can advise whether testing is appropriate.",
+    },
+    {
+      question: "Do I need a blood test before a B12 injection?",
+      answer: `A healthcare professional will consider your symptoms and health history and may recommend blood tests. If you are concerned about possible B12 deficiency, book your consultation with Sofia at YourHealthFirst Clinic, and she will advise whether testing is appropriate.${draftNote("do you offer a B12 blood test, or refer patients for one? We can add a link to the phlebotomy page")}`,
+    },
+    {
+      question: "Can I take B12 injections if I am vegan or vegetarian?",
+      answer: "Yes. Vitamin B12 is found naturally in animal products such as meat, fish, eggs and dairy, and people following a vegan diet may need to plan a reliable source. Vegans, vegetarians and people with coeliac disease often find it hard to get enough from diet alone, and an injection bypasses the digestive system.",
+    },
+    {
+      question: "How quickly does a B12 injection work?",
+      answer: "Many patients report a noticeable improvement in energy levels, mental clarity and overall wellbeing within around 24 hours. The effect typically lasts about a week, although it varies between individuals.",
+    },
+    {
+      question: "Are B12 injections safe?",
+      answer: "Vitamin B12 injections are very well tolerated. Mild redness or tenderness at the injection site is the most commonly reported effect, and occasionally patients notice mild diarrhoea, itching or a feeling of swelling, which settles quickly. We take your medical history before any injection.",
+    },
+    {
+      question: "Can B12 injections help with tiredness?",
+      answer: "Low B12 reduces your body's ability to make healthy red blood cells, which can leave you tired, weak and low on energy. Tiredness has many other causes, though, so do not assume it means you need a B12 injection. Persistent or worsening symptoms should be discussed with a healthcare professional.",
+    },
+    {
+      question: "Do I need a consultation first?",
+      answer: `Yes. At YourHealthFirst we take a medical history and talk through your symptoms, so that we can agree whether a B12 injection is right for you. The consultation is ${consultationLine()}.`,
+    },
+    {
+      question: "Who gives the injection?",
+      answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, advises you and gives your injection at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
+    },
+  ],
+  sofia: {
+    stats:
+      'In Google Search Console the current page was shown 1,211 times since 16 October and clicked once, averaging position 37. The searches that include London already reach position 18 to 23, close to page 2, for example "b12 injection london" (84 times at position 23), "b12 injections london" and "vitamin b12 injection london". This is the page closest to page 1 of all the pages we have not yet rebuilt.',
+    found: [
+      "B12 injection London, B12 injections London and vitamin B12 injection London",
+      "Vitamin B12 injections and B12 shots",
+      "B12 injection cost and price",
+      "B12 deficiency symptoms and B12 for vegans",
+      "B12 injection or tablets",
+    ],
+    better: [
+      '"B12 injection London" and "vitamin B12 injections" now appear in the headings and the text, which is how people search',
+      "A clear price table from your price list",
+      "Cards for who a B12 injection is for, a timeline of what to expect and a comparison with tablets",
+      "Ten more questions, including symptoms, safety, vegans and blood tests",
+    ],
+    questions: [
+      "The live page says \"£50 single shot / £190 course of 4 / £260 course of 6\", but the price list says £60 for a single injection, £80 for a double, £200 for a course of 4 singles and £280 for a course of 4 doubles, and there is no course of 6. Which is correct? What does \"double injection\" mean?",
+      "Your page says B12 is \"popular as part of a broader wellness or weight management programme\", and lists benefits such as \"supports digestion, heart health and healthy cholesterol levels\" and \"helps reduce stress\". These are health claims, and advertising rules can be strict about them. We have not changed anything. Do you want to keep this wording or soften it?",
+      "Do you offer a B12 blood test, or refer patients for one? If you do, we can link to the phlebotomy page.",
+      "Is a prescription or a medical questionnaire needed before the injection? We have only written that we take a medical history.",
+      "Please check the cards, the timeline, the steps and the comparison with tablets. They are written from the text already on your page. Please correct anything that is not how you work.",
+    ],
+  },
+};
+
+registerNewPage("vitamin-b12", cfg);
+export default cfg;
