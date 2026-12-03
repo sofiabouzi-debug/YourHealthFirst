@@ -9,3 +9,7 @@ import "./aqualyx";
 import "./exosome";
 import "./mesotherapy";
 import "./vitamin-b12";
+import "./polynucleotides";
+import "./microneedling";
+import "./cryopen";
+import "./photo-aging";

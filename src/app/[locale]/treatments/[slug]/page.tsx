@@ -593,6 +593,69 @@ export default async function TreatmentPage({ params }: Props) {
     </>
   );
 
+  const relatedLinksSection = treatment.relatedLinks && treatment.relatedLinks.length > 0 && (
+        <section className="w-full border-t border-black/8 bg-cream px-5">
+          <div className="mx-auto max-w-[1400px] py-[44px] lg:py-[56px]">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="font-nav text-[12px] font-semibold tracking-[2px] text-tan uppercase">{t("discoverMore")}</span>
+              <span className="h-px max-w-[80px] flex-1 bg-tan/40" />
+            </div>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {treatment.relatedLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href.startsWith("/") && !link.href.startsWith(`/${locale}`) ? `/${locale}${link.href}` : link.href}
+                  className="group flex min-h-[88px] items-center justify-between gap-5 rounded-[16px] border border-[#a37f4a]/40 bg-[linear-gradient(135deg,#b8925a_0%,#d9b98c_50%,#b8925a_100%)] px-7 py-5 shadow-[0_10px_28px_-10px_rgba(120,90,40,0.55)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_-10px_rgba(120,90,40,0.7)]"
+                >
+                  <span className="flex flex-col">
+                    <span className="font-nav text-[12px] font-semibold tracking-[1.5px] text-forest/70 uppercase">{t("clickHereFor")}</span>
+                    <span className="mt-1 font-subheading text-[19px] font-semibold leading-[25px] text-forest lg:text-[22px] lg:leading-[28px]">
+                      {link.label}
+                    </span>
+                  </span>
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-forest text-cream transition-transform duration-300 group-hover:translate-x-1">
+                    <AreaIcon name="arrow" className="h-5 w-5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+
+  const beforeAfterSection = treatment.beforeAfterPairs && treatment.beforeAfterPairs.length > 0 && (
+        <section className="w-full border-t border-black/8 bg-cream px-5">
+          <div className="mx-auto max-w-[1400px] py-[80px] lg:py-[100px]">
+            <h2 className="text-center font-subheading text-[26px] font-medium leading-[32px] tracking-[-1px] text-forest uppercase lg:text-[32px] lg:leading-[38px]">
+              {t("beforeAfter")}
+            </h2>
+            <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
+              {treatment.beforeAfterPairs.map((pair, i) => (
+                <div key={i} className="flex flex-col gap-3">
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="relative overflow-hidden rounded-[10px]" style={{ aspectRatio: "1/1" }}>
+                      <Image src={pair.before} alt={`${pair.label} — before`} fill className="object-cover" />
+                      <span className="absolute left-2 top-2 rounded-[4px] bg-forest/80 px-2 py-1 text-[10px] font-semibold tracking-[1px] text-cream uppercase">
+                        Before
+                      </span>
+                    </div>
+                    <div className="relative overflow-hidden rounded-[10px]" style={{ aspectRatio: "1/1" }}>
+                      <Image src={pair.after} alt={`${pair.label} — after`} fill className="object-cover" />
+                      <span className="absolute left-2 top-2 rounded-[4px] bg-tan px-2 py-1 text-[10px] font-semibold tracking-[1px] text-forest uppercase">
+                        After
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-center font-subheading text-[13px] font-semibold tracking-[1px] text-forest uppercase">
+                    {pair.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+
   const featureImagesSection = (
     <>
       {treatment.featureImages && treatment.featureImages.length > 0 && (
@@ -768,11 +831,13 @@ export default async function TreatmentPage({ params }: Props) {
         sanitySettings={sanitySettings}
         cfg={newPageConfig}
         extraAfterRows={
-          treatment.featureImages?.length || treatment.areaSizeGuide ? (
+          treatment.featureImages?.length || treatment.areaSizeGuide || treatment.beforeAfterPairs?.length || treatment.relatedLinks?.length ? (
             <>
               {!treatment.areaSizeGuideAfterFeatures && areaSizeGuideSection}
               {featureImagesSection}
               {treatment.areaSizeGuideAfterFeatures && areaSizeGuideSection}
+              {beforeAfterSection}
+              {relatedLinksSection}
             </>
           ) : undefined
         }
@@ -1806,35 +1871,7 @@ export default async function TreatmentPage({ params }: Props) {
       {treatment.premiumFeaturesAfterBenefits && premiumFeaturesSection}
 
       {/* Related links — supporting technology / explainer pages */}
-      {treatment.relatedLinks && treatment.relatedLinks.length > 0 && (
-        <section className="w-full border-t border-black/8 bg-cream px-5">
-          <div className="mx-auto max-w-[1400px] py-[44px] lg:py-[56px]">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="font-nav text-[12px] font-semibold tracking-[2px] text-tan uppercase">{t("discoverMore")}</span>
-              <span className="h-px max-w-[80px] flex-1 bg-tan/40" />
-            </div>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {treatment.relatedLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href.startsWith("/") && !link.href.startsWith(`/${locale}`) ? `/${locale}${link.href}` : link.href}
-                  className="group flex min-h-[88px] items-center justify-between gap-5 rounded-[16px] border border-[#a37f4a]/40 bg-[linear-gradient(135deg,#b8925a_0%,#d9b98c_50%,#b8925a_100%)] px-7 py-5 shadow-[0_10px_28px_-10px_rgba(120,90,40,0.55)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_-10px_rgba(120,90,40,0.7)]"
-                >
-                  <span className="flex flex-col">
-                    <span className="font-nav text-[12px] font-semibold tracking-[1.5px] text-forest/70 uppercase">{t("clickHereFor")}</span>
-                    <span className="mt-1 font-subheading text-[19px] font-semibold leading-[25px] text-forest lg:text-[22px] lg:leading-[28px]">
-                      {link.label}
-                    </span>
-                  </span>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-forest text-cream transition-transform duration-300 group-hover:translate-x-1">
-                    <AreaIcon name="arrow" className="h-5 w-5" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {relatedLinksSection}
 
       {/* Treatment areas + Who is it for — icon card variant */}
       {treatment.treatmentAreas && treatment.treatmentAreas.length > 0 && treatment.treatmentAreaIcons && !treatment.treatmentAreasInline && (
@@ -2509,38 +2546,7 @@ export default async function TreatmentPage({ params }: Props) {
       {treatment.areaSizeGuideAfterFeatures && areaSizeGuideSection}
 
       {/* Before / After pairs */}
-      {treatment.beforeAfterPairs && treatment.beforeAfterPairs.length > 0 && (
-        <section className="w-full border-t border-black/8 bg-cream px-5">
-          <div className="mx-auto max-w-[1400px] py-[80px] lg:py-[100px]">
-            <h2 className="text-center font-subheading text-[26px] font-medium leading-[32px] tracking-[-1px] text-forest uppercase lg:text-[32px] lg:leading-[38px]">
-              {t("beforeAfter")}
-            </h2>
-            <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
-              {treatment.beforeAfterPairs.map((pair, i) => (
-                <div key={i} className="flex flex-col gap-3">
-                  <div className="grid grid-cols-2 gap-2">
-                    <div className="relative overflow-hidden rounded-[10px]" style={{ aspectRatio: "1/1" }}>
-                      <Image src={pair.before} alt={`${pair.label} — before`} fill className="object-cover" />
-                      <span className="absolute left-2 top-2 rounded-[4px] bg-forest/80 px-2 py-1 text-[10px] font-semibold tracking-[1px] text-cream uppercase">
-                        Before
-                      </span>
-                    </div>
-                    <div className="relative overflow-hidden rounded-[10px]" style={{ aspectRatio: "1/1" }}>
-                      <Image src={pair.after} alt={`${pair.label} — after`} fill className="object-cover" />
-                      <span className="absolute left-2 top-2 rounded-[4px] bg-tan px-2 py-1 text-[10px] font-semibold tracking-[1px] text-forest uppercase">
-                        After
-                      </span>
-                    </div>
-                  </div>
-                  <p className="text-center font-subheading text-[13px] font-semibold tracking-[1px] text-forest uppercase">
-                    {pair.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {beforeAfterSection}
 
       {/* Supporting diagram (standalone, independent of How It Works) */}
       {treatment.diagramImage && (
