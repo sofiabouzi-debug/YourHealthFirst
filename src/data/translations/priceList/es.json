@@ -250,7 +250,15 @@
         "note": "Gratis con tratamiento"
       },
       {
-        "service": "Tratamiento único",
+        "service": "1 tratamiento (rostro)",
+        "price": "£250"
+      },
+      {
+        "service": "1 tratamiento (cuello)",
+        "price": "£250"
+      },
+      {
+        "service": "1 tratamiento (ojos)",
         "price": "£200"
       },
       {

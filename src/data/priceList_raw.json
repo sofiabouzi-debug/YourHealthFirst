@@ -250,7 +250,15 @@
         "note": "Free with treatment"
       },
       {
-        "service": "Single treatment",
+        "service": "1 treatment (face)",
+        "price": "£250"
+      },
+      {
+        "service": "1 treatment (neck)",
+        "price": "£250"
+      },
+      {
+        "service": "1 treatment (eyes)",
         "price": "£200"
       },
       {
