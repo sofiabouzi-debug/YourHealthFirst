@@ -458,19 +458,19 @@
       },
       {
         "service": "1 soin (visage)",
-        "price": "£400"
+        "price": "£300"
       },
       {
         "service": "Cours de 2 (visage)",
-        "price": "£700"
+        "price": "£500"
       },
       {
         "service": "1 soin (cou)",
-        "price": "£400"
+        "price": "£300"
       },
       {
         "service": "Cours de 2 (cou)",
-        "price": "£700"
+        "price": "£500"
       }
     ]
   },

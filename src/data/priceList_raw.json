@@ -458,19 +458,19 @@
       },
       {
         "service": "1 treatment (face)",
-        "price": "£400"
+        "price": "£300"
       },
       {
         "service": "Course of 2 (face)",
-        "price": "£700"
+        "price": "£500"
       },
       {
         "service": "1 treatment (neck)",
-        "price": "£400"
+        "price": "£300"
       },
       {
         "service": "Course of 2 (neck)",
-        "price": "£700"
+        "price": "£500"
       }
     ]
   },
