@@ -9,6 +9,9 @@ import TreatmentFaqAccordion from "@/components/TreatmentFaqAccordion";
 import DermalFillersEnglish from "@/components/dermalfillers/DermalFillersEnglish";
 import ProfhiloEnglish from "@/components/profhilo/ProfhiloEnglish";
 import SunekosEnglish from "@/components/sunekos/SunekosEnglish";
+import TreatmentEnglish from "@/components/treatment/TreatmentEnglish";
+import { getNewPageConfig } from "@/components/treatment/registry";
+import "@/components/treatment/configs";
 import AntiWrinkleEnglish from "@/components/antiwrinkle/AntiWrinkleEnglish";
 import { treatmentDetails } from "@/data/treatments";
 import { getLocalizedTreatment } from "@/data/localizedTreatments";
@@ -592,6 +595,152 @@ export default async function TreatmentPage({ params }: Props) {
     </>
   );
 
+  const relatedLinksSection = treatment.relatedLinks && treatment.relatedLinks.length > 0 && (
+        <section className="w-full border-t border-black/8 bg-cream px-5">
+          <div className="mx-auto max-w-[1400px] py-[44px] lg:py-[56px]">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="font-nav text-[12px] font-semibold tracking-[2px] text-tan uppercase">{t("discoverMore")}</span>
+              <span className="h-px max-w-[80px] flex-1 bg-tan/40" />
+            </div>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {treatment.relatedLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href.startsWith("/") && !link.href.startsWith(`/${locale}`) ? `/${locale}${link.href}` : link.href}
+                  className="group flex min-h-[88px] items-center justify-between gap-5 rounded-[16px] border border-[#a37f4a]/40 bg-[linear-gradient(135deg,#b8925a_0%,#d9b98c_50%,#b8925a_100%)] px-7 py-5 shadow-[0_10px_28px_-10px_rgba(120,90,40,0.55)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_-10px_rgba(120,90,40,0.7)]"
+                >
+                  <span className="flex flex-col">
+                    <span className="font-nav text-[12px] font-semibold tracking-[1.5px] text-forest/70 uppercase">{t("clickHereFor")}</span>
+                    <span className="mt-1 font-subheading text-[19px] font-semibold leading-[25px] text-forest lg:text-[22px] lg:leading-[28px]">
+                      {link.label}
+                    </span>
+                  </span>
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-forest text-cream transition-transform duration-300 group-hover:translate-x-1">
+                    <AreaIcon name="arrow" className="h-5 w-5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+
+  const beforeAfterSection = treatment.beforeAfterPairs && treatment.beforeAfterPairs.length > 0 && (
+        <section className="w-full border-t border-black/8 bg-cream px-5">
+          <div className="mx-auto max-w-[1400px] py-[80px] lg:py-[100px]">
+            <h2 className="text-center font-subheading text-[26px] font-medium leading-[32px] tracking-[-1px] text-forest uppercase lg:text-[32px] lg:leading-[38px]">
+              {t("beforeAfter")}
+            </h2>
+            <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
+              {treatment.beforeAfterPairs.map((pair, i) => (
+                <div key={i} className="flex flex-col gap-3">
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="relative overflow-hidden rounded-[10px]" style={{ aspectRatio: "1/1" }}>
+                      <Image src={pair.before} alt={`${pair.label} — before`} fill className="object-cover" />
+                      <span className="absolute left-2 top-2 rounded-[4px] bg-forest/80 px-2 py-1 text-[10px] font-semibold tracking-[1px] text-cream uppercase">
+                        Before
+                      </span>
+                    </div>
+                    <div className="relative overflow-hidden rounded-[10px]" style={{ aspectRatio: "1/1" }}>
+                      <Image src={pair.after} alt={`${pair.label} — after`} fill className="object-cover" />
+                      <span className="absolute left-2 top-2 rounded-[4px] bg-tan px-2 py-1 text-[10px] font-semibold tracking-[1px] text-forest uppercase">
+                        After
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-center font-subheading text-[13px] font-semibold tracking-[1px] text-forest uppercase">
+                    {pair.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+
+  const featureImagesSection = (
+    <>
+      {treatment.featureImages && treatment.featureImages.length > 0 && (
+        <section className="w-full px-5">
+          <div className={`mx-auto max-w-[1400px] ${treatment.featureImagesHeading ? "pb-[80px] pt-[40px] lg:pb-[100px] lg:pt-[48px]" : "py-[80px] lg:py-[100px]"}`}>
+            {treatment.featureImagesHeading && (
+              <div className="mb-10 flex items-center gap-4">
+                <h2 className="font-subheading text-[24px] font-medium leading-[30px] tracking-[-1px] text-forest uppercase lg:text-[30px] lg:leading-[36px]">
+                  {treatment.featureImagesHeading}
+                </h2>
+                <div className="flex-1 border-t border-black/8" />
+              </div>
+            )}
+            <div className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${treatment.featureImagesFourUp ? "lg:grid-cols-4" : ""}`}>
+              {treatment.featureImages.filter((f) => !f.premiumGroup).map((feature) => (
+                <div
+                  key={feature.title}
+                  className="overflow-hidden rounded-[12px] border border-black/8 shadow-sm"
+                >
+                  <div
+                    className={`relative w-full ${treatment.featureImagesContain ? "bg-white" : ""}`}
+                    style={{ aspectRatio: treatment.featureImagesContain ? "16/10" : "4/3" }}
+                  >
+                    <Image
+                      src={feature.image}
+                      alt={feature.title}
+                      fill
+                      sizes={treatment.featureImagesFourUp ? "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" : "(min-width: 640px) 50vw, 100vw"}
+                      className={treatment.featureImagesContain ? "object-contain" : "object-cover"}
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-subheading text-[16px] font-semibold leading-[22px] text-forest">
+                      {feature.title}
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-[22px] text-body-text">
+                      {feature.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+              {treatment.featureImages.some((f) => f.premiumGroup) && (
+                <div className="relative overflow-hidden rounded-[18px] border border-[#a37f4a]/40 bg-[linear-gradient(135deg,#b8925a_0%,#dcbf93_50%,#b8925a_100%)] p-5 shadow-[0_20px_50px_-20px_rgba(120,90,40,0.6)] sm:col-span-2 lg:col-span-4 lg:p-8">
+                  <div className="pointer-events-none absolute -right-[8%] -top-[40%] h-[320px] w-[320px] rounded-full bg-white/30 blur-[100px]" />
+                  <div className="relative mb-6 flex items-center gap-4">
+                    <span className="font-subheading text-[18px] font-semibold tracking-[3px] text-forest uppercase lg:text-[22px]">{t("mostPopularTreatments")}</span>
+                    <span className="h-px flex-1 bg-forest/25" />
+                  </div>
+                  <div className="relative grid grid-cols-1 gap-5 md:grid-cols-3">
+                    {treatment.featureImages
+                      .filter((f) => f.premiumGroup)
+                      .map((feature) => (
+                        <div
+                          key={feature.title}
+                          className="overflow-hidden rounded-[14px] border border-white/60 bg-white shadow-md"
+                        >
+                          <div className="relative w-full bg-white" style={{ aspectRatio: "16/10" }}>
+                            <Image
+                              src={feature.image}
+                              alt={feature.title}
+                              fill
+                              sizes="(min-width: 1024px) 30vw, (min-width: 768px) 33vw, 100vw"
+                              className="object-contain"
+                            />
+                          </div>
+                          <div className="p-6">
+                            <h3 className="font-subheading text-[17px] font-semibold leading-[23px] text-forest">
+                              {feature.title}
+                            </h3>
+                            <p className="mt-2 text-[14px] leading-[22px] text-body-text">{feature.description}</p>
+                          </div>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+    </>
+  );
+
   // English anti-wrinkle page: new design. Every word of the current page is kept and shown by this
   // component (it receives the same text the page uses); new content is only added around it.
   if (slug === "anti-wrinkles" && locale === "en") {
@@ -653,6 +802,47 @@ export default async function TreatmentPage({ params }: Props) {
           intro: tServices.has(`${tItem.slug}.description`) ? tServices(`${tItem.slug}.description`) : tItem.intro,
         }))}
         sanitySettings={sanitySettings}
+      />
+    );
+  }
+
+  // English pages that use the shared new design (PRP, fat freezing, Sculptra, sclerotherapy, Emsculpt Neo).
+  // Every word of the current page is kept and shown by the template; new content is only added around it.
+  const newPageConfig = locale === "en" ? getNewPageConfig(slug) : null;
+  if (newPageConfig) {
+    return (
+      <TreatmentEnglish
+        locale={locale}
+        docId={docId}
+        slug={slug}
+        treatment={treatment}
+        title={pageTitle}
+        tagline={pageTagline}
+        intro={pageIntro}
+        body={pageBodyParagraphs}
+        benefits={pageBenefits}
+        suitableFor={pageSuitableFor}
+        faqs={pageFaqs}
+        priceFrom={pagePriceFrom}
+        category={pageCategory}
+        related={relatedTreatments.map((tItem) => ({
+          slug: tItem.slug,
+          title: tServices.has(`${tItem.slug}.title`) ? tServices(`${tItem.slug}.title`) : tItem.title,
+          intro: tServices.has(`${tItem.slug}.description`) ? tServices(`${tItem.slug}.description`) : tItem.intro,
+        }))}
+        sanitySettings={sanitySettings}
+        cfg={newPageConfig}
+        extraAfterRows={
+          treatment.featureImages?.length || treatment.areaSizeGuide || treatment.beforeAfterPairs?.length || treatment.relatedLinks?.length ? (
+            <>
+              {!treatment.areaSizeGuideAfterFeatures && areaSizeGuideSection}
+              {featureImagesSection}
+              {treatment.areaSizeGuideAfterFeatures && areaSizeGuideSection}
+              {beforeAfterSection}
+              {relatedLinksSection}
+            </>
+          ) : undefined
+        }
       />
     );
   }
@@ -1749,35 +1939,7 @@ export default async function TreatmentPage({ params }: Props) {
       {treatment.premiumFeaturesAfterBenefits && premiumFeaturesSection}
 
       {/* Related links — supporting technology / explainer pages */}
-      {treatment.relatedLinks && treatment.relatedLinks.length > 0 && (
-        <section className="w-full border-t border-black/8 bg-cream px-5">
-          <div className="mx-auto max-w-[1400px] py-[44px] lg:py-[56px]">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="font-nav text-[12px] font-semibold tracking-[2px] text-tan uppercase">{t("discoverMore")}</span>
-              <span className="h-px max-w-[80px] flex-1 bg-tan/40" />
-            </div>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {treatment.relatedLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href.startsWith("/") && !link.href.startsWith(`/${locale}`) ? `/${locale}${link.href}` : link.href}
-                  className="group flex min-h-[88px] items-center justify-between gap-5 rounded-[16px] border border-[#a37f4a]/40 bg-[linear-gradient(135deg,#b8925a_0%,#d9b98c_50%,#b8925a_100%)] px-7 py-5 shadow-[0_10px_28px_-10px_rgba(120,90,40,0.55)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_-10px_rgba(120,90,40,0.7)]"
-                >
-                  <span className="flex flex-col">
-                    <span className="font-nav text-[12px] font-semibold tracking-[1.5px] text-forest/70 uppercase">{t("clickHereFor")}</span>
-                    <span className="mt-1 font-subheading text-[19px] font-semibold leading-[25px] text-forest lg:text-[22px] lg:leading-[28px]">
-                      {link.label}
-                    </span>
-                  </span>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-forest text-cream transition-transform duration-300 group-hover:translate-x-1">
-                    <AreaIcon name="arrow" className="h-5 w-5" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {relatedLinksSection}
 
       {/* Treatment areas + Who is it for — icon card variant */}
       {treatment.treatmentAreas && treatment.treatmentAreas.length > 0 && treatment.treatmentAreaIcons && !treatment.treatmentAreasInline && (
@@ -2447,120 +2609,12 @@ export default async function TreatmentPage({ params }: Props) {
       {!treatment.premiumFeaturesAfterBenefits && premiumFeaturesSection}
 
       {/* Feature images (2-up benefit cards with supporting image) */}
-      {treatment.featureImages && treatment.featureImages.length > 0 && (
-        <section className="w-full px-5">
-          <div className={`mx-auto max-w-[1400px] ${treatment.featureImagesHeading ? "pb-[80px] pt-[40px] lg:pb-[100px] lg:pt-[48px]" : "py-[80px] lg:py-[100px]"}`}>
-            {treatment.featureImagesHeading && (
-              <div className="mb-10 flex items-center gap-4">
-                <h2 className="font-subheading text-[24px] font-medium leading-[30px] tracking-[-1px] text-forest uppercase lg:text-[30px] lg:leading-[36px]">
-                  {treatment.featureImagesHeading}
-                </h2>
-                <div className="flex-1 border-t border-black/8" />
-              </div>
-            )}
-            <div className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${treatment.featureImagesFourUp ? "lg:grid-cols-4" : ""}`}>
-              {treatment.featureImages.filter((f) => !f.premiumGroup).map((feature) => (
-                <div
-                  key={feature.title}
-                  className="overflow-hidden rounded-[12px] border border-black/8 shadow-sm"
-                >
-                  <div
-                    className={`relative w-full ${treatment.featureImagesContain ? "bg-white" : ""}`}
-                    style={{ aspectRatio: treatment.featureImagesContain ? "16/10" : "4/3" }}
-                  >
-                    <Image
-                      src={feature.image}
-                      alt={feature.title}
-                      fill
-                      sizes={treatment.featureImagesFourUp ? "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" : "(min-width: 640px) 50vw, 100vw"}
-                      className={treatment.featureImagesContain ? "object-contain" : "object-cover"}
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-subheading text-[16px] font-semibold leading-[22px] text-forest">
-                      {feature.title}
-                    </h3>
-                    <p className="mt-2 text-[14px] leading-[22px] text-body-text">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-              {treatment.featureImages.some((f) => f.premiumGroup) && (
-                <div className="relative overflow-hidden rounded-[18px] border border-[#a37f4a]/40 bg-[linear-gradient(135deg,#b8925a_0%,#dcbf93_50%,#b8925a_100%)] p-5 shadow-[0_20px_50px_-20px_rgba(120,90,40,0.6)] sm:col-span-2 lg:col-span-4 lg:p-8">
-                  <div className="pointer-events-none absolute -right-[8%] -top-[40%] h-[320px] w-[320px] rounded-full bg-white/30 blur-[100px]" />
-                  <div className="relative mb-6 flex items-center gap-4">
-                    <span className="font-subheading text-[18px] font-semibold tracking-[3px] text-forest uppercase lg:text-[22px]">{t("mostPopularTreatments")}</span>
-                    <span className="h-px flex-1 bg-forest/25" />
-                  </div>
-                  <div className="relative grid grid-cols-1 gap-5 md:grid-cols-3">
-                    {treatment.featureImages
-                      .filter((f) => f.premiumGroup)
-                      .map((feature) => (
-                        <div
-                          key={feature.title}
-                          className="overflow-hidden rounded-[14px] border border-white/60 bg-white shadow-md"
-                        >
-                          <div className="relative w-full bg-white" style={{ aspectRatio: "16/10" }}>
-                            <Image
-                              src={feature.image}
-                              alt={feature.title}
-                              fill
-                              sizes="(min-width: 1024px) 30vw, (min-width: 768px) 33vw, 100vw"
-                              className="object-contain"
-                            />
-                          </div>
-                          <div className="p-6">
-                            <h3 className="font-subheading text-[17px] font-semibold leading-[23px] text-forest">
-                              {feature.title}
-                            </h3>
-                            <p className="mt-2 text-[14px] leading-[22px] text-body-text">{feature.description}</p>
-                          </div>
-                        </div>
-                      ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
+      {featureImagesSection}
 
       {treatment.areaSizeGuideAfterFeatures && areaSizeGuideSection}
 
       {/* Before / After pairs */}
-      {treatment.beforeAfterPairs && treatment.beforeAfterPairs.length > 0 && (
-        <section className="w-full border-t border-black/8 bg-cream px-5">
-          <div className="mx-auto max-w-[1400px] py-[80px] lg:py-[100px]">
-            <h2 className="text-center font-subheading text-[26px] font-medium leading-[32px] tracking-[-1px] text-forest uppercase lg:text-[32px] lg:leading-[38px]">
-              {t("beforeAfter")}
-            </h2>
-            <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
-              {treatment.beforeAfterPairs.map((pair, i) => (
-                <div key={i} className="flex flex-col gap-3">
-                  <div className="grid grid-cols-2 gap-2">
-                    <div className="relative overflow-hidden rounded-[10px]" style={{ aspectRatio: "1/1" }}>
-                      <Image src={pair.before} alt={`${pair.label} — before`} fill className="object-cover" />
-                      <span className="absolute left-2 top-2 rounded-[4px] bg-forest/80 px-2 py-1 text-[10px] font-semibold tracking-[1px] text-cream uppercase">
-                        Before
-                      </span>
-                    </div>
-                    <div className="relative overflow-hidden rounded-[10px]" style={{ aspectRatio: "1/1" }}>
-                      <Image src={pair.after} alt={`${pair.label} — after`} fill className="object-cover" />
-                      <span className="absolute left-2 top-2 rounded-[4px] bg-tan px-2 py-1 text-[10px] font-semibold tracking-[1px] text-forest uppercase">
-                        After
-                      </span>
-                    </div>
-                  </div>
-                  <p className="text-center font-subheading text-[13px] font-semibold tracking-[1px] text-forest uppercase">
-                    {pair.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {beforeAfterSection}
 
       {/* Supporting diagram (standalone, independent of How It Works) */}
       {treatment.diagramImage && (
