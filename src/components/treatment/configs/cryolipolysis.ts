@@ -73,8 +73,9 @@ const cfg: NewPageConfig = {
       {
         icon: "chest",
         title: "Fat freezing for the back and bra area",
-        text: "Fat freezing can be used on the back and the bra area, where stubborn fat can be hard to shift.",
-        confirm: "please confirm how many areas the back and the bra area count as, and the price",
+        text: "Fat freezing can be used on the back and the bra area, where stubborn fat can be hard to shift. The back and bra area has a right and a left side, so it counts as two areas.",
+        price: two,
+        priceLabel: "Two areas",
       },
       {
         icon: "jaw",
@@ -102,7 +103,7 @@ const cfg: NewPageConfig = {
   },
   prices: {
     title: "Fat freezing — price list in London",
-    intro: `Fat freezing is priced by the number of areas. One area is any unpaired part of the body, for example the upper or lower abdomen. Two areas are paired parts of the body, for example the arms, inner thighs, outer thighs or love handles.${saving}`,
+    intro: `Fat freezing is priced by the number of areas. One area is any unpaired part of the body, for example the upper or lower abdomen. Two areas are paired parts of the body, for example the arms, inner thighs, outer thighs or love handles. Every right and left side counts as two areas.${saving}`,
     cards: [
       { title: "One area", icon: "target", accent: 1, rows: [{ l: "1 area", p: one }], note: "Any unpaired part of the body, for example the upper or lower abdomen." },
       { title: "Two areas", icon: "layers", accent: 2, rows: [{ l: "2 areas", p: two }], note: "Paired parts of the body, for example the arms, inner thighs, outer thighs or love handles." },
@@ -161,7 +162,7 @@ const cfg: NewPageConfig = {
   extraFaqs: [
     {
       question: "How much does fat freezing cost in London?",
-      answer: `At YourHealthFirst fat freezing is ${one} for one area, ${two} for two areas, ${three} for three areas and ${four} for four areas.${saving} One area is any unpaired part of the body, for example the upper or lower abdomen. Two areas are paired parts of the body, for example the arms, inner thighs, outer thighs or love handles. The consultation is ${consultationLine()}. See the price table on this page or our full price list.`,
+      answer: `At YourHealthFirst fat freezing is ${one} for one area, ${two} for two areas, ${three} for three areas and ${four} for four areas.${saving} One area is any unpaired part of the body, for example the upper or lower abdomen. Two areas are paired parts of the body, for example the arms, inner thighs, outer thighs or love handles. Every right and left side counts as two areas. The consultation is ${consultationLine()}. See the price table on this page or our full price list.`,
     },
     {
       question: "Is cryolipolysis the same as fat freezing?",
@@ -223,7 +224,7 @@ const cfg: NewPageConfig = {
       "A comparison with Emsculpt Neo",
     ],
     questions: [
-      "The price list is per area: 1 area £400, 2 areas £800, 3 areas £1,000, 4 areas £1,200. Please check the cards. We have counted the stomach as one area, and the love handles, thighs and arms as two areas, from the text on your page. How many areas are the back and bra area, the chin, and the knees, and what do they cost?",
+      "The price list is per area: 1 area £400, 2 areas £800, 3 areas £1,000, 4 areas £1,200. Please check the cards. We have counted the stomach as one area, and the love handles, thighs, arms and the back and bra area as two areas, because every right and left side counts as two areas. How many areas are the chin and the knees, and what do they cost?",
       "How long does a fat freezing session take, for one area and for two areas? We have not put a time on the page.",
       "People search for CoolSculpting London about 320 times a month. Which machine do you use, and are you happy for the page to mention CoolSculpting?",
       "Your page says treatment is typically a single session per area, and that a second session after 8 to 12 weeks is optional. Is this still right?",
