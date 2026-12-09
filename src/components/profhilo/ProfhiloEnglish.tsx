@@ -150,25 +150,21 @@ const areaCardsBase: Omit<AreaCard, "price">[] = [
     icon: "chest",
     title: "Profhilo for the décolleté",
     text: "Profhilo is also popular for the décolleté, the skin of the upper chest, where loss of skin quality and laxity can be hard to treat.",
-    confirm: "please confirm you treat the décolleté, and its price",
   },
   {
     icon: "hand",
     title: "Profhilo for the hands",
     text: "Profhilo can be used on the hands, where skin loses hydration and firmness with age.",
-    confirm: "please confirm you treat the hands, and its price",
   },
   {
     icon: "arm",
     title: "Profhilo for the upper arms",
     text: "Profhilo is popular for the upper arms, where skin laxity can be difficult to treat otherwise.",
-    confirm: "please confirm you treat the upper arms, and its price",
   },
   {
     icon: "knee",
     title: "Profhilo for the knees",
     text: "Profhilo is popular for the knees, where skin laxity can be difficult to treat otherwise.",
-    confirm: "please confirm you treat the knees, and its price",
   },
 ];
 
@@ -663,12 +659,6 @@ export default async function ProfhiloEnglish(props: Props) {
             <SectionBars>Profhilo treatment areas in London</SectionBars>
             <p className="mt-4 text-[16px] leading-[26px] text-body-text">
               At YourHealthFirst we offer Profhilo London treatment for the face, neck, décolleté, hands, upper arms and knees. Book a consultation to talk through which areas are right for you. We are at 2 Wimpole Street in Marylebone, in the Harley Street medical district of central London, a few minutes&apos; walk from Oxford Circus and Bond Street.
-              {SHOW_DRAFT_MARKERS ? (
-                <>
-                  {" "}
-                  <Confirm note="Sofia to check the wording in these cards" />
-                </>
-              ) : null}
             </p>
           </div>
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -693,21 +683,6 @@ export default async function ProfhiloEnglish(props: Props) {
                   </div>
                   <p className="text-[15px] leading-[24px] text-body-text">
                     {c.text}
-                    {c.confirm ? (
-                      <>
-                        {" "}
-                        <Confirm note={`Sofia: ${c.confirm}`} />
-                      </>
-                    ) : null}
-                  </p>
-                  <p className="mt-auto text-[14px] text-body-text">
-                    {c.price ? (
-                      <>
-                        One treatment from <strong className="font-subheading text-[16px] font-semibold text-forest">{c.price}</strong>
-                      </>
-                    ) : (
-                      "Price confirmed at your consultation"
-                    )}
                   </p>
                 </div>
               );
@@ -1174,13 +1149,11 @@ export default async function ProfhiloEnglish(props: Props) {
               </h2>
               <ol className="mt-6 flex flex-col gap-3">
                 {[
-                  "Which other areas do you treat with Profhilo: the décolleté, hands, upper arms and knees? Your current page mentions all of them, but your price list only has the face and the neck. What is the price of each area, and is a course of 2 sessions right for each?",
-                  "The page now shows the price list prices: face £400 for one treatment and £700 for a course of 2, and the same for the neck. The current page shows only \"£700 course of 2 (face)\" as the starting price. Which do you want people to see first?",
                   "People search for Profhilo under the eyes (about 170 a month) and Profhilo before and after for the eyes (about 260 a month). Your current page says Profhilo is not designed for under-eye hollows. Do you treat this area, and how would you describe it?",
                   "What aftercare do you advise after Profhilo (for example exercise, heat, alcohol, make-up, touching the skin)? We have not written any, because it is not on your current page.",
                   "In the timeline, the \"After 1 week\" point says the bumps have settled and the skin often looks and feels more hydrated. Is this what patients usually see?",
                   "Please check the comparison of Profhilo, dermal fillers and Sunekos, and the question \"What is the difference between Profhilo and Sunekos?\". We wrote it from the text on your own pages.",
-                  "Please read the card for each area and the steps under \"How Profhilo treatment works\". They are written from the text already on your page. Please correct anything that is not how you work.",
+                  "Please read the steps under \"How Profhilo treatment works\". They are written from the text already on your page. Please correct anything that is not how you work.",
                   "Some people search for Profhilo Structura. Do you offer it, or only the standard Profhilo?",
                   "How long does a Profhilo appointment take? We have not put a time on the page.",
                   "The consultation is shown as £50, free of charge if you go ahead with treatment, as on your price list. Is this right for Profhilo?",
