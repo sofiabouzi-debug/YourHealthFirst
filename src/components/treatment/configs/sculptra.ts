@@ -28,6 +28,7 @@ const cfg: NewPageConfig = {
     "You have noticed your cheeks, temples or jawline have lost volume.",
     "You prefer results that build gradually and look natural to an immediate change.",
     "You are looking for long lasting results (results can last up to 2 years).",
+    "You have lost significant weight after GLP-1 injections (like Mounjaro or Ozempic).",
   ],
   areas: {
     title: "Sculptra treatment areas in London",
