@@ -45,7 +45,7 @@ const cfg: NewPageConfig = {
       {
         icon: "target",
         title: "Fat freezing for the stomach",
-        text: "Fat freezing treats stubborn fat on the upper or lower abdomen. The upper or lower abdomen counts as one area, and all areas are treated with large cups.",
+        text: "Fat freezing treats stubborn fat on the upper or lower abdomen. The upper or lower abdomen counts as one area.",
         price: one,
         priceLabel: "One area",
       },
