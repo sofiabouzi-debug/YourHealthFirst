@@ -298,7 +298,7 @@ export default async function ProfhiloEnglish(props: Props) {
 
   const facts: { label: string; value: string; sub?: string; icon: IconName }[] = [
     { label: t("results"), value: results, icon: "calendar" },
-    { label: t("startingFrom"), value: priceFrom ?? "", sub: facePrice ? `One treatment from ${facePrice}` : undefined, icon: "target" },
+    { label: t("startingFrom"), value: faceCourse ? `${faceCourse} course of 2 (face)` : (priceFrom ?? ""), sub: facePrice ? `One treatment from ${facePrice}` : undefined, icon: "target" },
     { label: "Course", value: "2 sessions, 4 weeks apart", icon: "layers" },
     { label: t("location"), value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ];
