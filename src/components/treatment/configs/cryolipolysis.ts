@@ -88,6 +88,7 @@ const cfg: NewPageConfig = {
   gallery: {
     heading: "Fat freezing before and after in London",
     note: "Fat freezing results build gradually, from about 8 weeks, with the optimal result at 12 to 16 weeks. Every body is different, so results vary.",
+    pick: [10, 11, 15, 17, 18, 19],
   },
   moments: {
     title: "What to expect from fat freezing",
@@ -229,7 +230,7 @@ const cfg: NewPageConfig = {
       "People search for CoolSculpting London about 320 times a month. Which machine do you use, and are you happy for the page to mention CoolSculpting?",
       "Your page says treatment is typically a single session per area, and that a second session after 8 to 12 weeks is optional. Is this still right?",
       "Your page says fat cells are reduced by typically 20 to 25% per session. Are you happy for this to stay on the page?",
-      "The gallery has 19 photos. We show the first 6 on the page, with a link to all of them. Do you want a different selection?",
+      "The gallery has 19 photos. We show 6 on the page from different areas (arms, lower back and love handles, flanks, outer thighs, inner thighs, and outer thighs and under the glutes), with a link to all of them. Do you want a different selection?",
       'Please check the card for each area, the timeline, the steps under "How fat freezing works" and the comparison with Emsculpt Neo. They are written from the text already on your page. Please correct anything that is not how you work.',
     ],
   },

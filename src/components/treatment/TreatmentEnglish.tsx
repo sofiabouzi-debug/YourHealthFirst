@@ -116,9 +116,9 @@ export default async function TreatmentEnglish(props: TemplateProps) {
   };
 
   const galleryImages = treatment.gallery
-    ? Array.from({ length: Math.min(6, treatment.gallery.count) }, (_, i) => ({
-        src: `${treatment.gallery!.folder}/${treatment.gallery!.prefix}-${i + 1}.${treatment.gallery!.ext}`,
-        alt: `${title} before and after in London — result ${i + 1}`,
+    ? (cfg.gallery?.pick ?? Array.from({ length: Math.min(6, treatment.gallery.count) }, (_, i) => i + 1)).map((n) => ({
+        src: `${treatment.gallery!.folder}/${treatment.gallery!.prefix}-${n}.${treatment.gallery!.ext}`,
+        alt: `${title} before and after in London — result ${n}`,
       }))
     : [];
 

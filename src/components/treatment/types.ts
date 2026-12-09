@@ -53,7 +53,7 @@ export type NewPageConfig = {
   /** Extra bullet points added under the existing Suitable For list */
   whoForExtra: string[];
   areas: { title: string; intro: string; introConfirm?: string; cards: AreaCard[] };
-  gallery?: { heading: string; note: string };
+  gallery?: { heading: string; note: string; pick?: number[] };
   moments?: { title: string; intro: string; items: Moment[] };
   prices: {
     title: string;
