@@ -470,19 +470,19 @@
       },
       {
         "service": "1 tratamiento (rostro)",
-        "price": "£400"
+        "price": "£300"
       },
       {
         "service": "Curso de 2 (cara)",
-        "price": "£700"
+        "price": "£500"
       },
       {
         "service": "1 tratamiento (cuello)",
-        "price": "£400"
+        "price": "£300"
       },
       {
         "service": "Curso de 2 (cuello)",
-        "price": "£700"
+        "price": "£500"
       }
     ]
   },

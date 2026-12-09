@@ -940,7 +940,7 @@ export const treatmentDetails: TreatmentDetail[] = [
       "Anyone looking to treat neck and décolleté laxity",
     ],
     results: "Progressive improvement over 4–6 weeks, lasting 6–9 months",
-    priceFrom: "£700 course of 2 (face)",
+    priceFrom: "£500 course of 2 (face)",
     faqs: [
       {
         question: "How many sessions will I need?",
