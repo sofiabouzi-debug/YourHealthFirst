@@ -33,7 +33,7 @@ export const seoMeta = {
   priceList: {
     title: "Aesthetic Treatment Prices London | YourHealthFirst",
     description:
-      "Price list for YourHealthFirst Clinic, London: anti-wrinkle from £100, dermal fillers from £200, Profhilo £400, PRP hair £400. £50 consultation.",
+      "Price list for YourHealthFirst Clinic, London: anti-wrinkle from £100, dermal fillers from £200, Profhilo £300, PRP hair £400. £50 consultation.",
   },
   gallery: {
     title: "Before and After Gallery London | YourHealthFirst",
@@ -72,9 +72,9 @@ export const seoMeta = {
         "Sunekos London (also searched as Sune Kos) at YourHealthFirst on Wimpole Street. A skin booster from £200, with courses of 4. Book a consultation.",
     },
     profhilo: {
-      title: "Profhilo London | Skin Booster from £400 | YourHealthFirst",
+      title: "Profhilo London | Skin Booster from £300 | YourHealthFirst",
       description:
-        "Profhilo London at YourHealthFirst, Wimpole Street: 2 sessions 4 weeks apart, from £400 a treatment. See before and after photos and book a consultation.",
+        "Profhilo London at YourHealthFirst, Wimpole Street: 2 sessions 4 weeks apart, from £300 a treatment. See before and after photos and book a consultation.",
     },
     polynucleotides: {
       title: "Polynucleotides London | Eyes, Face, Neck | YourHealthFirst",
