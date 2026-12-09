@@ -86,7 +86,7 @@ const cfg: NewPageConfig = {
     title: "What to expect after Sculptra",
     intro: "Sculptra works gradually, because it stimulates your own collagen. This is how a course usually unfolds.",
     items: [
-      { when: "On the day", icon: "clipboard", text: "Each session takes about 30 to 45 minutes. A topical anaesthetic may be applied first, and Sculptra contains lidocaine. It is injected in a pattern across the area, then massaged for a few minutes to spread it evenly." },
+      { when: "On the day", icon: "clipboard", text: "Each session takes about 30 to 45 minutes. Lidocaine may be applied first, and Sculptra itself contains lidocaine. It is injected in a pattern across the area, then massaged for a few minutes to spread it evenly." },
       { when: "First few days", icon: "drop", text: "Swelling, redness and small bumps are common and usually settle within days. Massage the area 5 times a day for 5 minutes, for 5 days (the rule of 5s)." },
       { when: "2 to 3 weeks", icon: "sparkle", text: "An improvement in skin firmness is usually noticeable." },
       { when: "About 6 weeks", icon: "bolt", text: "Your next session. Most patients need 2 to 3 sessions, about 6 weeks apart, so each round of collagen builds on the last." },
@@ -156,7 +156,7 @@ const cfg: NewPageConfig = {
     items: [
       { icon: "consult", title: "Book", text: "Email us (preferred), or call or WhatsApp. Tell us which areas you would like to look at." },
       { icon: "assess", title: "Consultation", text: "At YourHealthFirst we discuss your concerns, goals and expectations, assess your suitability and agree a treatment plan with you." },
-      { icon: "prepare", title: "Comfort", text: "A topical anaesthetic may be applied to the treatment area beforehand, and Sculptra itself contains lidocaine, so you may feel only a slight sting." },
+      { icon: "prepare", title: "Comfort", text: "Lidocaine may be applied to the treatment area beforehand, and Sculptra itself contains lidocaine, so you may feel only a slight sting." },
       { icon: "inject", title: "Treatment", text: "Your practitioner carefully injects Sculptra in a pattern to evenly fill each area, then massages it for a few minutes. Each session takes about 30 to 45 minutes." },
       { icon: "aftercare", title: "Aftercare", text: "Massage the area 5 times a day for 5 minutes, for 5 days. Avoid strenuous exercise, sun and saunas for at least 24 hours." },
       { icon: "results", title: "Results", text: "Be patient: results build over several weeks to months as new collagen forms, and can last up to 2 years or more." },

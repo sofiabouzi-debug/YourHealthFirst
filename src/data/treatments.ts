@@ -1408,7 +1408,7 @@ export const treatmentDetails: TreatmentDetail[] = [
         },
         {
           title: "2. Anaesthesia",
-          description: "A topical anaesthetic may be applied to the treatment area beforehand to keep you comfortable throughout.",
+          description: "Lidocaine may be applied to the treatment area beforehand to keep you comfortable throughout.",
         },
         {
           title: "3. Procedure",
