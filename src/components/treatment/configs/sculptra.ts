@@ -27,7 +27,7 @@ const cfg: NewPageConfig = {
   whoForExtra: [
     "You have noticed your cheeks, temples or jawline have lost volume.",
     "You prefer results that build gradually and look natural to an immediate change.",
-    "You have heard of the liquid facelift and want to talk it through before you decide.",
+    "You are looking for long lasting results (results can last up to 2 years).",
   ],
   areas: {
     title: "Sculptra treatment areas in London",
