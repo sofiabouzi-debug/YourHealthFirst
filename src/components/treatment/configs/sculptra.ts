@@ -14,7 +14,7 @@ const cfg: NewPageConfig = {
   facts: [
     { label: "Results", value: "Gradual improvement over 3–6 months, lasting up to 2+ years", icon: "calendar" },
     { label: "Starting from", value: "From £600 per session", sub: `2 sessions (package) ${two}`, icon: "target" },
-    { label: "Course", value: "2 to 3 sessions, about 6 weeks apart", sub: "Each session takes about 30 to 45 minutes", icon: "layers" },
+    { label: "Course", value: "2 to 3 sessions, 2 to 3 months apart", sub: "Each session takes about 30 to 45 minutes", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
   sidebar: {
@@ -83,14 +83,14 @@ const cfg: NewPageConfig = {
       { when: "On the day", icon: "clipboard", text: "Each session takes about 30 to 45 minutes. Lidocaine may be applied first, and Sculptra itself contains lidocaine. It is injected in a pattern across the area, then massaged for a few minutes to spread it evenly." },
       { when: "First few days", icon: "drop", text: "Swelling, redness and small bumps are common and usually settle within days. Massage the area 5 times a day for 5 minutes, for 5 days (the rule of 5s)." },
       { when: "2 to 3 weeks", icon: "sparkle", text: "An improvement in skin firmness is usually noticeable." },
-      { when: "About 6 weeks", icon: "bolt", text: "Your next session. Most patients need 2 to 3 sessions, about 6 weeks apart, so each round of collagen builds on the last." },
+      { when: "2 to 3 months", icon: "bolt", text: "Your next session. Most patients need 2 to 3 sessions, 2 to 3 months apart, so each round of collagen builds on the last." },
       { when: "3 to 6 months", icon: "layers", text: "New collagen forms gradually, replacing lost tissue, so the result builds slowly and looks natural." },
       { when: "Up to 2 years", icon: "calendar", text: "Results can last up to 2 years or more. Follow-up appointments check your progress and whether you need more treatment." },
     ],
   },
   prices: {
     title: "Sculptra — price list in London",
-    intro: `Our Sculptra London prices are per session. Most patients need 2 to 3 sessions, about 6 weeks apart.${saving}`,
+    intro: `Our Sculptra London prices are per session. Most patients need 2 to 3 sessions, 2 to 3 months apart.${saving}`,
     cards: [
       { title: "One session", icon: "bolt", accent: 1, rows: [{ l: "1 session", p: one }], note: "Each session takes about 30 to 45 minutes." },
       { title: "Package of 2 sessions", icon: "layers", accent: 2, rows: [{ l: "2 sessions (package)", p: two }], note: saving.trim() || undefined },
@@ -100,7 +100,7 @@ const cfg: NewPageConfig = {
         accent: 4,
         rows: [
           { l: "Sessions advised", p: "2 to 3" },
-          { l: "Gap between sessions", p: "About 6 weeks" },
+          { l: "Gap between sessions", p: "2 to 3 months" },
           { l: "Results last", p: "Up to 2 years after the 2nd session" },
         ],
         confirm: "is the price per session or per vial, and is there a package for 3 sessions?",
@@ -119,7 +119,7 @@ const cfg: NewPageConfig = {
         rows: [
           { k: "What it does", v: "Poly-L-lactic acid stimulates your own collagen, so volume and firmness return gradually over 3 to 6 months." },
           { k: "Good for", v: "Significant facial volume loss in the cheeks, temples, jawline and lower face, for a subtle, natural result." },
-          { k: "Course", v: "2 to 3 sessions, about 6 weeks apart. Results last up to 2 years or more." },
+          { k: "Course", v: "2 to 3 sessions, 2 to 3 months apart. Results last up to 2 years or more." },
         ],
       },
       {
@@ -146,7 +146,7 @@ const cfg: NewPageConfig = {
   },
   steps: {
     title: "How Sculptra treatment works in London",
-    note: "Most patients need 2 to 3 sessions, about 6 weeks apart",
+    note: "Most patients need 2 to 3 sessions, 2 to 3 months apart",
     items: [
       { icon: "consult", title: "Book", text: "Email us (preferred), or call or WhatsApp. Tell us which areas you would like to look at." },
       { icon: "assess", title: "Consultation", text: "At YourHealthFirst we discuss your concerns, goals and expectations, assess your suitability and agree a treatment plan with you." },
@@ -160,7 +160,7 @@ const cfg: NewPageConfig = {
   extraFaqs: [
     {
       question: "How much does Sculptra cost in London?",
-      answer: `At YourHealthFirst Sculptra is ${one} for one session, and ${two} for a package of 2 sessions.${saving} Most patients need 2 to 3 sessions, about 6 weeks apart. The consultation is ${consultationLine()}. See the price table on this page or our full price list.`,
+      answer: `At YourHealthFirst Sculptra is ${one} for one session, and ${two} for a package of 2 sessions.${saving} Most patients need 2 to 3 sessions, 2 to 3 months apart. The consultation is ${consultationLine()}. See the price table on this page or our full price list.`,
     },
     {
       question: "What is Sculptra, and what is poly-L-lactic acid?",
@@ -180,7 +180,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "What is the difference between Sculptra and Profhilo?",
-      answer: `Sculptra uses poly-L-lactic acid to stimulate your own collagen and gradually rebuild lost facial volume and structure, with a course of 2 to 3 sessions about 6 weeks apart. Profhilo is a high concentration of hyaluronic acid that spreads through the tissue to improve skin hydration, firmness and quality without adding volume, with a course of 2 sessions 4 weeks apart. At your consultation at YourHealthFirst we explain which is suitable for you.${draftNote("please check this comparison of Sculptra and Profhilo")}`,
+      answer: `Sculptra uses poly-L-lactic acid to stimulate your own collagen and gradually rebuild lost facial volume and structure, with a course of 2 to 3 sessions 2 to 3 months apart. Profhilo is a high concentration of hyaluronic acid that spreads through the tissue to improve skin hydration, firmness and quality without adding volume, with a course of 2 sessions 4 weeks apart. At your consultation at YourHealthFirst we explain which is suitable for you.${draftNote("please check this comparison of Sculptra and Profhilo")}`,
     },
     {
       question: "What aftercare is needed after Sculptra?",
