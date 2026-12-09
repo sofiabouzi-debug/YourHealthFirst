@@ -70,12 +70,6 @@ const cfg: NewPageConfig = {
         price: one,
         priceLabel: "From, per session",
       },
-      {
-        icon: "eye",
-        title: "Sculptra for scars and hollow under-eyes",
-        text: "Sculptra is also effective for scars, hollow under-eyes and lip atrophy, where suitable.",
-        confirm: "please confirm you use Sculptra for scars, under the eyes and the lips, and the price",
-      },
     ],
   },
   gallery: {
@@ -182,7 +176,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "Which areas of the face can Sculptra treat?",
-      answer: `Sculptra is ideal for facial volume loss in the cheeks, temples, jawline and lower face, and it is also effective for creases, wrinkles, folds, scars, hollow under-eyes, lip atrophy and general skin laxity. At your consultation at YourHealthFirst we agree which areas to treat.${draftNote("please check this list of areas, because it comes from your current page")}`,
+      answer: `Sculptra is ideal for facial volume loss in the cheeks, temples, jawline and lower face, and it is also effective for creases, wrinkles, folds, lip atrophy and general skin laxity. At your consultation at YourHealthFirst we agree which areas to treat.${draftNote("please check this list of areas, because it comes from your current page")}`,
     },
     {
       question: "What is the difference between Sculptra and Profhilo?",
@@ -230,7 +224,7 @@ const cfg: NewPageConfig = {
     ],
     questions: [
       "Is the price of £600 per session, per vial, or per area? Is there a package for 3 sessions? Your price list has 1 session at £600 and 2 sessions at £1,100.",
-      "Which areas do you treat with Sculptra, and do the prices differ by area? Your page mentions scars, hollow under-eyes and lip atrophy. Do you treat these?",
+      "Which areas do you treat with Sculptra, and do the prices differ by area? We have taken scars and hollow under-eyes off the page. Your current page also mentions lip atrophy. Do you treat this?",
       "People search for Sculptra on the buttocks about 110 times a month. Do you offer this, or only the face?",
       "People search for Sculptra face about 210 times a month and Sculptra side effects about 170. Your page already answers side effects. Is there anything else you would like to say?",
       "Your current page names celebrities (Bella Hadid, Demi Moore, Kendall Jenner, Ariana Grande and the Kardashians). Are you happy for this to stay on the page?",
