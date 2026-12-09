@@ -20,7 +20,7 @@ const cfg: NewPageConfig = {
   facts: [
     { label: "Results", value: "Visible from 8 weeks, optimal results at 12–16 weeks", icon: "calendar" },
     { label: "Starting from", value: "£400 per area", sub: `2 areas ${two}, 3 areas ${three}, 4 areas ${four}`, icon: "target" },
-    { label: "Sessions", value: "Often one session per area", sub: "A second session after 8 to 12 weeks is optional", icon: "layers" },
+    { label: "Sessions", value: "Often one session per area", sub: "Two areas can be treated in one session. A second session after 8 to 12 weeks is optional", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
   sidebar: {
