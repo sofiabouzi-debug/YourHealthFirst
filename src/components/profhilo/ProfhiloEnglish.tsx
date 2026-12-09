@@ -797,8 +797,8 @@ export default async function ProfhiloEnglish(props: Props) {
           </p>
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {[
-              { title: "Profhilo for the face", icon: "face" as IconName, accent: 1, rows: [{ l: "1 treatment", p: facePrice }, { l: "Course of 2", p: faceCourse }] },
-              { title: "Profhilo for the neck", icon: "neck" as IconName, accent: 2, rows: [{ l: "1 treatment", p: neckPrice }, { l: "Course of 2", p: neckCourse }] },
+              { title: "Profhilo for the face", icon: "face" as IconName, accent: 1, rows: [{ l: "1 treatment", p: `From ${facePrice}` }, { l: "Course of 2", p: `From ${faceCourse}` }] },
+              { title: "Profhilo for the neck", icon: "neck" as IconName, accent: 2, rows: [{ l: "1 treatment", p: `From ${neckPrice}` }, { l: "Course of 2", p: `From ${neckCourse}` }] },
             ].map((g) => {
               const a = ACCENTS[g.accent];
               return (
