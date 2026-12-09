@@ -1303,9 +1303,9 @@ export const treatmentDetails: TreatmentDetail[] = [
       "Sculptra (poly-L-lactic acid) is an injectable collagen stimulator that gradually rebuilds lost facial volume and structure over time. Often described as the 'liquid facelift', it produces subtle, nuanced results that look completely natural — as if you've simply aged gracefully. It's a firm favourite among celebrities including Bella Hadid, Demi Moore, Kendall Jenner, Ariana Grande and the Kardashians.",
     body: [
       "Unlike hyaluronic acid fillers that add immediate volume, Sculptra works by stimulating your body's own collagen production. The poly-L-lactic acid microparticles act as a scaffold for new collagen growth, gradually replacing lost tissue over 3–6 months. Sculptra has been used since 1999 for more than 150,000 patients in over 30 countries.",
-      "Sculptra is ideal for patients with significant facial volume loss, particularly in the cheeks, temples, jawline and lower face — it's also effective for creases, wrinkles, folds, scars, hollow under-eyes, lip atrophy and general skin laxity. The natural, progressive nature of the results means there is no dramatic change — just a softer, more youthful version of yourself.",
+      "Sculptra is ideal for patients with significant facial volume loss, particularly in the cheeks, temples, jawline and lower face — it's also effective for creases, wrinkles, folds, lip atrophy and general skin laxity. The natural, progressive nature of the results means there is no dramatic change — just a softer, more youthful version of yourself.",
       "Sculptra's active ingredient — poly-L-lactic acid (PLA) — is biocompatible and fully absorbable, and has a long track record of safe use in medicine, including suture thread and orthopaedic pins and screws. No skin test is required before treatment.",
-      "Treatment usually consists of 2–3 sessions spaced 6 weeks apart. Results build gradually over the following weeks and months as new collagen forms, and can last up to 2 years or more — making Sculptra an excellent long-term investment in skin quality.",
+      "Treatment usually consists of 2–3 sessions spaced 2–3 months apart. Results build gradually over the following weeks and months as new collagen forms, and can last up to 2 years or more — making Sculptra an excellent long-term investment in skin quality.",
     ],
     introRowsShowLegacyBody: true,
     introRows: [
@@ -1408,7 +1408,7 @@ export const treatmentDetails: TreatmentDetail[] = [
         },
         {
           title: "2. Anaesthesia",
-          description: "A topical anaesthetic may be applied to the treatment area beforehand to keep you comfortable throughout.",
+          description: "Lidocaine may be applied to the treatment area beforehand to keep you comfortable throughout.",
         },
         {
           title: "3. Procedure",
@@ -1453,7 +1453,7 @@ export const treatmentDetails: TreatmentDetail[] = [
           heading: "Longer-Term",
           points: [
             "Attend all scheduled follow-up appointments to monitor progress and determine if further treatment is needed.",
-            "Continue to protect your skin with daily sunscreen, even after the initial recovery period.",
+            "Continue to protect your skin with daily SPF 50+, even after the initial recovery period.",
           ],
         },
       ],
@@ -1486,7 +1486,7 @@ export const treatmentDetails: TreatmentDetail[] = [
       {
         question: "How soon will I notice results?",
         answer:
-          "An improvement in skin firmness is usually noticeable 2–3 weeks after treatment. Sculptra then stimulates gradual collagen production, with progressive, natural-looking results developing over the following weeks after each session — typically around 3 sessions, spaced at least 4–6 weeks apart.",
+          "An improvement in skin firmness is usually noticeable 2–3 weeks after treatment. Sculptra then stimulates gradual collagen production, with progressive, natural-looking results developing over the following weeks after each session — typically around 3 sessions, spaced at least 2–3 months apart.",
       },
       {
         question: "How long does Sculptra last?",
@@ -1511,7 +1511,7 @@ export const treatmentDetails: TreatmentDetail[] = [
       {
         question: "How many sessions will I need?",
         answer:
-          "Most patients need 2–3 sessions spaced roughly 6 weeks apart, allowing each round of collagen stimulation to build on the last.",
+          "Most patients need 2–3 sessions spaced roughly 2–3 months apart, allowing each round of collagen stimulation to build on the last.",
       },
       {
         question: "What's the difference between Sculptra and dermal fillers?",
