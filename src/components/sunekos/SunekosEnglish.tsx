@@ -108,6 +108,7 @@ const neckSingle = rawPrice(/^1 treatment \(neck\)/i);
 const eyesSingle = rawPrice(/^1 treatment \(eyes\)/i);
 const faceCourse = rawPrice(/^Course of 4 \(face\)/i);
 const neckCourse = rawPrice(/^Course of 4 \(neck\)/i);
+const eyesCourse = rawPrice(/^Course of 4 \(eyes\)/i);
 const faceSaving = amount(faceSingle) * 4 - amount(faceCourse);
 
 /* ---------------------------------------------------------------- content */
@@ -118,7 +119,7 @@ const whoForExtra: { icon: IconName; text: string }[] = [
   { icon: "shield", text: "You are new to Sunekos and want to talk it through before you decide." },
 ];
 
-type AreaCard = { icon: IconName; title: string; text: string; price?: string; confirm?: string; priceNote?: string };
+type AreaCard = { icon: IconName; title: string; text: string; price?: string; course?: string; confirm?: string; priceNote?: string };
 const areaCardsBase: AreaCard[] = [
   {
     icon: "eye",
@@ -209,6 +210,7 @@ export default async function SunekosEnglish(props: Props) {
   const areaCards: AreaCard[] = areaCardsBase.map((c, i) => ({
     ...c,
     price: i === 0 ? eyesSingle : i === 1 ? faceSingle : i === 2 ? neckSingle : undefined,
+    course: i === 0 ? eyesCourse : i === 1 ? faceCourse : i === 2 ? neckCourse : undefined,
   }));
 
   const extraFaqs: TreatmentFaq[] = [
@@ -218,7 +220,7 @@ export default async function SunekosEnglish(props: Props) {
     },
     {
       question: "How much does Sunekos cost in London?",
-      answer: `Our Sunekos London prices at YourHealthFirst are as follows. A single Sunekos treatment is ${faceSingle} for the face, ${neckSingle} for the neck and ${eyesSingle} for the eyes. A course of 4 for the face is ${faceCourse}, and a course of 4 for the neck is ${neckCourse}.${Number.isFinite(faceSaving) && faceSaving > 0 ? ` A course of 4 for the face costs £${faceSaving} less than four single treatments.` : ""} A standard course is 4 sessions, spaced 7 to 10 days apart. The consultation is ${consultationLine}. See the price table on this page or our full price list.`,
+      answer: `Our Sunekos London prices at YourHealthFirst are as follows. A single Sunekos treatment is ${faceSingle} for the face, ${neckSingle} for the neck and ${eyesSingle} for the eyes. A course of 4 for the face is ${faceCourse}, a course of 4 for the neck is ${neckCourse} and a course of 4 for the eyes is ${eyesCourse}.${Number.isFinite(faceSaving) && faceSaving > 0 ? ` A course of 4 for the face costs £${faceSaving} less than four single treatments.` : ""} A standard course is 4 sessions, spaced 7 to 10 days apart. The consultation is ${consultationLine}. See the price table on this page or our full price list.`,
     },
     {
       question: "What is the difference between Sunekos Performa (previously Sunekos 200) and Sunekos 1200?",
@@ -288,7 +290,7 @@ export default async function SunekosEnglish(props: Props) {
 
   const facts: { label: string; value: string; sub?: string; icon: IconName }[] = [
     { label: t("results"), value: results, icon: "calendar" },
-    { label: t("startingFrom"), value: priceFrom ?? "", sub: `Neck course of 4: ${neckCourse}`, icon: "target" },
+    { label: t("startingFrom"), value: priceFrom ?? "", sub: `Face or neck course of 4: ${faceCourse}`, icon: "target" },
     { label: "Course", value: "4 sessions, 7 to 10 days apart", sub: "The treatment itself takes around 30 minutes", icon: "layers" },
     { label: t("location"), value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ];
@@ -451,6 +453,7 @@ export default async function SunekosEnglish(props: Props) {
                     { label: "1 treatment (eyes)", value: eyesSingle },
                     { label: "Course of 4 (face)", value: faceCourse },
                     { label: "Course of 4 (neck)", value: neckCourse },
+                    { label: "Course of 4 (eyes)", value: eyesCourse },
                   ]
                     .filter((r) => r.value)
                     .map((r) => (
@@ -592,6 +595,12 @@ export default async function SunekosEnglish(props: Props) {
                     {c.price ? (
                       <>
                         Single treatment <strong className="font-subheading text-[16px] font-semibold text-forest">{c.price}</strong>
+                        {c.course ? (
+                          <>
+                            <br />
+                            Course of 4 <strong className="font-subheading text-[16px] font-semibold text-forest">{c.course}</strong>
+                          </>
+                        ) : null}
                       </>
                     ) : (
                       "Price confirmed at your consultation"
@@ -755,9 +764,9 @@ export default async function SunekosEnglish(props: Props) {
           </p>
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {[
-              { title: "Single treatment", icon: "bolt" as IconName, accent: 1, rows: [{ l: "Face", p: faceSingle }, { l: "Neck", p: neckSingle }, { l: "Eyes", p: eyesSingle }] },
-              { title: "Course for the face", icon: "face" as IconName, accent: 2, rows: [{ l: "Course of 4 (face)", p: faceCourse }] },
-              { title: "Course for the neck", icon: "neck" as IconName, accent: 4, rows: [{ l: "Course of 4 (neck)", p: neckCourse }] },
+              { title: "Sunekos for the face", icon: "face" as IconName, accent: 2, rows: [{ l: "1 treatment", p: faceSingle }, { l: "Course of 4", p: faceCourse }] },
+              { title: "Sunekos for the neck", icon: "neck" as IconName, accent: 4, rows: [{ l: "1 treatment", p: neckSingle }, { l: "Course of 4", p: neckCourse }] },
+              { title: "Sunekos under the eyes", icon: "eye" as IconName, accent: 1, rows: [{ l: "1 treatment", p: eyesSingle }, { l: "Course of 4", p: eyesCourse }] },
             ].map((g) => {
               const a = ACCENTS[g.accent];
               return (
@@ -785,11 +794,6 @@ export default async function SunekosEnglish(props: Props) {
                       </li>
                     ))}
                   </ul>
-                  {g.title === "Course for the neck" && SHOW_DRAFT_MARKERS ? (
-                    <p className="text-[13px] leading-[20px]">
-                      <Confirm note="Sofia: £600 for 4 is £150 each, not £175. Which is right?" />
-                    </p>
-                  ) : null}
                 </div>
               );
             })}
@@ -1103,8 +1107,7 @@ export default async function SunekosEnglish(props: Props) {
               </h2>
               <ol className="mt-6 flex flex-col gap-3">
                 {[
-                  "Your price list shows a course of 4 for the neck as \"£600 (£175 each)\", but £600 divided by 4 is £150, and 4 times £175 is £700. Which is right?",
-                  "The price list now has a single treatment for the face (£250), the neck (£250) and the eyes (£200), and a course of 4 for the face and the neck (£600 each). Is the £600 course price still right with the new single prices? What is the price for the décolleté, the hands and the arms or body, and do you treat all of these areas?",
+                  "The price list now has a single treatment for the face (£250), the neck (£250) and the eyes (£200), and a course of 4 for the face (£800), the neck (£800) and the eyes (£600). What is the price for the décolleté, the hands and the arms or body, and do you treat all of these areas?",
                   "Which Sunekos do you use, Performa (previously Sunekos 200), Sunekos 1200, or both, and for which areas? Is the price the same for each?",
                   "About 1,200 people a month search for Sunekos under the eyes, with before and after, reviews and side effects. We have written a card, a question and added your Sunekos Performa under-eye photo to the gallery. Please check the wording.",
                   "Please check the comparison of Sunekos, Profhilo and polynucleotides, and the three questions about them. We wrote them from the text on your own pages.",

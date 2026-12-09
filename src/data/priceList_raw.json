@@ -263,11 +263,15 @@
       },
       {
         "service": "Course of 4 (face)",
-        "price": "£600 (£150 each)"
+        "price": "£800 (£200 each)"
       },
       {
         "service": "Course of 4 (neck)",
-        "price": "£600 (£175 each)"
+        "price": "£800 (£200 each)"
+      },
+      {
+        "service": "Course of 4 (eyes)",
+        "price": "£600 (£150 each)"
       }
     ]
   },

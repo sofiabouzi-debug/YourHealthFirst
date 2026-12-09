@@ -263,11 +263,15 @@
       },
       {
         "service": "Cours de 4 (visage)",
-        "price": "£600 (£150 each)"
+        "price": "£800 (£200 each)"
       },
       {
         "service": "Cours de 4 (cou)",
-        "price": "£600 (£175 each)"
+        "price": "£800 (£200 each)"
+      },
+      {
+        "service": "Cours de 4 (yeux)",
+        "price": "£600 (£150 each)"
       }
     ]
   },

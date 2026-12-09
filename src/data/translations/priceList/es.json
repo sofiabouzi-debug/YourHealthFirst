@@ -262,12 +262,16 @@
         "price": "£200"
       },
       {
-        "service": "Curso de 4 (presencial)",
-        "price": "£600 (£150 each)"
+        "service": "Curso de 4 (rostro)",
+        "price": "£800 (£200 each)"
       },
       {
         "service": "Curso de 4 (cuello)",
-        "price": "£600 (£175 each)"
+        "price": "£800 (£200 each)"
+      },
+      {
+        "service": "Curso de 4 (ojos)",
+        "price": "£600 (£150 each)"
       }
     ]
   },
