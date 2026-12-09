@@ -101,7 +101,7 @@ const cfg: NewPageConfig = {
         rows: [
           { l: "Sessions advised", p: "2 to 3" },
           { l: "Gap between sessions", p: "About 6 weeks" },
-          { l: "Results last", p: "Up to 2+ years" },
+          { l: "Results last", p: "Up to 2 years after the 2nd session" },
         ],
         confirm: "is the price per session or per vial, and is there a package for 3 sessions?",
       },
