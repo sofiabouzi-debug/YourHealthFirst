@@ -174,14 +174,14 @@ const steps: TreatmentStep[] = [
   { icon: "inject", title: "First session", text: "Profhilo is injected at 5 Bio Aesthetic Points on each side of the face. The injections are quick and superficial, with only brief discomfort at each point." },
   { icon: "repeat", title: "Second session", text: "A course is 2 sessions, spaced 4 weeks apart." },
   { icon: "results", title: "Results", text: "Hydration and glow are often visible almost immediately. The fuller skin-remodelling effect on firmness develops over 4 to 6 weeks." },
-  { icon: "aftercare", title: "Aftercare and maintenance", text: "Small bumps at the injection points settle within 24 to 48 hours. A full course lasts 6 to 9 months, and many patients repeat it twice a year." },
+  { icon: "aftercare", title: "Aftercare and maintenance", text: "Small bumps at the injection points settle on the same day. A full course lasts 6 to 9 months, and many patients repeat it twice a year." },
 ];
 
 type Moment = { when: string; text: string; icon: IconName; confirm?: string };
 const moments: Moment[] = [
-  { when: "Straight after", icon: "drop", text: "Small bumps at each injection point are expected. They typically settle within 24 to 48 hours. Mild bruising can occasionally occur." },
+  { when: "Straight after", icon: "drop", text: "Small bumps at each injection point are expected. They typically settle on the same day. Mild bruising can occasionally occur." },
   { when: "First days", icon: "sparkle", text: "Increased hydration and glow are often visible almost immediately." },
-  { when: "After 1 week", icon: "clock", text: "The bumps have settled, and the skin often looks and feels more hydrated.", confirm: "please confirm what patients usually see after one week" },
+  { when: "After 1 week", icon: "clock", text: "The skin often looks and feels more hydrated." },
   { when: "Week 4", icon: "bolt", text: "Your second session, 4 weeks after the first." },
   { when: "4 to 6 weeks", icon: "layers", text: "The fuller skin-remodelling effect on laxity and firmness develops progressively." },
   { when: "6 to 9 months", icon: "calendar", text: "A full course typically lasts 6 to 9 months. Many patients repeat the course twice a year to maintain skin quality." },
@@ -264,11 +264,11 @@ export default async function ProfhiloEnglish(props: Props) {
     },
     {
       question: "What does Profhilo look like after 1 week?",
-      answer: `Small bumps at the injection points typically settle within 24 to 48 hours, so by one week they have normally gone. Skin often looks and feels more hydrated, and the fuller effect on firmness and laxity develops over 4 to 6 weeks. Your second session is 4 weeks after the first.${draftNote("please confirm what patients usually see after one week")}`,
+      answer: `Small bumps at the injection points typically settle on the same day, so by one week they have normally gone. Skin often looks and feels more hydrated, and the fuller effect on firmness and laxity develops over 4 to 6 weeks. Your second session is 4 weeks after the first.`,
     },
     {
       question: "What aftercare is needed after Profhilo?",
-      answer: `Small bumps at the injection points are expected and settle within 24 to 48 hours, and mild bruising can occasionally occur. At your appointment at YourHealthFirst we explain what to do and what to avoid in the days afterwards.${draftNote("please tell us your aftercare advice (for example exercise, heat, alcohol, make-up, touching the skin) so we can add it")}`,
+      answer: `Small bumps at the injection points are expected and settle on the same day, and mild bruising can occasionally occur. At your appointment at YourHealthFirst we explain what to do and what to avoid in the days afterwards.${draftNote("please tell us your aftercare advice (for example exercise, heat, alcohol, make-up, touching the skin) so we can add it")}`,
     },
     {
       question: "Do I need a consultation first?",
@@ -1151,7 +1151,6 @@ export default async function ProfhiloEnglish(props: Props) {
                 {[
                   "People search for Profhilo under the eyes (about 170 a month) and Profhilo before and after for the eyes (about 260 a month). Your current page says Profhilo is not designed for under-eye hollows. Do you treat this area, and how would you describe it?",
                   "What aftercare do you advise after Profhilo (for example exercise, heat, alcohol, make-up, touching the skin)? We have not written any, because it is not on your current page.",
-                  "In the timeline, the \"After 1 week\" point says the bumps have settled and the skin often looks and feels more hydrated. Is this what patients usually see?",
                   "Please check the comparison of Profhilo, dermal fillers and Sunekos, and the question \"What is the difference between Profhilo and Sunekos?\". We wrote it from the text on your own pages.",
                   "Please read the steps under \"How Profhilo treatment works\". They are written from the text already on your page. Please correct anything that is not how you work.",
                   "Some people search for Profhilo Structura. Do you offer it, or only the standard Profhilo?",
