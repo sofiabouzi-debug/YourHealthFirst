@@ -6,7 +6,6 @@ import { getSanityAttribute } from "@/sanity/lib/dataAttribute";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TreatmentFaqAccordion from "@/components/TreatmentFaqAccordion";
-import ProcessDiagrams from "@/components/ProcessDiagrams";
 import type { TreatmentDetail, TreatmentFaq } from "@/data/treatments";
 import priceListRaw from "@/data/priceList_raw.json";
 import { Icon, type IconName } from "../phlebotomy/icons";
@@ -195,7 +194,6 @@ export default async function SunekosEnglish(props: Props) {
     category,
     bodyImage,
     comparisonImage,
-    diagrams,
     care,
     gallery,
     related,
@@ -493,15 +491,6 @@ export default async function SunekosEnglish(props: Props) {
           </div>
         </div>
       </section>
-
-      {/* The existing diagrams: why Performa, and the Performa 200 timeline */}
-      {diagrams && diagrams.length > 0 ? (
-        <section className="w-full px-5">
-          <div className="mx-auto max-w-[1400px] pb-[24px]">
-            <ProcessDiagrams diagrams={diagrams} isRow howItWorks={false} />
-          </div>
-        </section>
-      ) : null}
 
       {/* The existing comparison picture: Sunekos 1200 and Sunekos Performa */}
       {comparisonImage ? (
