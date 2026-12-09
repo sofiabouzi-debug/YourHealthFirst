@@ -1453,7 +1453,7 @@ export const treatmentDetails: TreatmentDetail[] = [
           heading: "Longer-Term",
           points: [
             "Attend all scheduled follow-up appointments to monitor progress and determine if further treatment is needed.",
-            "Continue to protect your skin with daily sunscreen, even after the initial recovery period.",
+            "Continue to protect your skin with daily SPF 50+, even after the initial recovery period.",
           ],
         },
       ],
