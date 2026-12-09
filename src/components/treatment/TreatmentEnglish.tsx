@@ -234,7 +234,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                 </span>
                 <div className="flex flex-col gap-1">
                   <span className="font-nav text-[12px] font-semibold tracking-[2px] text-tan uppercase">{f.label}</span>
-                  <span className="font-subheading text-[15px] font-semibold leading-[21px] text-forest">{f.value}</span>
+                  <span className="font-subheading text-[15px] font-semibold leading-[21px] whitespace-pre-line text-forest">{f.value}</span>
                   {f.sub ? <span className="text-[13px] leading-[19px] text-body-text">{f.sub}</span> : null}
                 </div>
               </div>

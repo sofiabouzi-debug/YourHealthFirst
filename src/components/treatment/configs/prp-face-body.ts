@@ -29,7 +29,8 @@ const cfg: NewPageConfig = {
   },
   facts: [
     { label: "Results", value: "Visible from 2 weeks, full collagen regeneration at 3 months, lasting up to 12–18 months", icon: "calendar" },
-    { label: "Starting from", value: `${standard} (Standard PRP) / ${advanced} (A-PRP HA Cellular Matrix)`, sub: "Prices are per treatment", icon: "target" },
+    { label: "Starting from", value: `${standard} per treatment (Standard PRP)
+${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per treatment", icon: "target" },
     { label: "Course", value: "2 to 3 treatments, 4 to 6 weeks apart", sub: "Each treatment takes about 45 minutes", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
