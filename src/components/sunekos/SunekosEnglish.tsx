@@ -138,7 +138,7 @@ const areaCardsBase: AreaCard[] = [
   {
     icon: "chest",
     title: "Sunekos for the décolleté",
-    text: "Sunekos is suitable for the décolleté, to improve skin quality, firmness and hydration on the upper chest.",
+    text: "Sunekos is suitable for the décolleté, to improve skin quality, firmness and hydration on the upper chest. For the décolleté we use Sunekos 1200.",
     confirm: "please confirm the price for the décolleté",
   },
   {
