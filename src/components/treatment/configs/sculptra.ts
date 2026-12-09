@@ -8,7 +8,7 @@ const save = amount(one) * 2 - amount(two);
 const saving = Number.isFinite(save) && save > 0 ? ` A package of 2 sessions costs £${save} less than two single sessions.` : "";
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
   whoImage: { src: "/images/treatments/sculptra/who-panel.jpg", alt: "A clear glass vial and a single droplet on ivory silk in warm golden light" },
   emailSubject: "Sculptra consultation",
   facts: [
