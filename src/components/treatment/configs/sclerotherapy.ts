@@ -61,12 +61,6 @@ const cfg: NewPageConfig = {
         text: "Most often used on the legs, sclerotherapy can also treat visible veins on other areas of the body.",
         confirm: "please confirm which other areas you treat, and the price",
       },
-      {
-        icon: "face",
-        title: "Thread veins on the face",
-        text: "People often ask about thread veins on the face. At your consultation we assess whether sclerotherapy is suitable for the veins you would like treated.",
-        confirm: "about 1,000 people a month search for thread veins on the face. Do you treat facial veins with sclerotherapy, and how would you describe it?",
-      },
     ],
   },
   gallery: {
@@ -165,10 +159,6 @@ const cfg: NewPageConfig = {
       answer: `For bigger veins, foam sclerotherapy is used instead. The sclerosant is turned into a foam before it is injected, because foam covers a larger surface area than fluid. At your consultation at YourHealthFirst we assess which veins are suitable for treatment and which technique is right for them.`,
     },
     {
-      question: "Can sclerotherapy treat thread veins on the face?",
-      answer: `Sclerotherapy is most commonly used on the legs, and it can also be used to treat visible veins on other areas of the body. At your consultation at YourHealthFirst we assess whether sclerotherapy is suitable for the veins you would like treated.${draftNote("people search for thread veins on the face about 1,000 times a month. Please tell us whether you treat facial veins and how you describe it")}`,
-    },
-    {
       question: "Can I see sclerotherapy before and after photos?",
       answer: `Yes. Our gallery shows real before and after results from patients treated with sclerotherapy at YourHealthFirst Clinic in London. We may also take photographs for a before and after comparison of your own results. Veins fade gradually, and every person is different, so your own results will vary.`,
     },
@@ -195,12 +185,12 @@ const cfg: NewPageConfig = {
   ],
   sofia: {
     stats:
-      'In Google Search Console the current page was shown 3,105 times in the last 3 months and clicked 3 times, averaging position 67 (about page seven). In the UK about 5,400 people a month search for "sclerotherapy", 2,400 for "spider vein treatment" and 1,000 for "thread veins face".',
+      'In Google Search Console the current page was shown 3,105 times in the last 3 months and clicked 3 times, averaging position 67 (about page seven). In the UK about 5,400 people a month search for "sclerotherapy" and 2,400 for "spider vein treatment".',
     found: [
       "Sclerotherapy, sclerotherapy London and sclerotherapy cost",
       "Spider vein removal and spider vein treatment, on the legs",
       "Microsclerotherapy and foam sclerotherapy",
-      "Thread vein removal London and thread veins on the face",
+      "Thread vein removal London",
       "Varicose vein treatment London",
       "Sclerotherapy before and after, side effects and aftercare",
     ],
@@ -213,7 +203,6 @@ const cfg: NewPageConfig = {
     ],
     questions: [
       "Is foam sclerotherapy the same price as the £350 per session (up to 4 to 5 veins), or priced differently? Do you treat varicose veins larger than \"small\" ones?",
-      "About 1,000 people a month search for thread veins on the face. Do you treat facial veins with sclerotherapy, and how would you describe it?",
       "Which other areas of the body besides the legs do you treat, and at what price?",
       "Your page says in one place to leave a two-week gap between treatments on the same area, and in your FAQ that most patients need 1 to 3 sessions spaced 4 to 6 weeks apart. Which is right? We have used the FAQ wording.",
       "This page says you are open Monday to Friday 10am to 7pm and Saturday 12pm to 4pm. Your other treatment pages say Monday to Friday 10am to 6pm, Saturday 12pm to 4pm (doctor appointments only). Which hours are right? We have kept this page's own hours for now.",
