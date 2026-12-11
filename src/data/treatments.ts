@@ -3732,8 +3732,8 @@ export const treatmentDetails: TreatmentDetail[] = [
           subheading: "Max 2.5ml",
           description:
             "To choose between e.g. under eyes, lips, chin, side of the eyes, e.g. for hair — crown area, receding hairline etc, or any other similar size.",
-          image: "/images/treatments/mesotherapy/areas/small-vial.jpg",
-          imageAlt: "A small glass ampoule of golden serum and a fine syringe on ivory silk",
+          image: "/images/treatments/mesotherapy/areas/small-eye-card.jpg",
+          imageAlt: "Close-up of the under-eye area",
           chips: [
             { icon: "eye", label: "Under Eyes" },
             { icon: "lips", label: "Lips" },
@@ -3746,8 +3746,8 @@ export const treatmentDetails: TreatmentDetail[] = [
           subheading: "Max 5ml",
           description:
             "To choose between e.g. full face, neck, hands, scalp, or any other similar size.",
-          image: "/images/treatments/mesotherapy/areas/medium-vial.jpg",
-          imageAlt: "A medium glass vial with a gold cap and a fine syringe on ivory silk",
+          image: "/images/treatments/mesotherapy/areas/medium-neck-card.jpg",
+          imageAlt: "Close-up of the neck and jawline area",
           chips: [
             { icon: "face", label: "Full Face" },
             { icon: "neck", label: "Neck" },
@@ -3761,8 +3761,8 @@ export const treatmentDetails: TreatmentDetail[] = [
           subheading: "Max 10ml",
           description:
             "To choose between e.g. full abdomen, inner thighs, full scalp, or any other similar size.",
-          image: "/images/treatments/mesotherapy/areas/large-vial.jpg",
-          imageAlt: "A large glass bottle of golden serum and a fine syringe on ivory silk",
+          image: "/images/treatments/mesotherapy/areas/large-abdomen-card.jpg",
+          imageAlt: "Close-up of the abdomen area",
           chips: [
             { icon: "body", label: "Abdomen" },
             { icon: "wave", label: "Inner Thighs" },

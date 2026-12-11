@@ -481,7 +481,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                     hasMedia
                       ? r.video
                         ? "lg:grid-cols-2 lg:items-center lg:gap-12"
-                        : `${left ? "lg:grid-cols-[0.75fr_1.25fr]" : "lg:grid-cols-[1.25fr_0.75fr]"} ${r.imageAspect ? "lg:items-center" : "lg:items-stretch"} lg:gap-12`
+                        : `${r.imageAspect ? (left ? "lg:grid-cols-[auto_1fr]" : "lg:grid-cols-[1fr_auto]") : left ? "lg:grid-cols-[0.75fr_1.25fr]" : "lg:grid-cols-[1.25fr_0.75fr]"} ${r.imageAspect ? "lg:items-center" : "lg:items-stretch"} lg:gap-12`
                       : r.items && r.items.length > 0 && !stack
                         ? "lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12"
                         : ""
@@ -504,7 +504,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                           className={`relative mx-auto w-full overflow-hidden rounded-[16px] border border-black/8 shadow-md ${r.imageContain ? "bg-black" : ""} ${
                             r.imageAspect ? "lg:self-start" : "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[240px]"
                           }`}
-                          style={r.imageAspect ? { aspectRatio: r.imageAspect, maxWidth: Math.min(r.imageMaxWidth ?? 460, 480) } : undefined}
+                          style={r.imageAspect ? { aspectRatio: r.imageAspect, width: Math.min(r.imageMaxWidth ?? 460, 480), maxWidth: "100%" } : undefined}
                         >
                           <Image
                             src={r.image.src}
@@ -707,17 +707,17 @@ export default async function TreatmentEnglish(props: TemplateProps) {
           <div className="mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
             <SectionBars>{adv.title}</SectionBars>
             {adv.intro ? <p className="mt-4 max-w-[760px] text-[16px] leading-[26px] text-body-text">{adv.intro}</p> : null}
-            <div className={adv.image ? "mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-12" : ""}>
+            <div className={adv.image ? "mt-8 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-10" : ""}>
               {adv.image ? (
-                <div className="mx-auto w-full" style={{ maxWidth: Math.min(adv.imageMaxWidth ?? 900, 560) }}>
+                <div className="mx-auto w-full lg:self-center" style={{ maxWidth: Math.min(adv.imageMaxWidth ?? 900, 560) }}>
                   <ZoomImage src={adv.image.src} alt={adv.image.alt} />
                 </div>
               ) : null}
-              <div className={adv.image ? "flex flex-col gap-4" : `mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 ${adv.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-6"}`}>
+              <div className={adv.image ? "grid grid-cols-1 auto-rows-fr gap-4 sm:grid-cols-2" : `mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 ${adv.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-6"}`}>
                 {adv.items.map((it, i) => {
                   const a = ACCENTS[i % ACCENTS.length];
                   return (
-                    <div key={it.title} className={`flex flex-col gap-2 rounded-[16px] border p-5 ${adv.image ? "" : cs("lg", i, adv.items.length)}`} style={{ background: a.tint, borderColor: a.line, borderLeft: `4px solid ${a.grad[0]}` }}>
+                    <div key={it.title} className={`flex flex-col justify-center gap-2 rounded-[16px] border p-5 ${adv.image ? (adv.items.length % 2 === 1 && i === adv.items.length - 1 ? "sm:col-span-2" : "") : cs("lg", i, adv.items.length)}`} style={{ background: a.tint, borderColor: a.line, borderLeft: `4px solid ${a.grad[0]}` }}>
                       <h3 className="font-subheading text-[16px] font-semibold text-forest">{it.title}</h3>
                       <p className="text-[15px] leading-[23px] text-body-text">{it.description}</p>
                     </div>
