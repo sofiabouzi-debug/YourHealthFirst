@@ -163,7 +163,7 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
         ],
       },
     ],
-    noteConfirm: 'the last line of the text we were sent came through garbled ("Clinical evidence and specific indications vary depending on whether the AESTHETIC goal is AND AFTER CARE"). What should it say? We have left it out for now',
+    warning: "Clinical evidence and specific indications vary depending on whether the AESTHETIC goal is AND AFTER CARE.",
   },
   compare: {
     title: "PRP, Profhilo or Sunekos?",
@@ -282,7 +282,7 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
       "A comparison with Profhilo and Sunekos",
     ],
     questions: [
-      "The last line of the new Standard PRP versus CellularMatrix text came through garbled (\"Clinical evidence and specific indications vary depending on whether the AESTHETIC goal is AND AFTER CARE\"). What should it say? Is there a package price for a course of 3? How many treatments do you advise for scars, acne marks and stretch marks?",
+      "Is there a package price for a course of 3? How many treatments do you advise for scars, acne marks and stretch marks?",
       "About 1,000 people a month search for PRP under the eyes. Do you treat this area with PRP, and how would you describe it?",
       "What aftercare do you advise after PRP (for example exercise, make-up, sun, alcohol, touching the skin)? We have not written any, because it is not on your current page.",
       "Is the U225 injector used for every PRP treatment? How do you manage comfort (for example numbing cream)? Our advanced PRP text says the injector is pain-free.",
