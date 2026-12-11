@@ -1758,7 +1758,7 @@ export const treatmentDetails: TreatmentDetail[] = [
     contraindications: {
       title: "People Who Should NOT Have PRP Treatment",
       items: [
-        "Heavy smokers, drug and alcohol users",
+        "Drug and alcohol users",
         "Platelet Dysfunction Syndrome",
         "Critical Thrombocytopenia",
         "Hypofibrinogenaemia",

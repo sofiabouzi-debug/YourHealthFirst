@@ -240,7 +240,7 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
     },
     {
       question: "Who should not have PRP?",
-      answer: `PRP is not suitable for everyone. It should not be used for heavy smokers, or drug and alcohol users, or for people with platelet dysfunction syndrome, critical thrombocytopenia, hypofibrinogenaemia, haemodynamic instability, sepsis, acute or chronic infections, chronic liver pathology, anti-coagulation therapy, skin disease or cancer, or severe metabolic and systemic disorders. We take a full medical history at your consultation to confirm whether PRP is suitable for you.`,
+      answer: `PRP is not suitable for everyone. It should not be used for drug and alcohol users, or for people with platelet dysfunction syndrome, critical thrombocytopenia, hypofibrinogenaemia, haemodynamic instability, sepsis, acute or chronic infections, chronic liver pathology, anti-coagulation therapy, skin disease or cancer, or severe metabolic and systemic disorders. We take a full medical history at your consultation to confirm whether PRP is suitable for you.`,
     },
     {
       question: "What aftercare is needed after PRP?",
