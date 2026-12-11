@@ -9,6 +9,7 @@ const course = (price: string, n: number) => (Number.isFinite(amount(price)) ? `
 
 const cfg: NewPageConfig = {
   status: "draft",
+  whoAfterRows: true,
   whoImage: { src: "/images/treatments/mesotherapy/who-panel.jpg", alt: "Two glass ampoules of pale golden serum and a fine syringe on ivory silk in warm golden light" },
   emailSubject: "Mesotherapy consultation",
   facts: [

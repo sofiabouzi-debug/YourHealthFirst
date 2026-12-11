@@ -21,6 +21,7 @@ const ankle = p(/^Ankle/i);
 
 const cfg: NewPageConfig = {
   status: "draft",
+  whoAfterRows: true,
   whoImage: { src: "/images/treatments/aqualyx/who-panel.jpg", alt: "A clear glass vial with a gold cap and a fine cannula on ivory silk in warm golden light" },
   emailSubject: "Aqualyx consultation",
   facts: [

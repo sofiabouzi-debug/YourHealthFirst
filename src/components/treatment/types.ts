@@ -46,6 +46,10 @@ export type NewPageConfig = {
   facts: { label: string; value: string; sub?: string; icon: IconName }[];
   /** Optional picture for the "Who is it for" panel */
   whoImage?: { src: string; alt: string };
+  /** Show the "Who is it for" panel below the intro rows instead of above them */
+  whoAfterRows?: boolean;
+  /** Show neighbouring text-only intro rows as cards side by side, so there are no empty areas */
+  pairTextRows?: boolean;
   /** Optional portrait video shown beside a short text block, after the "Who is it for" panel */
   video?: { src: string; poster: string; label: string; heading: string; paragraphs: string[]; bullets: string[]; closing?: string };
   /** Small price list in the sidebar */

@@ -555,34 +555,34 @@ export default async function TreatmentPage({ params }: Props) {
               {treatment.areaSizeGuide.groups.map((group) => (
                 <div
                   key={group.heading}
-                  className="flex overflow-hidden rounded-[20px] border border-tan/25 bg-white/70 shadow-sm backdrop-blur-sm"
+                  className="group flex flex-col overflow-hidden rounded-[22px] border border-tan/25 bg-white shadow-[0_10px_30px_-14px_rgba(60,40,10,0.35)]"
                 >
-                  <div className="flex min-w-0 flex-1 flex-col gap-3 p-6">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-tan/15 text-tan">
-                      <AreaIcon name={group.icon} className="h-5 w-5" />
-                    </span>
-                    <div className="flex flex-col">
-                      <h3 className="font-display text-[18px] font-bold leading-[22px] text-forest">
-                        {group.heading}
-                      </h3>
-                      <span className="font-nav text-[11px] font-semibold tracking-[1px] text-tan uppercase">
-                        ({group.subheading})
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                    <Image
+                      src={group.image}
+                      alt={group.imageAlt}
+                      fill
+                      sizes="(min-width: 1024px) 30vw, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgba(13,37,25,0.78)_0%,rgba(13,37,25,0)_100%)]" />
+                    <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3">
+                      <h3 className="font-display text-[24px] font-bold leading-[28px] text-white">{group.heading}</h3>
+                      <span className="shrink-0 rounded-full bg-tan px-3.5 py-1.5 font-nav text-[12px] font-bold tracking-[1px] text-forest uppercase">
+                        {group.subheading}
                       </span>
                     </div>
-                    <p className="text-[13px] leading-[20px] text-body-text">{group.description}</p>
-                    <div className="mt-1 flex flex-wrap gap-x-3 gap-y-3 border-t border-tan/20 pt-3">
+                  </div>
+                  <div className="flex flex-1 flex-col gap-4 p-6">
+                    <p className="text-[15px] leading-[24px] text-body-text">{group.description}</p>
+                    <div className="mt-auto flex flex-wrap gap-2 border-t border-tan/25 pt-4">
                       {group.chips.map((chip) => (
-                        <div key={chip.label} className="flex flex-col items-center gap-1.5" style={{ width: "calc(33% - 8px)" }}>
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-tan/15 text-tan">
-                            <AreaIcon name={chip.icon} className="h-3.5 w-3.5" />
-                          </span>
-                          <span className="text-center text-[10px] leading-[12px] text-body-text">{chip.label}</span>
-                        </div>
+                        <span key={chip.label} className="inline-flex items-center gap-2 rounded-full border border-tan/30 bg-cream px-3 py-1.5 text-[13px] leading-[16px] text-forest">
+                          <AreaIcon name={chip.icon} className="h-3.5 w-3.5 text-tan" />
+                          {chip.label}
+                        </span>
                       ))}
                     </div>
-                  </div>
-                  <div className="relative w-[34%] shrink-0">
-                    <Image src={group.image} alt={group.imageAlt} fill className="object-cover" />
                   </div>
                 </div>
               ))}
