@@ -26,7 +26,7 @@ const cfg: NewPageConfig = {
   areas: {
     title: "Sclerotherapy treatment areas in London",
     intro:
-      "At YourHealthFirst we use sclerotherapy for spider veins and small varicose veins on the legs, for larger veins with foam sclerotherapy, and for visible veins on other areas of the body. Book a consultation to talk through which veins are right to treat. We are at 2 Wimpole Street in Marylebone, in the Harley Street medical district of central London, a few minutes' walk from Oxford Circus and Bond Street.",
+      "At YourHealthFirst we use sclerotherapy for spider veins and small varicose veins on the legs, and for larger veins with foam sclerotherapy. Book a consultation to talk through which veins are right to treat. We are at 2 Wimpole Street in Marylebone, in the Harley Street medical district of central London, a few minutes' walk from Oxford Circus and Bond Street.",
     cards: [
       {
         icon: "target",
@@ -54,12 +54,6 @@ const cfg: NewPageConfig = {
         title: "Larger veins: foam sclerotherapy",
         text: "For bigger veins, the solution is turned into a foam before it is injected, because foam covers a larger surface area than fluid.",
         confirm: "please confirm the price of foam sclerotherapy",
-      },
-      {
-        icon: "user",
-        title: "Visible veins on other parts of the body",
-        text: "Most often used on the legs, sclerotherapy can also treat visible veins on other areas of the body.",
-        confirm: "please confirm which other areas you treat, and the price",
       },
     ],
   },
@@ -203,7 +197,6 @@ const cfg: NewPageConfig = {
     ],
     questions: [
       "Is foam sclerotherapy the same price as the £350 per session (up to 4 to 5 veins), or priced differently? Do you treat varicose veins larger than \"small\" ones?",
-      "Which other areas of the body besides the legs do you treat, and at what price?",
       "Your page says in one place to leave a two-week gap between treatments on the same area, and in your FAQ that most patients need 1 to 3 sessions spaced 4 to 6 weeks apart. Which is right? We have used the FAQ wording.",
       "This page says you are open Monday to Friday 10am to 7pm and Saturday 12pm to 4pm. Your other treatment pages say Monday to Friday 10am to 6pm, Saturday 12pm to 4pm (doctor appointments only). Which hours are right? We have kept this page's own hours for now.",
       "Your page says compression stockings are worn for up to three days in one place and up to 3 weeks in another. Which is right?",
