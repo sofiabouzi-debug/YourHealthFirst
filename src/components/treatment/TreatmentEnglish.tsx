@@ -914,7 +914,13 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                     ) : null}
                   </p>
                   <p className="mt-auto text-[14px] text-body-text">
-                    {c.price ? (
+                    {c.prices && c.prices.length > 0 ? (
+                      c.prices.map((pr) => (
+                        <span key={pr.label} className="block">
+                          {pr.label} <strong className="font-subheading text-[16px] font-semibold text-forest">{pr.price}</strong>
+                        </span>
+                      ))
+                    ) : c.price ? (
                       <>
                         {c.priceLabel ?? "From"} <strong className="font-subheading text-[16px] font-semibold text-forest">{c.price}</strong>
                       </>

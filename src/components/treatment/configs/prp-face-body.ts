@@ -62,25 +62,37 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
         icon: "eye",
         title: "PRP under the eyes",
         text: "PRP can be used around the eye area, for crinkling skin and dark circles, to support skin quality where it is suitable.",
-        confirm: "please confirm the price for the eye area",
+        prices: [
+          { label: "Standard PRP", price: `${standard} per treatment` },
+          { label: "A-PRP HA Cellular Matrix", price: `${advanced} per treatment` },
+        ],
       },
       {
         icon: "neck",
         title: "PRP for the neck and décolletage",
         text: "PRP may be considered for selected areas of the neck, chest and décolletage, to improve skin quality and the appearance of lines.",
-        confirm: "please confirm the price for the neck and décolletage",
+        prices: [
+          { label: "Standard PRP", price: `${standard} per treatment` },
+          { label: "A-PRP HA Cellular Matrix", price: `${advanced} per treatment` },
+        ],
       },
       {
         icon: "hand",
         title: "PRP for the hands and arms",
         text: "PRP may be considered for the backs of the hands and the arms, to improve skin quality and texture.",
-        confirm: "please confirm the price for the hands and arms",
+        prices: [
+          { label: "Standard PRP", price: `${standard} per treatment` },
+          { label: "A-PRP HA Cellular Matrix", price: `${advanced} per treatment` },
+        ],
       },
       {
         icon: "layers",
         title: "PRP for scars, acne marks and stretch marks",
         text: "PRP can be used to improve the appearance of selected superficial scars, acne marks and stretch marks, and to support healing.",
-        confirm: "please confirm the price, and how many treatments you advise for scars and marks",
+        prices: [
+          { label: "Standard PRP", price: `${standard} per treatment` },
+          { label: "A-PRP HA Cellular Matrix", price: `${advanced} per treatment` },
+        ],
       },
       {
         icon: "drop",
@@ -118,7 +130,7 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
           { l: "Gap between treatments", p: "4 to 6 weeks" },
           { l: "Top-ups", p: "6 to 24 months" },
         ],
-        confirm: "is there a package price for a course of 3, and do the prices change for the eyes, neck, hands or body?",
+        confirm: "is there a package price for a course of 3?",
       },
     ],
     footnote: "The exact number of treatments depends on the health and age of your skin and is agreed at your consultation.",
@@ -241,7 +253,7 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
       "A comparison with Profhilo and Sunekos",
     ],
     questions: [
-      "The price list has Standard PRP at £399 and A-PRP HA Cellular Matrix at £599 per treatment. Do the prices change for the eyes, neck, hands, scars or body? Is there a package price for a course of 3?",
+      "Is there a package price for a course of 3? How many treatments do you advise for scars, acne marks and stretch marks?",
       "About 1,000 people a month search for PRP under the eyes. Do you treat this area with PRP, and how would you describe it?",
       "What aftercare do you advise after PRP (for example exercise, make-up, sun, alcohol, touching the skin)? We have not written any, because it is not on your current page.",
       "Is the U225 injector used for every PRP treatment? How do you manage comfort (for example numbing cream)? Our advanced PRP text says the injector is pain-free.",

@@ -13,6 +13,8 @@ export type AreaCard = {
   price?: string;
   /** Wording shown in front of the price, default "From" */
   priceLabel?: string;
+  /** Several prices, one per line, used instead of price when a card has more than one */
+  prices?: { label: string; price: string }[];
   /** A question for Sofia, shown in yellow on the draft */
   confirm?: string;
 };
