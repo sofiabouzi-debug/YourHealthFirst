@@ -127,13 +127,14 @@ export default async function TreatmentEnglish(props: TemplateProps) {
   const rows = treatment.introRows ?? [];
   // Rows with no picture and at most one list item: when the page asks for it, neighbouring ones are shown as cards side by side, so there is no empty space
   const isTextOnlyRow = (r: (typeof rows)[number]) => !r.image && !r.video && !r.fullImage && (r.items?.length ?? 0) <= 1;
-  const rowGroups: { i?: number; run?: number[] }[] = [];
+  const rowGroups: { i?: number; run?: number[]; cmp?: boolean }[] = [];
   rows.forEach((r, i) => {
     if (cfg.pairTextRows && isTextOnlyRow(r)) {
       const last = rowGroups[rowGroups.length - 1];
       if (last?.run) last.run.push(i);
       else rowGroups.push({ run: [i] });
     } else rowGroups.push({ i });
+    if (cfg.typeCompare && r.heading === cfg.typeCompare.afterRow) rowGroups.push({ cmp: true });
   });
   const showLegacyBody = !rows.length || treatment.introRowsShowLegacyBody;
   /* A short intro beside a tall sidebar leaves an empty block, so those pages stack the price and booking cards under the intro */
@@ -419,6 +420,57 @@ export default async function TreatmentEnglish(props: TemplateProps) {
         <section className="w-full px-5">
           <div className="mx-auto flex max-w-[1400px] flex-col gap-14 pb-[56px] lg:gap-16 lg:pb-[72px]">
             {rowGroups.map((g, gi) => {
+              if (g.cmp && cfg.typeCompare) {
+                const tc = cfg.typeCompare;
+                return (
+                  <div key="type-compare" className="overflow-hidden rounded-[24px] border border-tan/30 bg-[linear-gradient(135deg,#fbf6ec_0%,#f3e7d2_100%)] shadow-[0_18px_44px_-24px_rgba(60,45,20,0.35)]">
+                    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                      <div className="relative min-h-[260px] lg:min-h-full">
+                        <Image src={tc.image.src} alt={tc.image.alt} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0f2a1d]/85 to-transparent p-5 pt-16">
+                          <p className="font-subheading text-[13px] font-semibold tracking-[1.6px] text-white uppercase">{tc.image.caption}</p>
+                        </div>
+                      </div>
+                      <div className="flex flex-col gap-5 p-7 lg:p-10">
+                        <p className="font-subheading text-[12px] font-semibold tracking-[2.4px] text-tan uppercase">{tc.eyebrow}</p>
+                        <h2 className="font-subheading text-[24px] leading-[30px] font-semibold tracking-[-0.5px] text-forest uppercase lg:text-[28px] lg:leading-[34px]">{tc.title}</h2>
+                        <p className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{tc.intro}</p>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 gap-5 px-5 pb-5 md:grid-cols-2 lg:px-8 lg:pb-8">
+                      {tc.cards.map((card) => (
+                        <div key={card.name} className={`flex flex-col gap-4 rounded-[18px] border bg-white p-6 ${card.lead ? "border-tan/40" : "border-forest/20"}`} style={{ borderTop: `4px solid ${card.lead ? "#c8a46a" : "#1f5a3d"}` }}>
+                          <h3 className="font-subheading text-[15px] font-bold tracking-[1.2px] text-forest uppercase">{card.name}</h3>
+                          <dl className="flex flex-col gap-3">
+                            {card.rows.map((row) => (
+                              <div key={row.k} className="flex flex-col gap-1 border-t border-tan/20 pt-3 first:border-t-0 first:pt-0">
+                                <dt className="font-subheading text-[12px] font-semibold tracking-[1.2px] text-tan uppercase">{row.k}</dt>
+                                <dd className="text-[15px] leading-[24px] text-body-text">{row.v}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        </div>
+                      ))}
+                    </div>
+                    {tc.warning || tc.noteConfirm ? (
+                      <div className="mx-5 mb-5 flex items-start gap-3 rounded-[14px] border border-[#d9b25f]/50 bg-[#fff7e1] p-4 lg:mx-8 lg:mb-8">
+                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e8b93b] text-white">
+                          <Icon name="shield" className="h-4 w-4" />
+                        </span>
+                        <p className="text-[15px] leading-[24px] text-body-text">
+                          {tc.warning}
+                          {tc.noteConfirm ? (
+                            <>
+                              {" "}
+                              <Confirm note={`Sofia: ${tc.noteConfirm}`} />
+                            </>
+                          ) : null}
+                        </p>
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              }
               if (g.run) {
                 return (
                   <div key={`run-${gi}`} className="grid grid-cols-1 gap-6 lg:grid-cols-2">

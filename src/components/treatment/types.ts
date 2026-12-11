@@ -69,6 +69,17 @@ export type NewPageConfig = {
     footnoteConfirm?: string;
     consultationText: string;
   };
+  /** A comparison block with a picture, placed straight after the intro row whose heading matches afterRow */
+  typeCompare?: {
+    afterRow: string;
+    eyebrow: string;
+    title: string;
+    intro: string;
+    image: { src: string; alt: string; caption: string };
+    cards: CompareCard[];
+    warning?: string;
+    noteConfirm?: string;
+  };
   compare?: { title: string; intro: string; introConfirm?: string; cards: CompareCard[] };
   steps: { title: string; items: TreatmentStep[]; note: string };
   approach: string;

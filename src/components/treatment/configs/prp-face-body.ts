@@ -136,6 +136,40 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
     footnote: "The exact number of treatments depends on the health and age of your skin and is agreed at your consultation.",
     consultationText: "At YourHealthFirst we take your medical history, look at your skin and agree with you whether PRP is right for you, which type, and which areas to treat.",
   },
+  typeCompare: {
+    afterRow: "How Does PRP Skin Rejuvenation Work?",
+    eyebrow: "Key differences",
+    title: "Standard PRP or RegenLab CellularMatrix?",
+    intro:
+      "Standard platelet-rich plasma (PRP) contains only concentrated platelets and plasma from your own blood, whereas RegenLab CellularMatrix combines that same autologous PRP with non-crosslinked hyaluronic acid (HA) in one closed preparation.",
+    image: {
+      src: "/images/treatments/prp-face-body/cellularmatrix-tubes.jpg",
+      alt: "RegenLab CellularMatrix BCT-HA tubes in their sterile tray",
+      caption: "RegenLab CellularMatrix BCT-HA kit",
+    },
+    cards: [
+      {
+        name: "Standard PRP",
+        lead: true,
+        rows: [
+          { k: "Composition", v: "Consists solely of plasma and concentrated platelets (which vary in platelet and white-blood-cell levels depending on the preparation kit and spin protocol)." },
+          { k: "How it acts", v: "Relies on growth factors released by platelets to support tissue repair, collagen production, or healing signals." },
+          { k: "Preparation and consistency", v: "Standard PRP protocols differ widely across clinics and systems." },
+          { k: "Suitability", v: "Contains only autologous blood components." },
+        ],
+      },
+      {
+        name: "RegenLab CellularMatrix",
+        rows: [
+          { k: "Composition", v: "Adds linear, non-crosslinked hyaluronic acid directly to the PRP after centrifugation." },
+          { k: "How it acts", v: "Pairs those platelet signals with HA, which binds water, provides immediate hydration or lubrication, and acts as a supportive matrix." },
+          { k: "Preparation and consistency", v: "As noted on RegenLab, CellularMatrix uses a closed tube with an anticoagulant, separator gel, and HA so the separated plasma/platelets and HA can be mixed in a single workflow." },
+          { k: "Suitability", v: "Because CellularMatrix includes HA, it is not suitable for people with an HA sensitivity or allergy." },
+        ],
+      },
+    ],
+    noteConfirm: 'the last line of the text we were sent came through garbled ("Clinical evidence and specific indications vary depending on whether the AESTHETIC goal is AND AFTER CARE"). What should it say? We have left it out for now',
+  },
   compare: {
     title: "PRP, Profhilo or Sunekos?",
     intro: "These treatments all improve skin quality rather than adding volume, and they work in different ways. At your consultation we explain which is suitable for you.",
@@ -253,7 +287,7 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
       "A comparison with Profhilo and Sunekos",
     ],
     questions: [
-      "Is there a package price for a course of 3? How many treatments do you advise for scars, acne marks and stretch marks?",
+      "The last line of the new Standard PRP versus CellularMatrix text came through garbled (\"Clinical evidence and specific indications vary depending on whether the AESTHETIC goal is AND AFTER CARE\"). What should it say? Is there a package price for a course of 3? How many treatments do you advise for scars, acne marks and stretch marks?",
       "About 1,000 people a month search for PRP under the eyes. Do you treat this area with PRP, and how would you describe it?",
       "What aftercare do you advise after PRP (for example exercise, make-up, sun, alcohol, touching the skin)? We have not written any, because it is not on your current page.",
       "Is the U225 injector used for every PRP treatment? How do you manage comfort (for example numbing cream)? Our advanced PRP text says the injector is pain-free.",
