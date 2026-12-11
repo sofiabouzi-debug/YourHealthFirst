@@ -75,7 +75,7 @@ export type NewPageConfig = {
     eyebrow: string;
     title: string;
     intro: string;
-    image: { src: string; alt: string; caption: string };
+    image?: { src: string; alt: string; caption: string };
     cards: CompareCard[];
     warning?: string;
     noteConfirm?: string;

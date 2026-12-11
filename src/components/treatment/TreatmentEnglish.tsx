@@ -424,13 +424,15 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                 const tc = cfg.typeCompare;
                 return (
                   <div key="type-compare" className="overflow-hidden rounded-[24px] border border-tan/30 bg-[linear-gradient(135deg,#fbf6ec_0%,#f3e7d2_100%)] shadow-[0_18px_44px_-24px_rgba(60,45,20,0.35)]">
-                    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-                      <div className="relative min-h-[260px] lg:min-h-full">
-                        <Image src={tc.image.src} alt={tc.image.alt} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
-                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0f2a1d]/85 to-transparent p-5 pt-16">
-                          <p className="font-subheading text-[13px] font-semibold tracking-[1.6px] text-white uppercase">{tc.image.caption}</p>
+                    <div className={tc.image ? "grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "grid grid-cols-1"}>
+                      {tc.image ? (
+                        <div className="relative min-h-[260px] lg:min-h-full">
+                          <Image src={tc.image.src} alt={tc.image.alt} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0f2a1d]/85 to-transparent p-5 pt-16">
+                            <p className="font-subheading text-[13px] font-semibold tracking-[1.6px] text-white uppercase">{tc.image.caption}</p>
+                          </div>
                         </div>
-                      </div>
+                      ) : null}
                       <div className="flex flex-col gap-5 p-7 lg:p-10">
                         <p className="font-subheading text-[12px] font-semibold tracking-[2.4px] text-tan uppercase">{tc.eyebrow}</p>
                         <h2 className="font-subheading text-[24px] leading-[30px] font-semibold tracking-[-0.5px] text-forest uppercase lg:text-[28px] lg:leading-[34px]">{tc.title}</h2>

@@ -142,11 +142,6 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
     title: "Standard PRP or RegenLab CellularMatrix?",
     intro:
       "Standard platelet-rich plasma (PRP) contains only concentrated platelets and plasma from your own blood, whereas RegenLab CellularMatrix combines that same autologous PRP with non-crosslinked hyaluronic acid (HA) in one closed preparation.",
-    image: {
-      src: "/images/treatments/prp-face-body/cellularmatrix-tubes.jpg",
-      alt: "RegenLab CellularMatrix BCT-HA tubes in their sterile tray",
-      caption: "RegenLab CellularMatrix BCT-HA kit",
-    },
     cards: [
       {
         name: "Standard PRP",
