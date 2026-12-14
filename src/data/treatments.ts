@@ -2291,11 +2291,11 @@ export const treatmentDetails: TreatmentDetail[] = [
       },
       {
         image: {
-          src: "/images/treatments/exosome/sofia-facial-exosome-treatment.jpg",
-          alt: "Sofia Bouzian administering EXO OX exosome therapy to the face",
+          src: "/images/treatments/exosome/sofia-microneedling-exosome-treatment.jpg",
+          alt: "Sofia Bouzian performing EXO OX exosome microneedling on the face",
         },
         imageSide: "left",
-        imageAspect: "969/1081",
+        imageAspect: "1188/1324",
         body: [
           "Exosomes are microscopic extracellular vesicles involved in cell-to-cell communication. They contain biologically active molecules that are being investigated for their potential role in cellular signalling, tissue repair, inflammation and regenerative processes. Current clinical research has reported promising outcomes in skin rejuvenation and hair restoration, although further high-quality research is still required.",
           "At YourHealthFirst Clinic, this advanced professional treatment is designed to support:",
@@ -2385,11 +2385,11 @@ export const treatmentDetails: TreatmentDetail[] = [
       },
       {
         image: {
-          src: "/images/treatments/exosome/sofia-facial-exosome-treatment.jpg",
-          alt: "Sofia Bouzian administering EXO OX exosome therapy by injection",
+          src: "/images/treatments/exosome/sofia-scalp-exosome-treatment.jpg",
+          alt: "Sofia Bouzian administering EXO OX exosome therapy to the scalp",
         },
         imageSide: "right",
-        imageAspect: "969/1081",
+        imageAspect: "933/990",
         body: ["Exosome Hair Therapy may be considered for:"],
         itemsLayout: "boxes",
         items: [

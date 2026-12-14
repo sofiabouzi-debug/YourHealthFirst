@@ -660,19 +660,19 @@
     "items": [
       {
         "service": "1 session (1 vial HA solution + 1 vial exosome)",
-        "price": "£800"
+        "price": "£600"
       },
       {
         "service": "2 sessions (bought together)",
-        "price": "£650 each"
+        "price": "£1,000 in total"
       },
       {
         "service": "3 sessions (bought together)",
-        "price": "£550 each"
+        "price": "£1,400 in total"
       },
       {
         "service": "4 sessions (bought together)",
-        "price": "£500 each"
+        "price": "£2,000 in total"
       }
     ]
   },

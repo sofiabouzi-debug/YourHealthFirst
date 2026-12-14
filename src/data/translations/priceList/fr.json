@@ -660,19 +660,19 @@
     "items": [
       {
         "service": "1 séance (1 flacon de solution HA + 1 flacon d'exosome)",
-        "price": "£800"
+        "price": "£600"
       },
       {
         "service": "2 séances (achetées ensemble)",
-        "price": "£650 each"
+        "price": "£1,000 au total"
       },
       {
         "service": "3 séances (achetées ensemble)",
-        "price": "£550 each"
+        "price": "£1,400 au total"
       },
       {
         "service": "4 séances (achetées ensemble)",
-        "price": "£500 each"
+        "price": "£2,000 au total"
       }
     ]
   },
