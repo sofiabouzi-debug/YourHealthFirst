@@ -9,6 +9,7 @@ const course3 = (p: string) => (Number.isFinite(amount(p)) ? `£${(amount(p) * 3
 
 const cfg: NewPageConfig = {
   status: "draft",
+  priceFrom: `From ${standard} per treatment`,
   whoImage: { src: "/images/treatments/prp-hair-loss/who-panel.jpg", alt: "A wooden hair comb and a vial of golden plasma on ivory silk" },
   emailSubject: "PRP hair loss consultation",
   facts: [
@@ -215,7 +216,7 @@ const cfg: NewPageConfig = {
       "Eleven more questions, on top of the ones already on your page",
     ],
     questions: [
-      "The price list is per treatment: Standard £400, Advanced £600, Supreme £800. A course of 3 is recommended. Is there a package price for a course, and what does an annual maintenance session cost?",
+      "The Standard PRP price is now £250 per treatment. Are Advanced (£600) and Supreme (£800) still right? A course of 3 is recommended. Is there a package price for a course, and what does an annual maintenance session cost?",
       "Do you treat alopecia areata with PRP? We have kept the careful wording from your page and put it on a card.",
       "Your page says PRP is \"the only non-surgical and non-pharmaceutical treatment that has proven its efficacy and safety\", \"Clinically proven\", \"no risk of allergic reaction\" and \"no risk of infection\". These are strong claims, and advertising rules can be strict about them. We have not changed anything. Do you want to keep this wording or soften it?",
       "Is the Supreme option with exosomes still offered at £800? Your page says it is only recommended after a full consultation, and we have kept that.",
