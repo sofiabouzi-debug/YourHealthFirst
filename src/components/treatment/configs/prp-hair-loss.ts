@@ -70,8 +70,9 @@ const cfg: NewPageConfig = {
       {
         icon: "shield",
         title: "PRP for alopecia areata",
-        text: "PRP has also been looked at in alopecia areata, an autoimmune condition that causes patchy hair loss, but the evidence is less established. A medical assessment comes first.",
-        confirm: "please confirm whether you treat alopecia areata with PRP and how you describe it",
+        text: "Platelet-rich plasma (PRP) therapy uses a concentrated portion of your own blood platelets, rich in growth factors, injected into the scalp to help calm follicle inflammation and encourage hair regrowth in alopecia areata. Evidence suggests it can help some people with patchy alopecia areata, though results vary and it is generally considered a supportive or alternative option rather than a guaranteed cure.",
+        price: stdAmt,
+        priceLabel: "From",
       },
       {
         icon: "bolt",
@@ -220,7 +221,6 @@ const cfg: NewPageConfig = {
     ],
     questions: [
       "Standard PRP with manual injections is now from £250, and Standard PRP of the full scalp injected with U225 is £400. What does the manual \"from\" price depend on (the area treated, or the amount of PRP)? Are Advanced (£600) and Supreme (£800) still right? A course of 3 is recommended. Is there a package price for a course, and what does an annual maintenance session cost?",
-      "Do you treat alopecia areata with PRP? We have kept the careful wording from your page and put it on a card.",
       "Your page says PRP is \"the only non-surgical and non-pharmaceutical treatment that has proven its efficacy and safety\", \"Clinically proven\", \"no risk of allergic reaction\" and \"no risk of infection\". These are strong claims, and advertising rules can be strict about them. We have not changed anything. Do you want to keep this wording or soften it?",
       "Is the Supreme option with exosomes still offered at £800? Your page says it is only recommended after a full consultation, and we have kept that.",
       "How long do you tell patients the results last? We have only used the annual maintenance wording from your page.",
