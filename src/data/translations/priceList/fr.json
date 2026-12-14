@@ -225,8 +225,12 @@
         "note": "Gratuit si soin réservé"
       },
       {
-        "service": "Restauration capillaire PRP standard",
-        "price": "£250"
+        "service": "Restauration capillaire PRP standard (injections manuelles)",
+        "price": "From £250"
+      },
+      {
+        "service": "PRP standard cuir chevelu complet (injecté avec U225)",
+        "price": "£400"
       },
       {
         "service": "Matrice cellulaire PRP avancée + biotine",
