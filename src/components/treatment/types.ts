@@ -71,6 +71,13 @@ export type NewPageConfig = {
     footnoteConfirm?: string;
     consultationText: string;
   };
+  /** A "who is it not suitable for" panel, shown straight after the "Who is it for" panel */
+  notSuitable?: {
+    title: string;
+    intro: string;
+    groups: { title: string; items: { k: string; v: string }[] }[];
+    confirm?: string;
+  };
   /** A comparison block with a picture, placed straight after the intro row whose heading matches afterRow */
   typeCompare?: {
     afterRow: string;
