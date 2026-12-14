@@ -62,25 +62,37 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
         icon: "eye",
         title: "PRP under the eyes",
         text: "PRP can be used around the eye area, for crinkling skin and dark circles, to support skin quality where it is suitable.",
-        confirm: "please confirm the price for the eye area",
+        prices: [
+          { label: "Standard PRP", price: `${standard} per treatment` },
+          { label: "A-PRP HA Cellular Matrix", price: `${advanced} per treatment` },
+        ],
       },
       {
         icon: "neck",
         title: "PRP for the neck and décolletage",
         text: "PRP may be considered for selected areas of the neck, chest and décolletage, to improve skin quality and the appearance of lines.",
-        confirm: "please confirm the price for the neck and décolletage",
+        prices: [
+          { label: "Standard PRP", price: `${standard} per treatment` },
+          { label: "A-PRP HA Cellular Matrix", price: `${advanced} per treatment` },
+        ],
       },
       {
         icon: "hand",
         title: "PRP for the hands and arms",
         text: "PRP may be considered for the backs of the hands and the arms, to improve skin quality and texture.",
-        confirm: "please confirm the price for the hands and arms",
+        prices: [
+          { label: "Standard PRP", price: `${standard} per treatment` },
+          { label: "A-PRP HA Cellular Matrix", price: `${advanced} per treatment` },
+        ],
       },
       {
         icon: "layers",
         title: "PRP for scars, acne marks and stretch marks",
         text: "PRP can be used to improve the appearance of selected superficial scars, acne marks and stretch marks, and to support healing.",
-        confirm: "please confirm the price, and how many treatments you advise for scars and marks",
+        prices: [
+          { label: "Standard PRP", price: `${standard} per treatment` },
+          { label: "A-PRP HA Cellular Matrix", price: `${advanced} per treatment` },
+        ],
       },
       {
         icon: "drop",
@@ -118,11 +130,40 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
           { l: "Gap between treatments", p: "4 to 6 weeks" },
           { l: "Top-ups", p: "6 to 24 months" },
         ],
-        confirm: "is there a package price for a course of 3, and do the prices change for the eyes, neck, hands or body?",
+        confirm: "is there a package price for a course of 3?",
       },
     ],
     footnote: "The exact number of treatments depends on the health and age of your skin and is agreed at your consultation.",
     consultationText: "At YourHealthFirst we take your medical history, look at your skin and agree with you whether PRP is right for you, which type, and which areas to treat.",
+  },
+  typeCompare: {
+    afterRow: "How Does PRP Skin Rejuvenation Work?",
+    eyebrow: "Key differences",
+    title: "Standard PRP or RegenLab CellularMatrix?",
+    intro:
+      "Standard platelet-rich plasma (PRP) contains only concentrated platelets and plasma from your own blood, whereas RegenLab CellularMatrix combines that same autologous PRP with non-crosslinked hyaluronic acid (HA) in one closed preparation.",
+    cards: [
+      {
+        name: "Standard PRP",
+        lead: true,
+        rows: [
+          { k: "Composition", v: "Consists solely of plasma and concentrated platelets (which vary in platelet and white-blood-cell levels depending on the preparation kit and spin protocol)." },
+          { k: "How it acts", v: "Relies on growth factors released by platelets to support tissue repair, collagen production, or healing signals." },
+          { k: "Preparation and consistency", v: "Standard PRP protocols differ widely across clinics and systems." },
+          { k: "Suitability", v: "Contains only autologous blood components." },
+        ],
+      },
+      {
+        name: "RegenLab CellularMatrix",
+        rows: [
+          { k: "Composition", v: "Adds linear, non-crosslinked hyaluronic acid directly to the PRP after centrifugation." },
+          { k: "How it acts", v: "Pairs those platelet signals with HA, which binds water, provides immediate hydration or lubrication, and acts as a supportive matrix." },
+          { k: "Preparation and consistency", v: "As noted on RegenLab, CellularMatrix uses a closed tube with an anticoagulant, separator gel, and HA so the separated plasma/platelets and HA can be mixed in a single workflow." },
+          { k: "Suitability", v: "Because CellularMatrix includes HA, it is not suitable for people with an HA sensitivity or allergy." },
+        ],
+      },
+    ],
+    warning: "Clinical evidence and specific indications vary depending on whether the AESTHETIC goal is AND AFTER CARE.",
   },
   compare: {
     title: "PRP, Profhilo or Sunekos?",
@@ -199,7 +240,7 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
     },
     {
       question: "Who should not have PRP?",
-      answer: `PRP is not suitable for everyone. It should not be used for heavy smokers, or drug and alcohol users, or for people with platelet dysfunction syndrome, critical thrombocytopenia, hypofibrinogenaemia, haemodynamic instability, sepsis, acute or chronic infections, chronic liver pathology, anti-coagulation therapy, skin disease or cancer, or severe metabolic and systemic disorders. We take a full medical history at your consultation to confirm whether PRP is suitable for you.`,
+      answer: `PRP is not suitable for everyone. It should not be used for drug and alcohol users, or for people with platelet dysfunction syndrome, critical thrombocytopenia, hypofibrinogenaemia, haemodynamic instability, sepsis, acute or chronic infections, chronic liver pathology, anti-coagulation therapy, skin disease or cancer, or severe metabolic and systemic disorders. We take a full medical history at your consultation to confirm whether PRP is suitable for you.`,
     },
     {
       question: "What aftercare is needed after PRP?",
@@ -241,7 +282,7 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
       "A comparison with Profhilo and Sunekos",
     ],
     questions: [
-      "The price list has Standard PRP at £399 and A-PRP HA Cellular Matrix at £599 per treatment. Do the prices change for the eyes, neck, hands, scars or body? Is there a package price for a course of 3?",
+      "Is there a package price for a course of 3? How many treatments do you advise for scars, acne marks and stretch marks?",
       "About 1,000 people a month search for PRP under the eyes. Do you treat this area with PRP, and how would you describe it?",
       "What aftercare do you advise after PRP (for example exercise, make-up, sun, alcohol, touching the skin)? We have not written any, because it is not on your current page.",
       "Is the U225 injector used for every PRP treatment? How do you manage comfort (for example numbing cream)? Our advanced PRP text says the injector is pain-free.",

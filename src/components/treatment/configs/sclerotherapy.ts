@@ -26,7 +26,7 @@ const cfg: NewPageConfig = {
   areas: {
     title: "Sclerotherapy treatment areas in London",
     intro:
-      "At YourHealthFirst we use sclerotherapy for spider veins and small varicose veins on the legs, for larger veins with foam sclerotherapy, and for visible veins on other areas of the body. Book a consultation to talk through which veins are right to treat. We are at 2 Wimpole Street in Marylebone, in the Harley Street medical district of central London, a few minutes' walk from Oxford Circus and Bond Street.",
+      "At YourHealthFirst we use sclerotherapy for spider veins and small varicose veins on the legs, and for larger veins with foam sclerotherapy. Book a consultation to talk through which veins are right to treat. We are at 2 Wimpole Street in Marylebone, in the Harley Street medical district of central London, a few minutes' walk from Oxford Circus and Bond Street.",
     cards: [
       {
         icon: "target",
@@ -53,19 +53,8 @@ const cfg: NewPageConfig = {
         icon: "bolt",
         title: "Larger veins: foam sclerotherapy",
         text: "For bigger veins, the solution is turned into a foam before it is injected, because foam covers a larger surface area than fluid.",
-        confirm: "please confirm the price of foam sclerotherapy",
-      },
-      {
-        icon: "user",
-        title: "Visible veins on other parts of the body",
-        text: "Most often used on the legs, sclerotherapy can also treat visible veins on other areas of the body.",
-        confirm: "please confirm which other areas you treat, and the price",
-      },
-      {
-        icon: "face",
-        title: "Thread veins on the face",
-        text: "People often ask about thread veins on the face. At your consultation we assess whether sclerotherapy is suitable for the veins you would like treated.",
-        confirm: "about 1,000 people a month search for thread veins on the face. Do you treat facial veins with sclerotherapy, and how would you describe it?",
+        price: session,
+        priceLabel: "From, per session, up to 4–5 veins:",
       },
     ],
   },
@@ -104,8 +93,7 @@ const cfg: NewPageConfig = {
         title: "Larger veins",
         icon: "knee",
         accent: 4,
-        rows: [{ l: "Foam sclerotherapy", p: "At consultation" }],
-        confirm: "is foam sclerotherapy priced differently from the £350 per session?",
+        rows: [{ l: "Foam sclerotherapy (up to 4–5 veins)", p: `From ${session}` }],
       },
     ],
     footnote: "The veins to treat, and how many sessions you need, are agreed at your consultation.",
@@ -165,10 +153,6 @@ const cfg: NewPageConfig = {
       answer: `For bigger veins, foam sclerotherapy is used instead. The sclerosant is turned into a foam before it is injected, because foam covers a larger surface area than fluid. At your consultation at YourHealthFirst we assess which veins are suitable for treatment and which technique is right for them.`,
     },
     {
-      question: "Can sclerotherapy treat thread veins on the face?",
-      answer: `Sclerotherapy is most commonly used on the legs, and it can also be used to treat visible veins on other areas of the body. At your consultation at YourHealthFirst we assess whether sclerotherapy is suitable for the veins you would like treated.${draftNote("people search for thread veins on the face about 1,000 times a month. Please tell us whether you treat facial veins and how you describe it")}`,
-    },
-    {
       question: "Can I see sclerotherapy before and after photos?",
       answer: `Yes. Our gallery shows real before and after results from patients treated with sclerotherapy at YourHealthFirst Clinic in London. We may also take photographs for a before and after comparison of your own results. Veins fade gradually, and every person is different, so your own results will vary.`,
     },
@@ -195,12 +179,12 @@ const cfg: NewPageConfig = {
   ],
   sofia: {
     stats:
-      'In Google Search Console the current page was shown 3,105 times in the last 3 months and clicked 3 times, averaging position 67 (about page seven). In the UK about 5,400 people a month search for "sclerotherapy", 2,400 for "spider vein treatment" and 1,000 for "thread veins face".',
+      'In Google Search Console the current page was shown 3,105 times in the last 3 months and clicked 3 times, averaging position 67 (about page seven). In the UK about 5,400 people a month search for "sclerotherapy" and 2,400 for "spider vein treatment".',
     found: [
       "Sclerotherapy, sclerotherapy London and sclerotherapy cost",
       "Spider vein removal and spider vein treatment, on the legs",
       "Microsclerotherapy and foam sclerotherapy",
-      "Thread vein removal London and thread veins on the face",
+      "Thread vein removal London",
       "Varicose vein treatment London",
       "Sclerotherapy before and after, side effects and aftercare",
     ],
@@ -212,9 +196,7 @@ const cfg: NewPageConfig = {
       "A comparison of microsclerotherapy and foam sclerotherapy",
     ],
     questions: [
-      "Is foam sclerotherapy the same price as the £350 per session (up to 4 to 5 veins), or priced differently? Do you treat varicose veins larger than \"small\" ones?",
-      "About 1,000 people a month search for thread veins on the face. Do you treat facial veins with sclerotherapy, and how would you describe it?",
-      "Which other areas of the body besides the legs do you treat, and at what price?",
+      "Do you treat varicose veins larger than \"small\" ones with foam sclerotherapy?",
       "Your page says in one place to leave a two-week gap between treatments on the same area, and in your FAQ that most patients need 1 to 3 sessions spaced 4 to 6 weeks apart. Which is right? We have used the FAQ wording.",
       "This page says you are open Monday to Friday 10am to 7pm and Saturday 12pm to 4pm. Your other treatment pages say Monday to Friday 10am to 6pm, Saturday 12pm to 4pm (doctor appointments only). Which hours are right? We have kept this page's own hours for now.",
       "Your page says compression stockings are worn for up to three days in one place and up to 3 weeks in another. Which is right?",

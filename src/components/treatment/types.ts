@@ -13,6 +13,8 @@ export type AreaCard = {
   price?: string;
   /** Wording shown in front of the price, default "From" */
   priceLabel?: string;
+  /** Several prices, one per line, used instead of price when a card has more than one */
+  prices?: { label: string; price: string }[];
   /** A question for Sofia, shown in yellow on the draft */
   confirm?: string;
 };
@@ -39,6 +41,8 @@ export type CompareCard = {
 export type NewPageConfig = {
   /** "draft" shows the draft markers and Sofia boxes and is hidden on the live site. "live" shows the clean page. */
   status: "draft" | "live";
+  /** Overrides the "From" price shown in the price call-out, when the content editor holds an older figure */
+  priceFrom?: string;
   /** Used in the subject of the booking email */
   emailSubject: string;
   /** Appended to the page title in the H1, default " in London" */
@@ -46,6 +50,10 @@ export type NewPageConfig = {
   facts: { label: string; value: string; sub?: string; icon: IconName }[];
   /** Optional picture for the "Who is it for" panel */
   whoImage?: { src: string; alt: string };
+  /** Show the "Who is it for" panel below the intro rows instead of above them */
+  whoAfterRows?: boolean;
+  /** Show neighbouring text-only intro rows as cards side by side, so there are no empty areas */
+  pairTextRows?: boolean;
   /** Optional portrait video shown beside a short text block, after the "Who is it for" panel */
   video?: { src: string; poster: string; label: string; heading: string; paragraphs: string[]; bullets: string[]; closing?: string };
   /** Small price list in the sidebar */
@@ -62,6 +70,17 @@ export type NewPageConfig = {
     footnote: string;
     footnoteConfirm?: string;
     consultationText: string;
+  };
+  /** A comparison block with a picture, placed straight after the intro row whose heading matches afterRow */
+  typeCompare?: {
+    afterRow: string;
+    eyebrow: string;
+    title: string;
+    intro: string;
+    image?: { src: string; alt: string; caption: string };
+    cards: CompareCard[];
+    warning?: string;
+    noteConfirm?: string;
   };
   compare?: { title: string; intro: string; introConfirm?: string; cards: CompareCard[] };
   steps: { title: string; items: TreatmentStep[]; note: string };

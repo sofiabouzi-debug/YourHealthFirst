@@ -125,6 +125,17 @@ export default async function TreatmentEnglish(props: TemplateProps) {
   const iconVariant = Boolean(treatment.treatmentAreaIcons);
   const headingVariant = Boolean(treatment.treatmentAreasHeading && treatment.treatmentAreasImage);
   const rows = treatment.introRows ?? [];
+  // Rows with no picture and at most one list item: when the page asks for it, neighbouring ones are shown as cards side by side, so there is no empty space
+  const isTextOnlyRow = (r: (typeof rows)[number]) => !r.image && !r.video && !r.fullImage && (r.items?.length ?? 0) <= 1;
+  const rowGroups: { i?: number; run?: number[]; cmp?: boolean }[] = [];
+  rows.forEach((r, i) => {
+    if (cfg.pairTextRows && isTextOnlyRow(r)) {
+      const last = rowGroups[rowGroups.length - 1];
+      if (last?.run) last.run.push(i);
+      else rowGroups.push({ run: [i] });
+    } else rowGroups.push({ i });
+    if (cfg.typeCompare && r.heading === cfg.typeCompare.afterRow) rowGroups.push({ cmp: true });
+  });
   const showLegacyBody = !rows.length || treatment.introRowsShowLegacyBody;
   /* A short intro beside a tall sidebar leaves an empty block, so those pages stack the price and booking cards under the intro */
   const stackedMain = !lead && !showLegacyBody && !treatment.videoId && !treatment.videoUrl;
@@ -155,6 +166,55 @@ export default async function TreatmentEnglish(props: TemplateProps) {
         </span>
       </li>
     );
+
+  const whoPanel =
+  suitableFor.length + cfg.whoForExtra.length > 0 ? (
+    <div className="relative mt-10 overflow-hidden rounded-[22px] lg:mt-14 bg-[linear-gradient(135deg,#0d2519_0%,#1d4430_100%)] shadow-xl">
+      <div className="pointer-events-none absolute -right-[10%] -top-[30%] h-[320px] w-[320px] rounded-full bg-tan/20 blur-[90px]" />
+      <div className={`relative grid grid-cols-1 ${cfg.whoImage ? "lg:grid-cols-[0.7fr_1.3fr]" : ""}`}>
+        {cfg.whoImage ? (
+          <div className="relative min-h-[240px] w-full bg-[#d9c3a1] lg:min-h-full">
+            <Image src={cfg.whoImage.src} alt={cfg.whoImage.alt} fill sizes="(min-width: 1024px) 28vw, 100vw" loading="eager" className="object-cover object-[42%_50%]" />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,37,25,0)_55%,rgba(13,37,25,0.9)_100%)] max-lg:bg-[linear-gradient(0deg,rgba(13,37,25,0.9)_0%,rgba(13,37,25,0)_60%)]" />
+          </div>
+        ) : null}
+        <div className="flex flex-col gap-5 p-7 lg:p-9">
+          <div className="flex flex-col gap-2">
+            <span className="font-nav text-[11px] font-semibold tracking-[3px] text-tan uppercase">
+              {headingVariant ? `Is ${title} Right For You?` : iconVariant ? t("idealCandidates") : t("suitableFor")}
+            </span>
+            <h2 className="font-display text-[28px] leading-[34px] font-bold tracking-[-0.8px] text-cream uppercase lg:text-[32px] lg:leading-[38px]">
+              {iconVariant || headingVariant ? t("whoIsItFor") : t("suitableFor")}
+            </h2>
+            {iconVariant ? (
+              <p className="text-[13px] tracking-[0.5px] text-white/55 uppercase">
+                {title} {t("isIdealFor")}
+              </p>
+            ) : null}
+          </div>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {[...suitableFor, ...cfg.whoForExtra].map((item, i, all) => {
+              const a = ACCENTS[i % ACCENTS.length];
+              const lastOdd = all.length % 2 === 1 && i === all.length - 1;
+              return (
+                <li key={item} className={`flex items-start gap-3 rounded-[14px] border border-white/12 bg-white/[0.07] p-4 ${lastOdd ? "sm:col-span-2" : ""}`}>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(a), color: a.ink }}>
+                    <Icon name="check" className="h-4 w-4" />
+                  </span>
+                  <span className="text-[15px] leading-[23px] text-white/90">{item}</span>
+                </li>
+              );
+            })}
+          </ul>
+          {iconVariant || headingVariant ? (
+            <Link href="/contact-us" className={`${primaryBtn} h-12 w-fit px-6 text-[13px]`}>
+              {t("bookConsultationNow")}
+            </Link>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  ) : null;
 
   return (
     <div className="flex flex-col">
@@ -322,53 +382,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
               </div>
             </div>
           </div>
-        {suitableFor.length + cfg.whoForExtra.length > 0 ? (
-          <div className="relative mt-10 overflow-hidden rounded-[22px] lg:mt-14 bg-[linear-gradient(135deg,#0d2519_0%,#1d4430_100%)] shadow-xl">
-            <div className="pointer-events-none absolute -right-[10%] -top-[30%] h-[320px] w-[320px] rounded-full bg-tan/20 blur-[90px]" />
-            <div className={`relative grid grid-cols-1 ${cfg.whoImage ? "lg:grid-cols-[0.7fr_1.3fr]" : ""}`}>
-              {cfg.whoImage ? (
-                <div className="relative min-h-[240px] w-full lg:min-h-full">
-                  <Image src={cfg.whoImage.src} alt={cfg.whoImage.alt} fill sizes="(min-width: 1024px) 28vw, 100vw" className="object-cover object-[42%_50%]" />
-                  <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,37,25,0)_55%,rgba(13,37,25,0.9)_100%)] max-lg:bg-[linear-gradient(0deg,rgba(13,37,25,0.9)_0%,rgba(13,37,25,0)_60%)]" />
-                </div>
-              ) : null}
-              <div className="flex flex-col gap-5 p-7 lg:p-9">
-                <div className="flex flex-col gap-2">
-                  <span className="font-nav text-[11px] font-semibold tracking-[3px] text-tan uppercase">
-                    {headingVariant ? `Is ${title} Right For You?` : iconVariant ? t("idealCandidates") : t("suitableFor")}
-                  </span>
-                  <h2 className="font-display text-[28px] leading-[34px] font-bold tracking-[-0.8px] text-cream uppercase lg:text-[32px] lg:leading-[38px]">
-                    {iconVariant || headingVariant ? t("whoIsItFor") : t("suitableFor")}
-                  </h2>
-                  {iconVariant ? (
-                    <p className="text-[13px] tracking-[0.5px] text-white/55 uppercase">
-                      {title} {t("isIdealFor")}
-                    </p>
-                  ) : null}
-                </div>
-                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {[...suitableFor, ...cfg.whoForExtra].map((item, i, all) => {
-                    const a = ACCENTS[i % ACCENTS.length];
-                    const lastOdd = all.length % 2 === 1 && i === all.length - 1;
-                    return (
-                      <li key={item} className={`flex items-start gap-3 rounded-[14px] border border-white/12 bg-white/[0.07] p-4 ${lastOdd ? "sm:col-span-2" : ""}`}>
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(a), color: a.ink }}>
-                          <Icon name="check" className="h-4 w-4" />
-                        </span>
-                        <span className="text-[15px] leading-[23px] text-white/90">{item}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-                {iconVariant || headingVariant ? (
-                  <Link href="/contact-us" className={`${primaryBtn} h-12 w-fit px-6 text-[13px]`}>
-                    {t("bookConsultationNow")}
-                  </Link>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        ) : null}
+        {!cfg.whoAfterRows ? whoPanel : null}
 
           {cfg.video ? (
             <div className="mt-10 grid grid-cols-1 items-center gap-8 rounded-[22px] bg-cream p-6 lg:mt-14 lg:grid-cols-[auto_1fr] lg:gap-12 lg:p-10">
@@ -405,13 +419,105 @@ export default async function TreatmentEnglish(props: TemplateProps) {
       {rows.length > 0 ? (
         <section className="w-full px-5">
           <div className="mx-auto flex max-w-[1400px] flex-col gap-14 pb-[56px] lg:gap-16 lg:pb-[72px]">
-            {rows.map((r, ri) => {
+            {rowGroups.map((g, gi) => {
+              if (g.cmp && cfg.typeCompare) {
+                const tc = cfg.typeCompare;
+                return (
+                  <div key="type-compare" className="overflow-hidden rounded-[24px] border border-tan/30 bg-[linear-gradient(135deg,#fbf6ec_0%,#f3e7d2_100%)] shadow-[0_18px_44px_-24px_rgba(60,45,20,0.35)]">
+                    <div className={tc.image ? "grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "grid grid-cols-1"}>
+                      {tc.image ? (
+                        <div className="relative min-h-[260px] lg:min-h-full">
+                          <Image src={tc.image.src} alt={tc.image.alt} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0f2a1d]/85 to-transparent p-5 pt-16">
+                            <p className="font-subheading text-[13px] font-semibold tracking-[1.6px] text-white uppercase">{tc.image.caption}</p>
+                          </div>
+                        </div>
+                      ) : null}
+                      <div className="flex flex-col gap-5 p-7 lg:p-10">
+                        <p className="font-subheading text-[12px] font-semibold tracking-[2.4px] text-tan uppercase">{tc.eyebrow}</p>
+                        <h2 className="font-subheading text-[24px] leading-[30px] font-semibold tracking-[-0.5px] text-forest uppercase lg:text-[28px] lg:leading-[34px]">{tc.title}</h2>
+                        <p className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{tc.intro}</p>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 gap-5 px-5 pb-5 md:grid-cols-2 lg:px-8 lg:pb-8">
+                      {tc.cards.map((card) => (
+                        <div key={card.name} className={`flex flex-col gap-4 rounded-[18px] border bg-white p-6 ${card.lead ? "border-tan/40" : "border-forest/20"}`} style={{ borderTop: `4px solid ${card.lead ? "#c8a46a" : "#1f5a3d"}` }}>
+                          <h3 className="font-subheading text-[15px] font-bold tracking-[1.2px] text-forest uppercase">{card.name}</h3>
+                          <dl className="flex flex-col gap-3">
+                            {card.rows.map((row) => (
+                              <div key={row.k} className="flex flex-col gap-1 border-t border-tan/20 pt-3 first:border-t-0 first:pt-0">
+                                <dt className="font-subheading text-[12px] font-semibold tracking-[1.2px] text-tan uppercase">{row.k}</dt>
+                                <dd className="text-[15px] leading-[24px] text-body-text">{row.v}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        </div>
+                      ))}
+                    </div>
+                    {tc.warning || tc.noteConfirm ? (
+                      <div className="mx-5 mb-5 flex items-start gap-3 rounded-[14px] border border-[#d9b25f]/50 bg-[#fff7e1] p-4 lg:mx-8 lg:mb-8">
+                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e8b93b] text-white">
+                          <Icon name="shield" className="h-4 w-4" />
+                        </span>
+                        <p className="text-[15px] leading-[24px] text-body-text">
+                          {tc.warning}
+                          {tc.noteConfirm ? (
+                            <>
+                              {" "}
+                              <Confirm note={`Sofia: ${tc.noteConfirm}`} />
+                            </>
+                          ) : null}
+                        </p>
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              }
+              if (g.run) {
+                return (
+                  <div key={`run-${gi}`} className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                    {g.run.map((rIdx, k, run) => {
+                      const r = rows[rIdx];
+                      const a = ACCENTS[rIdx % ACCENTS.length];
+                      const outro = r.outro ? (Array.isArray(r.outro) ? r.outro : [r.outro]) : [];
+                      return (
+                        <div
+                          key={rIdx}
+                          className={`flex flex-col gap-4 rounded-[20px] border p-7 lg:p-9 ${run.length % 2 === 1 && k === run.length - 1 ? "lg:col-span-2" : ""}`}
+                          style={{ background: a.tint, borderColor: a.line, borderTop: `4px solid ${a.grad[0]}` }}
+                        >
+                          {r.heading ? <h2 className="font-subheading text-[22px] leading-[28px] font-semibold tracking-[-0.5px] text-forest uppercase lg:text-[26px] lg:leading-[32px]">{r.heading}</h2> : null}
+                          {r.subheading ? <p className="text-[15px] leading-[24px] text-body-text/80 italic">{r.subheading}</p> : null}
+                          {[...(r.text ?? []), ...(r.body ?? [])].map((p, i) => (
+                            <p key={i} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
+                          ))}
+                          {(r.items ?? []).map((it, i) => (
+                            <div key={i} className="flex items-start gap-3 rounded-[14px] bg-white/70 p-4">
+                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(a), color: a.ink }}>
+                                <Icon name="check" className="h-[18px] w-[18px]" />
+                              </span>
+                              <span className="text-[15px] leading-[23px] text-body-text">
+                                {typeof it === "string" ? it : (<><strong className="font-semibold text-forest">{it.title}</strong>{it.description ? `: ${it.description}` : ""}</>)}
+                              </span>
+                            </div>
+                          ))}
+                          {outro.map((p, i) => (
+                            <p key={i} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
+                          ))}
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              }
+              const ri = g.i as number;
+              const r = rows[ri];
               const left = (r.imageSide ?? (ri % 2 === 0 ? "right" : "left")) === "left";
               const hasMedia = Boolean(r.image || r.video);
               const outro = r.outro ? (Array.isArray(r.outro) ? r.outro : [r.outro]) : [];
               // A row with no picture and only a little text beside a list: stack it, so the left column is not mostly empty
               const leftChars = (r.heading?.length ?? 0) + (r.subheading?.length ?? 0) + [...(r.text ?? []), ...(r.body ?? []), ...outro].join("").length;
-              const stack = !hasMedia && Boolean(r.items && r.items.length > 0) && leftChars < 380;
+              const stack = !hasMedia && Boolean(r.items && r.items.length > 0) && (leftChars < 380 || (r.items?.length ?? 0) >= 5);
               if (r.fullImage) {
                 return (
                   <div key={ri} className="flex flex-col gap-4">
@@ -429,7 +535,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                     hasMedia
                       ? r.video
                         ? "lg:grid-cols-2 lg:items-center lg:gap-12"
-                        : `${left ? "lg:grid-cols-[0.75fr_1.25fr]" : "lg:grid-cols-[1.25fr_0.75fr]"} ${r.imageAspect ? "lg:items-center" : "lg:items-stretch"} lg:gap-12`
+                        : `${r.imageAspect ? (left ? "lg:grid-cols-[auto_1fr]" : "lg:grid-cols-[1fr_auto]") : left ? "lg:grid-cols-[0.75fr_1.25fr]" : "lg:grid-cols-[1.25fr_0.75fr]"} ${r.imageAspect ? "lg:items-center" : "lg:items-stretch"} lg:gap-12`
                       : r.items && r.items.length > 0 && !stack
                         ? "lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12"
                         : ""
@@ -452,7 +558,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                           className={`relative mx-auto w-full overflow-hidden rounded-[16px] border border-black/8 shadow-md ${r.imageContain ? "bg-black" : ""} ${
                             r.imageAspect ? "lg:self-start" : "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[240px]"
                           }`}
-                          style={r.imageAspect ? { aspectRatio: r.imageAspect, maxWidth: Math.min(r.imageMaxWidth ?? 460, 480) } : undefined}
+                          style={r.imageAspect ? { aspectRatio: r.imageAspect, width: Math.min(r.imageMaxWidth ?? 460, 480), maxWidth: "100%" } : undefined}
                         >
                           <Image
                             src={r.image.src}
@@ -501,13 +607,17 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                     ) : null}
                   </div>
                   {!hasMedia && r.items && r.items.length > 0 ? (
-                    <ul className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${stack && r.items.length === 3 ? "lg:grid-cols-3" : ""}`}>
+                    <ul className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${stack && (r.items.length === 3 || r.items.length >= 5) ? "lg:grid-cols-3" : ""}`}>
                       {r.items.map((it, i) => {
                         const a = ACCENTS[i % ACCENTS.length];
+                        const cnt = r.items!.length;
+                        const threeCol = stack && (cnt === 3 || cnt >= 5);
+                        const last = i === cnt - 1;
+                        const span = last ? (threeCol ? (cnt % 3 === 1 ? "lg:col-span-3 sm:col-span-2" : cnt % 3 === 2 ? "lg:col-span-2" : "") : cnt % 2 === 1 ? "sm:col-span-2" : "") : "";
                         return (
                           <li
                             key={i}
-                            className="flex items-start gap-3 rounded-[16px] border p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+                            className={`flex items-start gap-3 rounded-[16px] border p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${span}`}
                             style={{ background: a.tint, borderColor: a.line, borderLeft: `4px solid ${a.grad[0]}` }}
                           >
                             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(a), color: a.ink }}>
@@ -534,6 +644,13 @@ export default async function TreatmentEnglish(props: TemplateProps) {
       ) : null}
 
       {extraAfterRows}
+
+      {/* "Who is it for" panel, moved below the intro rows on pages with little text above it */}
+      {cfg.whoAfterRows ? (
+        <section className="w-full px-5">
+          <div className="mx-auto max-w-[1400px] pb-[56px] lg:pb-[72px] [&>div]:mt-0">{whoPanel}</div>
+        </section>
+      ) : null}
 
       {/* Technology showcase */}
       {tech ? (
@@ -644,21 +761,23 @@ export default async function TreatmentEnglish(props: TemplateProps) {
           <div className="mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
             <SectionBars>{adv.title}</SectionBars>
             {adv.intro ? <p className="mt-4 max-w-[760px] text-[16px] leading-[26px] text-body-text">{adv.intro}</p> : null}
-            {adv.image ? (
-              <div className="mx-auto mt-8 w-full" style={{ maxWidth: adv.imageMaxWidth ?? 900 }}>
-                <ZoomImage src={adv.image.src} alt={adv.image.alt} />
+            <div className={adv.image ? "mt-8 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-10" : ""}>
+              {adv.image ? (
+                <div className="mx-auto w-full lg:self-center" style={{ maxWidth: Math.min(adv.imageMaxWidth ?? 900, 560) }}>
+                  <ZoomImage src={adv.image.src} alt={adv.image.alt} />
+                </div>
+              ) : null}
+              <div className={adv.image ? "grid grid-cols-1 auto-rows-fr gap-4 sm:grid-cols-2" : `mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 ${adv.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-6"}`}>
+                {adv.items.map((it, i) => {
+                  const a = ACCENTS[i % ACCENTS.length];
+                  return (
+                    <div key={it.title} className={`flex flex-col justify-center gap-2 rounded-[16px] border p-5 ${adv.image ? (adv.items.length % 2 === 1 && i === adv.items.length - 1 ? "sm:col-span-2" : "") : cs("lg", i, adv.items.length)}`} style={{ background: a.tint, borderColor: a.line, borderLeft: `4px solid ${a.grad[0]}` }}>
+                      <h3 className="font-subheading text-[16px] font-semibold text-forest">{it.title}</h3>
+                      <p className="text-[15px] leading-[23px] text-body-text">{it.description}</p>
+                    </div>
+                  );
+                })}
               </div>
-            ) : null}
-            <div className={`mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 ${adv.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-6"}`}>
-              {adv.items.map((it, i) => {
-                const a = ACCENTS[i % ACCENTS.length];
-                return (
-                  <div key={it.title} className={`flex flex-col gap-2 rounded-[16px] border p-5 ${cs("lg", i, adv.items.length)}`} style={{ background: a.tint, borderColor: a.line, borderLeft: `4px solid ${a.grad[0]}` }}>
-                    <h3 className="font-subheading text-[16px] font-semibold text-forest">{it.title}</h3>
-                    <p className="text-[15px] leading-[23px] text-body-text">{it.description}</p>
-                  </div>
-                );
-              })}
             </div>
           </div>
         </section>
@@ -849,7 +968,13 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                     ) : null}
                   </p>
                   <p className="mt-auto text-[14px] text-body-text">
-                    {c.price ? (
+                    {c.prices && c.prices.length > 0 ? (
+                      c.prices.map((pr) => (
+                        <span key={pr.label} className="block">
+                          {pr.label} <strong className="font-subheading text-[16px] font-semibold text-forest">{pr.price}</strong>
+                        </span>
+                      ))
+                    ) : c.price ? (
                       <>
                         {c.priceLabel ?? "From"} <strong className="font-subheading text-[16px] font-semibold text-forest">{c.price}</strong>
                       </>
@@ -872,7 +997,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
             <h2 className="mt-2 text-center font-subheading text-[26px] leading-[32px] font-medium tracking-[-1px] text-forest uppercase lg:text-[32px] lg:leading-[38px]">{cfg.gallery.heading}</h2>
             <p className="mx-auto mt-3 max-w-[560px] text-center text-[15px] leading-[24px] text-body-text">Real before &amp; after results from patients treated at YourHealthFirst Clinic.</p>
             <p className="mx-auto mt-2 max-w-[640px] text-center text-[14px] leading-[22px] text-body-text/80">{cfg.gallery.note}</p>
-            <div className="mx-auto mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={`mx-auto mt-10 grid grid-cols-1 gap-5 ${galleryImages.length === 1 ? "max-w-[430px]" : galleryImages.length === 2 ? "max-w-[880px] sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
               {galleryImages.map((g) => (
                 <div key={g.src} className="group relative overflow-hidden rounded-[12px] bg-[#16100a] shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
                   <div className="relative aspect-square w-full">

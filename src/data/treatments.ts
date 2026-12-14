@@ -1758,7 +1758,7 @@ export const treatmentDetails: TreatmentDetail[] = [
     contraindications: {
       title: "People Who Should NOT Have PRP Treatment",
       items: [
-        "Heavy smokers, drug and alcohol users",
+        "Drug and alcohol users",
         "Platelet Dysfunction Syndrome",
         "Critical Thrombocytopenia",
         "Hypofibrinogenaemia",
@@ -2874,7 +2874,7 @@ export const treatmentDetails: TreatmentDetail[] = [
       "Calves",
     ],
     results: "Visible improvements after 2–4 sessions, optimal at 12 weeks",
-    priceFrom: "From £200 per session",
+    priceFrom: "From £250 per session",
     faqs: [
       {
         question: "How many sessions will I need?",
@@ -3732,7 +3732,7 @@ export const treatmentDetails: TreatmentDetail[] = [
           subheading: "Max 2.5ml",
           description:
             "To choose between e.g. under eyes, lips, chin, side of the eyes, e.g. for hair — crown area, receding hairline etc, or any other similar size.",
-          image: "/images/treatments/mesotherapy/areas/small-eye.jpg",
+          image: "/images/treatments/mesotherapy/areas/small-eye-card.jpg",
           imageAlt: "Close-up of the under-eye area",
           chips: [
             { icon: "eye", label: "Under Eyes" },
@@ -3746,7 +3746,7 @@ export const treatmentDetails: TreatmentDetail[] = [
           subheading: "Max 5ml",
           description:
             "To choose between e.g. full face, neck, hands, scalp, or any other similar size.",
-          image: "/images/treatments/mesotherapy/areas/medium-neck.jpg",
+          image: "/images/treatments/mesotherapy/areas/medium-neck-card.jpg",
           imageAlt: "Close-up of the neck and jawline area",
           chips: [
             { icon: "face", label: "Full Face" },
@@ -3761,7 +3761,7 @@ export const treatmentDetails: TreatmentDetail[] = [
           subheading: "Max 10ml",
           description:
             "To choose between e.g. full abdomen, inner thighs, full scalp, or any other similar size.",
-          image: "/images/treatments/mesotherapy/areas/large-abdomen.jpg",
+          image: "/images/treatments/mesotherapy/areas/large-abdomen-card.jpg",
           imageAlt: "Close-up of the abdomen area",
           chips: [
             { icon: "body", label: "Abdomen" },

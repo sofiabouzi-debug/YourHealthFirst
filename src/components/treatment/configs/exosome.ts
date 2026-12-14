@@ -16,6 +16,8 @@ const fourSave = Number.isFinite(amount(one)) && Number.isFinite(amount(four)) ?
 
 const cfg: NewPageConfig = {
   status: "draft",
+  whoAfterRows: true,
+  pairTextRows: true,
   whoImage: { src: "/images/treatments/exosome/who-panel.jpg", alt: "A clear glass vial with a gold cap holding a pearlescent liquid, beside a glass dish of droplets on ivory silk" },
   emailSubject: "Exosome therapy consultation",
   facts: [
