@@ -335,7 +335,11 @@
         "note": "Gratuit si soin réservé"
       },
       {
-        "service": "PRP standard (« facial vampire »)",
+        "service": "PRP standard (« facial vampire ») — injections manuelles",
+        "price": "From £250 per treatment"
+      },
+      {
+        "service": "PRP standard (« facial vampire ») — injecté avec U225",
         "price": "£399 per treatment"
       },
       {

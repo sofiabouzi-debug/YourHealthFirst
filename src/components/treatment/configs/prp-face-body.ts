@@ -2,8 +2,13 @@ import type { NewPageConfig } from "../types";
 import { registerNewPage } from "../registry";
 import { consultationLine, draftNote, priceOf } from "./util";
 
-const standard = priceOf("prp-face-body", /^Standard PRP/i);
-const advanced = priceOf("prp-face-body", /^A-PRP/i);
+const perTreatment = (p: string) => p.replace(/\s*per treatment$/i, "");
+const standardManualFull = priceOf("prp-face-body", /manual injections/i);
+const standardFull = priceOf("prp-face-body", /injected with U225/i);
+const advancedFull = priceOf("prp-face-body", /^A-PRP/i);
+const manual = perTreatment(standardManualFull);
+const standard = perTreatment(standardFull);
+const advanced = perTreatment(advancedFull);
 
 const cfg: NewPageConfig = {
   status: "live",
@@ -29,16 +34,16 @@ const cfg: NewPageConfig = {
   },
   facts: [
     { label: "Results", value: "Visible from 2 weeks, full collagen regeneration at 3 months, lasting up to 12–18 months", icon: "calendar" },
-    { label: "Starting from", value: `${standard} per treatment (Standard PRP)
-${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per treatment", icon: "target" },
+    { label: "Starting from", value: `${manual.replace(/^From\s+/i, "")} per treatment`, sub: "Standard PRP, manual injections", icon: "target" },
     { label: "Course", value: "2 to 3 treatments, 4 to 6 weeks apart", sub: "Each treatment takes about 45 minutes", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
   sidebar: {
-    title: "PRP prices",
+    title: "PRP prices (per treatment)",
     rows: [
-      { label: "Standard PRP (per treatment)", value: standard },
-      { label: "A-PRP HA Cellular Matrix (per treatment)", value: advanced },
+      { label: "Standard PRP (manual injections)", value: manual },
+      { label: "Standard PRP (injected with U225)", value: standard },
+      { label: "A-PRP HA Cellular Matrix (injected with U225)", value: advanced },
     ],
   },
   whoForExtra: [
@@ -55,16 +60,20 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
         icon: "face",
         title: "PRP facial (vampire facial)",
         text: "PRP skin rejuvenation uses your own platelet-rich plasma to stimulate collagen and elastin and improve skin texture, tone, fine lines and wrinkles. It is sometimes called the vampire facial, or the vampire facelift when it is injected.",
-        price: standard,
-        priceLabel: "Standard PRP",
+        prices: [
+          { label: "Standard PRP, manual injections", price: `${manual} per treatment` },
+          { label: "Standard PRP, injected with U225", price: `${standard} per treatment` },
+          { label: "A-PRP HA Cellular Matrix, injected with U225", price: `${advanced} per treatment` },
+        ],
       },
       {
         icon: "eye",
         title: "PRP under the eyes",
         text: "PRP can be used around the eye area, for crinkling skin and dark circles, to support skin quality where it is suitable.",
         prices: [
-          { label: "Standard PRP", price: `${standard} per treatment` },
-          { label: "A-PRP HA Cellular Matrix", price: `${advanced} per treatment` },
+          { label: "Standard PRP, manual injections", price: `${manual} per treatment` },
+          { label: "Standard PRP, injected with U225", price: `${standard} per treatment` },
+          { label: "A-PRP HA Cellular Matrix, injected with U225", price: `${advanced} per treatment` },
         ],
       },
       {
@@ -72,8 +81,9 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
         title: "PRP for the neck and décolletage",
         text: "PRP may be considered for selected areas of the neck, chest and décolletage, to improve skin quality and the appearance of lines.",
         prices: [
-          { label: "Standard PRP", price: `${standard} per treatment` },
-          { label: "A-PRP HA Cellular Matrix", price: `${advanced} per treatment` },
+          { label: "Standard PRP, manual injections", price: `${manual} per treatment` },
+          { label: "Standard PRP, injected with U225", price: `${standard} per treatment` },
+          { label: "A-PRP HA Cellular Matrix, injected with U225", price: `${advanced} per treatment` },
         ],
       },
       {
@@ -81,8 +91,9 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
         title: "PRP for the hands and arms",
         text: "PRP may be considered for the backs of the hands and the arms, to improve skin quality and texture.",
         prices: [
-          { label: "Standard PRP", price: `${standard} per treatment` },
-          { label: "A-PRP HA Cellular Matrix", price: `${advanced} per treatment` },
+          { label: "Standard PRP, manual injections", price: `${manual} per treatment` },
+          { label: "Standard PRP, injected with U225", price: `${standard} per treatment` },
+          { label: "A-PRP HA Cellular Matrix, injected with U225", price: `${advanced} per treatment` },
         ],
       },
       {
@@ -90,8 +101,9 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
         title: "PRP for scars, acne marks and stretch marks",
         text: "PRP can be used to improve the appearance of selected superficial scars, acne marks and stretch marks, and to support healing.",
         prices: [
-          { label: "Standard PRP", price: `${standard} per treatment` },
-          { label: "A-PRP HA Cellular Matrix", price: `${advanced} per treatment` },
+          { label: "Standard PRP, manual injections", price: `${manual} per treatment` },
+          { label: "Standard PRP, injected with U225", price: `${standard} per treatment` },
+          { label: "A-PRP HA Cellular Matrix, injected with U225", price: `${advanced} per treatment` },
         ],
       },
       {
@@ -119,8 +131,8 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
     title: "PRP — price list in London",
     intro: "PRP is priced per treatment. Normally 2 to 3 treatments are advised, 4 to 6 weeks apart, and your clinician agrees your protocol with you.",
     cards: [
-      { title: "Standard PRP", icon: "drop", accent: 1, rows: [{ l: "Per treatment", p: standard }], note: 'Also known as the "vampire facial".' },
-      { title: "A-PRP HA Cellular Matrix", icon: "sparkle", accent: 2, rows: [{ l: "Per treatment", p: advanced }], note: "PRP with hyaluronic acid, with micro-needling." },
+      { title: "Standard PRP", icon: "drop", accent: 1, rows: [{ l: "Manual injections", p: standardManualFull }, { l: "Injected with U225", p: standardFull }], note: 'Also known as the "vampire facial".' },
+      { title: "A-PRP HA Cellular Matrix", icon: "sparkle", accent: 2, rows: [{ l: "Injected with U225", p: advancedFull }], note: "PRP with hyaluronic acid, with micro-needling." },
       {
         title: "Your course",
         icon: "calendar",
@@ -216,7 +228,7 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
   extraFaqs: [
     {
       question: "How much does PRP cost in London?",
-      answer: `At YourHealthFirst Standard PRP (the "vampire facial") is ${standard} per treatment, and the advanced A-PRP HA Cellular Matrix (PRP with hyaluronic acid, with micro-needling) is ${advanced} per treatment. Normally 2 to 3 treatments are advised, 4 to 6 weeks apart. The consultation is ${consultationLine()}. See the price table on this page or our full price list.`,
+      answer: `At YourHealthFirst Standard PRP (the "vampire facial") is ${manual} per treatment with manual injections and ${standard} per treatment injected with the U225, and the advanced A-PRP HA Cellular Matrix (PRP with hyaluronic acid, with micro-needling) is ${advanced} per treatment, injected with the U225. Normally 2 to 3 treatments are advised, 4 to 6 weeks apart. The consultation is ${consultationLine()}. See the price table on this page or our full price list.`,
     },
     {
       question: "What is a vampire facial?",
@@ -285,7 +297,7 @@ ${advanced} per treatment (A-PRP HA Cellular Matrix)`, sub: "Prices are per trea
       "Is there a package price for a course of 3? How many treatments do you advise for scars, acne marks and stretch marks?",
       "About 1,000 people a month search for PRP under the eyes. Do you treat this area with PRP, and how would you describe it?",
       "What aftercare do you advise after PRP (for example exercise, make-up, sun, alcohol, touching the skin)? We have not written any, because it is not on your current page.",
-      "Is the U225 injector used for every PRP treatment? How do you manage comfort (for example numbing cream)? Our advanced PRP text says the injector is pain-free.",
+      "Standard PRP is now shown from £250 with manual injections, and £399 injected with the U225. What does the manual \"from\" price depend on? Is the A-PRP HA Cellular Matrix always injected with the U225, since the price list also says micro-needling? How do you manage comfort (for example numbing cream)? Our advanced PRP text says the injector is pain-free.",
       "Some people search for PRF (platelet-rich fibrin). Do you offer PRF, or only PRP?",
       "Your current page has no before and after photos. People search for PRP facial before and after about 480 times a month. Do you have patient photos (with consent) we can add?",
       'Please check the card for each area, the timeline, the steps under "How PRP treatment works", and the comparison with Profhilo and Sunekos. They are written from the text already on your page. Please correct anything that is not how you work.',
