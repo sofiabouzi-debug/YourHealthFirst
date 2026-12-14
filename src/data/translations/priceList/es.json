@@ -339,7 +339,11 @@
         "note": "Gratis si se reserva el tratamiento"
       },
       {
-        "service": "PRP estándar (\"facial de vampiro\")",
+        "service": "PRP estándar (\"facial de vampiro\") — inyecciones manuales",
+        "price": "From £250 per treatment"
+      },
+      {
+        "service": "PRP estándar (\"facial de vampiro\") — inyectado con U225",
         "price": "£399 per treatment"
       },
       {

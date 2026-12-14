@@ -16,7 +16,7 @@ const cfg: NewPageConfig = {
   emailSubject: "PRP hair loss consultation",
   facts: [
     { label: "Results", value: "Reduced shedding from 4–6 weeks, density improvement from 3 months", icon: "calendar" },
-    { label: "Starting from", value: `${stdAmt} per treatment`, sub: `Standard full scalp (U225) ${standardU225}, Advanced ${advanced}, Supreme ${supreme}`, icon: "target" },
+    { label: "Starting from", value: `${stdAmt} per treatment`, icon: "target" },
     { label: "Course", value: "3 sessions, 4–6 weeks apart", sub: "Annual maintenance sessions help sustain the results", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
