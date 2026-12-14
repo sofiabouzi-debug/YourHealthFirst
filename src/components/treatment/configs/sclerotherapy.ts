@@ -5,7 +5,7 @@ import { consultationLine, draftNote, priceOf } from "./util";
 const session = priceOf("sclerotherapy", /^Treatment/i);
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
   whoImage: { src: "/images/treatments/sclerotherapy/who-panel.jpg", alt: "A folded compression sock and rolled white towel on a pale bench with eucalyptus" },
   emailSubject: "Sclerotherapy consultation",
   facts: [

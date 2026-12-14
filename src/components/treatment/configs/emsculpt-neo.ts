@@ -8,7 +8,7 @@ const save = amount(one) * 4 - amount(four);
 const saving = Number.isFinite(save) && save > 0 ? ` A course of 4 sessions costs £${save} less than four single sessions.` : "";
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
   priceFrom: `From ${one} per session`,
   whoImage: { src: "/images/treatments/emsculpt-neo/who-panel.jpg", alt: "A sleek body-contouring applicator on a folded ivory towel on dark green marble" },
   emailSubject: "Emsculpt Neo consultation",

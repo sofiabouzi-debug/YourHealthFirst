@@ -6,7 +6,7 @@ const standard = priceOf("prp-face-body", /^Standard PRP/i);
 const advanced = priceOf("prp-face-body", /^A-PRP/i);
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
   emailSubject: "PRP consultation",
   whoImage: { src: "/images/treatments/prp-face-body/who-plasma.jpg", alt: "A droplet of golden platelet-rich plasma falling onto ivory silk in a clinic treatment room" },
   video: {
