@@ -10,29 +10,37 @@ const hairOne = priceOf("exosomes-hair", /^1 session/i);
 const hairTwo = priceOf("exosomes-hair", /^2 sessions/i);
 const hairThree = priceOf("exosomes-hair", /^3 sessions/i);
 const hairFour = priceOf("exosomes-hair", /^4 sessions/i);
-const fourTotal = Number.isFinite(amount(four)) ? `£${(amount(four) * 4).toLocaleString("en-GB")}` : "";
-const fourSingles = Number.isFinite(amount(one)) ? `£${(amount(one) * 4).toLocaleString("en-GB")}` : "";
-const fourSave = Number.isFinite(amount(one)) && Number.isFinite(amount(four)) ? `£${((amount(one) - amount(four)) * 4).toLocaleString("en-GB")}` : "";
+/** The face courses are priced as a total, so the words "in total" are dropped where the price is used on its own */
+const total = (v: string) => v.replace(/\s*in total$/i, "");
+const gbp = (n: number) => `£${n.toLocaleString("en-GB")}`;
+const fourTotal = total(four);
+const fourSingles = Number.isFinite(amount(one)) ? gbp(amount(one) * 4) : "";
+const fourSave = Number.isFinite(amount(one)) && Number.isFinite(amount(four)) ? gbp(amount(one) * 4 - amount(four)) : "";
+const hairFourTotal = Number.isFinite(amount(hairFour)) ? gbp(amount(hairFour) * 4) : "";
+const hairFourSingles = Number.isFinite(amount(hairOne)) ? gbp(amount(hairOne) * 4) : "";
+const hairFourSave = Number.isFinite(amount(hairOne)) && Number.isFinite(amount(hairFour)) ? gbp((amount(hairOne) - amount(hairFour)) * 4) : "";
 
 const cfg: NewPageConfig = {
   status: "draft",
+  priceFrom: `From ${one} for 1 session`,
   whoAfterRows: true,
   pairTextRows: true,
   whoImage: { src: "/images/treatments/exosome/who-panel.jpg", alt: "A clear glass vial with a gold cap holding a pearlescent liquid, beside a glass dish of droplets on ivory silk" },
   emailSubject: "Exosome therapy consultation",
   facts: [
     { label: "Results", value: "Initial improvement within a few weeks, progressing further over 3–6 months", icon: "calendar" },
-    { label: "Starting from", value: `${one} for 1 session`, sub: `${four} per session when 4 are bought together`, icon: "target" },
+    { label: "Starting from", value: `${one} for 1 session`, sub: `Course of 4 for the face ${total(four)}`, icon: "target" },
     { label: "Course", value: "A short course, spaced several weeks apart", sub: "Progress is reviewed at each visit", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
   sidebar: {
-    title: "Exosome therapy prices",
+    title: "Exosome facial prices",
     rows: [
       { label: "1 session", value: one },
-      { label: "2 sessions, each", value: two },
-      { label: "3 sessions, each", value: three },
-      { label: "4 sessions, each", value: four },
+      { label: "Course of 2", value: total(two) },
+      { label: "Course of 3", value: total(three) },
+      { label: "Course of 4", value: total(four) },
+      { label: "Exosome hair, 1 session", value: hairOne },
     ],
   },
   whoForExtra: [
@@ -107,7 +115,7 @@ const cfg: NewPageConfig = {
   },
   prices: {
     title: "Exosome therapy — price list in London",
-    intro: `Exosome therapy is priced per session, and each session uses one vial of HA solution and one vial of exosomes. The price per session falls when sessions are bought together, and the facial and hair prices are the same. The consultation is ${consultationLine()}.`,
+    intro: `Exosome therapy is priced per session, and each session uses one vial of HA solution and one vial of exosomes. For the face, courses of 2, 3 and 4 sessions are priced as a total. For the hair, the price per session falls when sessions are bought together. The consultation is ${consultationLine()}.`,
     cards: [
       {
         title: "Exosome facial",
@@ -115,9 +123,9 @@ const cfg: NewPageConfig = {
         accent: 1,
         rows: [
           { l: "1 session", p: one },
-          { l: "2 sessions, each", p: two },
-          { l: "3 sessions, each", p: three },
-          { l: "4 sessions, each", p: four },
+          { l: "Course of 2", p: total(two) },
+          { l: "Course of 3", p: total(three) },
+          { l: "Course of 4", p: total(four) },
         ],
         note: "Each session uses 1 vial of HA solution and 1 vial of exosomes.",
       },
@@ -134,8 +142,8 @@ const cfg: NewPageConfig = {
         note: "Each session uses 1 vial of HA solution and 1 vial of exosomes.",
       },
     ],
-    footnote: `Buying 4 sessions together comes to ${fourTotal} instead of ${fourSingles}, a saving of ${fourSave}. How many sessions to plan is agreed at your consultation.`,
-    footnoteConfirm: `the live page says "From £699 per session", but the price list says ${one} for 1 session. Which is correct, and is the current price the one on the price list?`,
+    footnote: `For the face, a course of 4 sessions comes to ${fourTotal} instead of ${fourSingles}, a saving of ${fourSave}. For the hair, 4 sessions bought together come to ${hairFourTotal} instead of ${hairFourSingles}, a saving of ${hairFourSave}. How many sessions to plan is agreed at your consultation.`,
+    footnoteConfirm: `the live page says "From £699 per session", but the price list now says ${one} for 1 face session and ${hairOne} for 1 hair session. Which is correct?`,
     consultationText: "At YourHealthFirst we take your medical history, assess your skin or scalp and agree with you whether exosome therapy is right for you and how many sessions to plan.",
   },
   compare: {
@@ -148,7 +156,7 @@ const cfg: NewPageConfig = {
         rows: [
           { k: "What it is", v: "A standardised, highly concentrated product, with 75 billion exosomes per vial. Exosomes are not stem cells. They are tiny vesicles that carry signalling molecules between cells." },
           { k: "Good for", v: "Patients who have not achieved the results they wanted from PRP alone, and those looking for a more powerful regenerative treatment, for skin or for hair." },
-          { k: "Price", v: `${one} for 1 session, ${four} each for 4` },
+          { k: "Price", v: `Face: ${one} for 1 session, ${total(four)} for 4. Hair: ${hairOne} for 1 session, ${hairFour} for 4 when bought together.` },
         ],
       },
       {
@@ -179,7 +187,7 @@ const cfg: NewPageConfig = {
   extraFaqs: [
     {
       question: "How much does exosome therapy cost in London?",
-      answer: `At YourHealthFirst, a session of exosome therapy, for the face or for the hair, is ${one}, using 1 vial of HA solution and 1 vial of exosomes. When sessions are bought together the price per session is ${two} for 2, ${three} for 3 and ${four} for 4. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says From £699 per session. Please confirm which price is current")}`,
+      answer: `At YourHealthFirst, a session of exosome therapy for the face is ${one}, and for the hair it is ${hairOne}. Each session uses 1 vial of HA solution and 1 vial of exosomes. For the face, a course of 2 sessions is ${total(two)}, a course of 3 is ${total(three)} and a course of 4 is ${total(four)}. For the hair, when sessions are bought together the price per session is ${hairTwo} for 2, ${hairThree} for 3 and ${hairFour} for 4. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says From £699 per session. Please confirm which price is current")}`,
     },
     {
       question: "Is exosome treatment in London worth it?",
@@ -207,7 +215,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "How much does a course of exosome therapy cost?",
-      answer: `Most patients follow a short course of sessions, spaced several weeks apart. Four sessions bought together come to ${fourTotal} (${four} each) instead of ${fourSingles}, a saving of ${fourSave}. How many sessions to plan is agreed at your consultation.`,
+      answer: `Most patients follow a short course of sessions, spaced several weeks apart. For the face, a course of 4 sessions comes to ${fourTotal} instead of ${fourSingles}, a saving of ${fourSave}. For the hair, 4 sessions bought together come to ${hairFourTotal} (${hairFour} each) instead of ${hairFourSingles}. How many sessions to plan is agreed at your consultation.`,
     },
     {
       question: "Can I see exosome therapy before and after photos?",
@@ -241,7 +249,7 @@ const cfg: NewPageConfig = {
       "Eleven more questions, including exosomes against stem cell therapy and exosome microneedling",
     ],
     questions: [
-      "The live page says \"From £699 per session\", but the price list says £800 for 1 session, £650 each for 2, £550 each for 3 and £500 each for 4. Which is correct?",
+      "The live page says \"From £699 per session\". The price list now has the face (exosomes with microneedling) at £600 for 1 session, £1,000 for a course of 2, £1,400 for 3 and £2,000 for 4, and the hair at £800 for 1 session, £650 each for 2, £550 each for 3 and £500 each for 4. Are these right? A course of 3 (£1,400) works out cheaper per session than a course of 4 (£2,000), so please check those two.",
       "Your page says exosomes are \"up to 1,000 times more potent than PRP\", that they increase collagen \"by up to 600% and elastin by up to 300%\", and that the treatment is often used for \"psoriasis, atopic dermatitis and other inflammatory skin conditions\". These are strong claims, and advertising rules can be strict about them. We have not changed anything. Do you want to keep this wording or soften it?",
       "Your page says exosomes are \"safe\" and carry \"no risk of immune rejection\". Do you want to keep that wording?",
       "Exosome products are regulated in different ways, and the rules are changing. Is EXO OX supplied for use in the UK, and is there a statement you would like us to add?",
