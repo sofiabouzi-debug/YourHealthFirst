@@ -881,7 +881,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
       {treatment.processDiagrams && treatment.processDiagrams.length > 0 ? (
         <section className="w-full px-5">
           <div className="mx-auto max-w-[1400px] py-[24px]">
-            <ProcessDiagrams diagrams={treatment.processDiagrams} isRow={treatment.processDiagramsRow} howItWorks={false} />
+            <ProcessDiagrams diagrams={treatment.processDiagrams} isRow={treatment.processDiagramsRow} dark={treatment.processDiagramsDark} howItWorks={false} />
           </div>
         </section>
       ) : null}
