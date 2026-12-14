@@ -3047,7 +3047,7 @@ export const treatmentDetails: TreatmentDetail[] = [
       "Anyone looking for a non-surgical fat reduction option",
     ],
     results: "Progressive fat reduction over 6–8 weeks per session, sustained long-term",
-    priceFrom: "£350 (chin/jaws) / From £450 (abdomen)",
+    priceFrom: "From £250 (chin/jaws) / From £450 (abdomen)",
     faqs: [
       {
         question: "How does the treatment work?",

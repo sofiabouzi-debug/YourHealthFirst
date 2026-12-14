@@ -5,6 +5,9 @@ import { consultationLine, priceOf } from "./util";
 const p = (re: RegExp) => priceOf("aqualyx", re);
 const chin = p(/^Chin/i);
 const jaw = p(/^Jaw/i);
+const fromless = (v: string) => v.replace(/^From\s+/i, "");
+const chinAmt = fromless(chin);
+const jawAmt = fromless(jaw);
 const lowerAbdomen = p(/^Lower abdomen/i);
 const upperAbdomen = p(/^Upper abdomen/i);
 const bothAbdomen = p(/^Upper \/ lower/i);
@@ -24,9 +27,10 @@ const cfg: NewPageConfig = {
   whoAfterRows: true,
   whoImage: { src: "/images/treatments/aqualyx/who-panel.jpg", alt: "A clear glass vial with a gold cap and a fine cannula on ivory silk in warm golden light" },
   emailSubject: "Aqualyx consultation",
+  priceFrom: `From ${chinAmt} (chin/jaws) / From ${fromless(lowerAbdomen)} (abdomen)`,
   facts: [
     { label: "Results", value: "Progressive fat reduction over 6–8 weeks per session, sustained long-term", icon: "calendar" },
-    { label: "Starting from", value: `${chin} for the chin`, sub: `Lower abdomen ${lowerAbdomen}`, icon: "target" },
+    { label: "Starting from", value: `${chinAmt} for the chin`, sub: `Lower abdomen ${lowerAbdomen}`, icon: "target" },
     { label: "Course", value: "1–3 sessions for small areas, 2–8 for larger areas", sub: "About 6 weeks apart", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
@@ -55,42 +59,42 @@ const cfg: NewPageConfig = {
         icon: "jaw",
         title: "Aqualyx for the double chin and jowls",
         text: "The chin and jawline are the most popular areas for Aqualyx. A small, targeted pocket of fat under the chin or along the jowls is treated with a thin cannula.",
-        price: chin,
+        price: chinAmt,
         priceLabel: "From",
       },
       {
         icon: "target",
         title: "Aqualyx for the abdomen",
         text: "Small abdominal pockets that resist diet and exercise can be treated, upper or lower or both, depending on where the fat sits.",
-        price: upperAbdomen,
+        price: fromless(upperAbdomen),
         priceLabel: "From",
       },
       {
         icon: "arm",
         title: "Aqualyx for the arms, armpit and bra strap bulge",
         text: "Localised fat on the upper arms, in the armpit area and along the bra strap line can be refined with small, precise treatments.",
-        price: armpit,
+        price: fromless(armpit),
         priceLabel: "From",
       },
       {
         icon: "layers",
         title: "Aqualyx for the waist, hips and buttocks",
         text: "Muffin tops, the hips and the area under the buttock can be treated where fat is localised and stable.",
-        price: muffin,
+        price: fromless(muffin),
         priceLabel: "From",
       },
       {
         icon: "bolt",
         title: "Aqualyx for the inner and outer thighs",
         text: "Inner and outer thigh pockets can be treated, usually over a short course of sessions, spaced around 6 weeks apart.",
-        price: outerThighs,
+        price: fromless(outerThighs),
         priceLabel: "From",
       },
       {
         icon: "knee",
         title: "Aqualyx for the knees and ankles",
         text: "Smaller areas around the knees and ankles can also be treated where there is a localised pocket of fat.",
-        price: knee,
+        price: fromless(knee),
         priceLabel: "From",
       },
     ],
@@ -219,7 +223,7 @@ const cfg: NewPageConfig = {
   extraFaqs: [
     {
       question: "How much do Aqualyx fat dissolving injections cost in London?",
-      answer: `At YourHealthFirst, Aqualyx starts from ${chin} for the chin and ${jaw} for the jaw lines. The abdomen starts from ${upperAbdomen} (upper) or ${lowerAbdomen} (lower), the arms from ${arms}, the hips from ${hips} and the thighs from ${outerThighs} (outer) or ${innerThighs} (inner). The exact price depends on the area and is confirmed at your consultation, which is ${consultationLine()}. See the price table on this page or our full price list.`,
+      answer: `At YourHealthFirst, Aqualyx starts from ${chinAmt} for the chin and ${jawAmt} for the jaw lines. The abdomen starts from ${fromless(upperAbdomen)} (upper) or ${fromless(lowerAbdomen)} (lower), the arms from ${fromless(arms)}, the hips from ${fromless(hips)} and the thighs from ${fromless(outerThighs)} (outer) or ${fromless(innerThighs)} (inner). The exact price depends on the area and is confirmed at your consultation, which is ${consultationLine()}. See the price table on this page or our full price list.`,
     },
     {
       question: "How much does a full course of Aqualyx cost?",
