@@ -225,7 +225,11 @@
         "note": "Free if treatment booked"
       },
       {
-        "service": "Standard PRP Hair Restoration",
+        "service": "Standard PRP Hair Restoration (manual injections)",
+        "price": "From £250"
+      },
+      {
+        "service": "Standard PRP Full Scalp (injected with U225)",
         "price": "£400"
       },
       {

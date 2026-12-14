@@ -2,27 +2,31 @@ import type { NewPageConfig } from "../types";
 import { registerNewPage } from "../registry";
 import { amount, consultationLine, draftNote, priceOf } from "./util";
 
-const standard = priceOf("hair-loss", /^Standard/i);
+const standard = priceOf("hair-loss", /manual injections/i);
+const stdAmt = standard.replace(/^From\s+/i, "");
+const standardU225 = priceOf("hair-loss", /U225/i);
 const advanced = priceOf("hair-loss", /^Advanced/i);
 const supreme = priceOf("hair-loss", /^Supreme/i);
 const course3 = (p: string) => (Number.isFinite(amount(p)) ? `£${(amount(p) * 3).toLocaleString("en-GB")}` : "");
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
+  priceFrom: `From ${stdAmt} per treatment`,
   whoImage: { src: "/images/treatments/prp-hair-loss/who-panel.jpg", alt: "A wooden hair comb and a vial of golden plasma on ivory silk" },
   emailSubject: "PRP hair loss consultation",
   facts: [
     { label: "Results", value: "Reduced shedding from 4–6 weeks, density improvement from 3 months", icon: "calendar" },
-    { label: "Starting from", value: `${standard} per treatment`, sub: `Advanced ${advanced}, Supreme ${supreme}`, icon: "target" },
+    { label: "Starting from", value: `${stdAmt} per treatment`, icon: "target" },
     { label: "Course", value: "3 sessions, 4–6 weeks apart", sub: "Annual maintenance sessions help sustain the results", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
   sidebar: {
     title: "PRP hair loss prices",
     rows: [
-      { label: "Standard PRP", value: standard },
-      { label: "Advanced PRP Cellular Matrix + Biotin", value: advanced },
-      { label: "Supreme (+ Exosomes)", value: supreme },
+      { label: "Standard PRP (manual injections)", value: standard },
+      { label: "Standard PRP full scalp (injected with U225)", value: standardU225 },
+      { label: "Advanced PRP Cellular Matrix + Biotin (injected with U225)", value: advanced },
+      { label: "Supreme + (Advanced Exosomes) (injected with U225)", value: supreme },
     ],
   },
   whoForExtra: [
@@ -39,35 +43,36 @@ const cfg: NewPageConfig = {
         icon: "target",
         title: "PRP for thinning hair and reduced density",
         text: "PRP is used to support the scalp environment and the hair follicles that are still active, when hair is thinning or has lost density and thickness.",
-        price: standard,
+        price: stdAmt,
         priceLabel: "From",
       },
       {
         icon: "face",
         title: "PRP for male pattern hair loss",
         text: "PRP has been studied in androgenetic alopecia, which includes male pattern hair loss. It works best in the early to intermediate stages (I–V on the Norwood scale), on follicles that are thinning but still active.",
-        price: standard,
+        price: stdAmt,
         priceLabel: "From",
       },
       {
         icon: "sparkle",
         title: "PRP for hair loss in women",
         text: "Female pattern hair thinning is also a form of androgenetic alopecia. PRP may be considered for suitable women as part of an individual plan, after an assessment of the cause of the thinning.",
-        price: standard,
+        price: stdAmt,
         priceLabel: "From",
       },
       {
         icon: "layers",
         title: "PRP after a hair transplant",
         text: "PRP can be used alongside a hair transplant, for example after FUE, to support the healing of the scalp and the recovery of the transplanted follicles. The timing is agreed with your transplant surgeon.",
-        price: standard,
+        price: stdAmt,
         priceLabel: "From",
       },
       {
         icon: "shield",
         title: "PRP for alopecia areata",
-        text: "PRP has also been looked at in alopecia areata, an autoimmune condition that causes patchy hair loss, but the evidence is less established. A medical assessment comes first.",
-        confirm: "please confirm whether you treat alopecia areata with PRP and how you describe it",
+        text: "Platelet-rich plasma (PRP) therapy uses a concentrated portion of your own blood platelets, rich in growth factors, injected into the scalp to help calm follicle inflammation and encourage hair regrowth in alopecia areata. Evidence suggests it can help some people with patchy alopecia areata, though results vary and it is generally considered a supportive or alternative option rather than a guaranteed cure.",
+        price: stdAmt,
+        priceLabel: "From",
       },
       {
         icon: "bolt",
@@ -96,9 +101,9 @@ const cfg: NewPageConfig = {
   },
   prices: {
     title: "PRP hair loss treatment — price list in London",
-    intro: `PRP hair restoration is priced per treatment, in three options. A course of 3 sessions, 4 to 6 weeks apart, is recommended, and each option covers the full scalp. The consultation is ${consultationLine()}.`,
+    intro: `PRP hair restoration is priced per treatment, in four options. A course of 3 sessions, 4 to 6 weeks apart, is recommended. The consultation is ${consultationLine()}.`,
     cards: [
-      { title: "Standard PRP", icon: "drop", accent: 1, rows: [{ l: "1 treatment", p: standard }], note: "Up to 10 mL platelet preparation, full scalp, manual injection." },
+      { title: "Standard PRP", icon: "drop", accent: 1, rows: [{ l: "Manual injections", p: standard }, { l: "Full scalp, injected with U225", p: standardU225 }], note: "Up to 10 mL platelet preparation." },
       { title: "Advanced PRP Cellular Matrix + Biotin", icon: "layers", accent: 2, rows: [{ l: "1 treatment", p: advanced }], note: "PRP with a Cellular Matrix and Biotin, which can be given with the U225 intradermal injector. Up to 10 mL platelet preparation, full scalp." },
       { title: "Supreme PRP Cellular Matrix + Biotin + Exosomes", icon: "sparkle", accent: 4, rows: [{ l: "1 treatment", p: supreme }], note: "Our most comprehensive option, adding exosomes. Only recommended after a full consultation." },
     ],
@@ -116,7 +121,7 @@ const cfg: NewPageConfig = {
         rows: [
           { k: "What it is", v: "The traditional form of PRP. Your own blood is processed to prepare platelet-rich plasma, which is injected manually into the scalp." },
           { k: "Good for", v: "Thinning hair and early to intermediate hair loss, in patients who are suitable for PRP." },
-          { k: "Price", v: standard },
+          { k: "Price", v: `${standard} for manual injections, ${standardU225} for the full scalp injected with U225` },
         ],
       },
       {
@@ -153,11 +158,11 @@ const cfg: NewPageConfig = {
   extraFaqs: [
     {
       question: "How much does PRP hair loss treatment cost in London?",
-      answer: `At YourHealthFirst PRP hair restoration is ${standard} for Standard PRP, ${advanced} for Advanced PRP Cellular Matrix + Biotin, and ${supreme} for Supreme PRP Cellular Matrix + Biotin + Exosomes. Each treatment covers the full scalp. The consultation is ${consultationLine()}. See the price table on this page or our full price list.`,
+      answer: `At YourHealthFirst PRP hair restoration is from ${stdAmt} for Standard PRP with manual injections, ${standardU225} for Standard PRP of the full scalp injected with U225, ${advanced} for Advanced PRP Cellular Matrix + Biotin, and ${supreme} for Supreme PRP Cellular Matrix + Biotin + Exosomes. The consultation is ${consultationLine()}. See the price table on this page or our full price list.`,
     },
     {
       question: "How much does a full course of PRP hair treatment cost?",
-      answer: `A course of 3 sessions, 4 to 6 weeks apart, is recommended, with annual maintenance sessions afterwards. At the prices above, three sessions of Standard PRP come to ${course3(standard)}, three of Advanced PRP Cellular Matrix + Biotin come to ${course3(advanced)}, and three of Supreme come to ${course3(supreme)}.${draftNote("please tell us whether there is a package price for a course of 3, and what a maintenance session costs")}`,
+      answer: `A course of 3 sessions, 4 to 6 weeks apart, is recommended, with annual maintenance sessions afterwards. At the prices above, three sessions of Standard PRP with manual injections start from ${course3(standard)}, three of the full scalp injected with U225 come to ${course3(standardU225)}, three of Advanced PRP Cellular Matrix + Biotin come to ${course3(advanced)}, and three of Supreme come to ${course3(supreme)}.${draftNote("please tell us whether there is a package price for a course of 3, and what a maintenance session costs")}`,
     },
     {
       question: "What is the difference between Standard PRP, Advanced PRP Cellular Matrix and Supreme?",
@@ -215,8 +220,7 @@ const cfg: NewPageConfig = {
       "Eleven more questions, on top of the ones already on your page",
     ],
     questions: [
-      "The price list is per treatment: Standard £400, Advanced £600, Supreme £800. A course of 3 is recommended. Is there a package price for a course, and what does an annual maintenance session cost?",
-      "Do you treat alopecia areata with PRP? We have kept the careful wording from your page and put it on a card.",
+      "Standard PRP with manual injections is now from £250, and Standard PRP of the full scalp injected with U225 is £400. What does the manual \"from\" price depend on (the area treated, or the amount of PRP)? Are Advanced (£600) and Supreme (£800) still right? A course of 3 is recommended. Is there a package price for a course, and what does an annual maintenance session cost?",
       "Your page says PRP is \"the only non-surgical and non-pharmaceutical treatment that has proven its efficacy and safety\", \"Clinically proven\", \"no risk of allergic reaction\" and \"no risk of infection\". These are strong claims, and advertising rules can be strict about them. We have not changed anything. Do you want to keep this wording or soften it?",
       "Is the Supreme option with exosomes still offered at £800? Your page says it is only recommended after a full consultation, and we have kept that.",
       "How long do you tell patients the results last? We have only used the annual maintenance wording from your page.",

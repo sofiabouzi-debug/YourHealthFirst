@@ -17,6 +17,8 @@ export type AreaCard = {
   prices?: { label: string; price: string }[];
   /** A question for Sofia, shown in yellow on the draft */
   confirm?: string;
+  /** Show no price line on this card (for example an injection site, where there is no price) */
+  noPrice?: boolean;
 };
 
 export type PriceCard = {
@@ -60,7 +62,10 @@ export type NewPageConfig = {
   sidebar: { title: string; rows: { label: string; value: string }[] };
   /** Extra bullet points added under the existing Suitable For list */
   whoForExtra: string[];
-  areas: { title: string; intro: string; introConfirm?: string; cards: AreaCard[] };
+  /** The cards for the areas we treat. Leave out for a page where "areas" does not apply (for example an injection). */
+  areas?: { title: string; intro: string; introConfirm?: string; cards: AreaCard[] };
+  /** Show the "Who is it for" panel inside the text column, beside the sidebar, so a page with little text has no empty area */
+  whoInColumn?: boolean;
   gallery?: { heading: string; note: string; pick?: number[] };
   moments?: { title: string; intro: string; items: Moment[] };
   prices: {

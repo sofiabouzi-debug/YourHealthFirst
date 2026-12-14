@@ -143,6 +143,9 @@ export default async function TreatmentEnglish(props: TemplateProps) {
   const contra = treatment.contraindications;
   const adv = treatment.advantages;
   const cmp = treatment.comparisonTable;
+  /** The comparison picture and the advantages picture sit side by side in one row, with the table and the cards below at full width */
+  const pairImages = Boolean(cmp?.image && cmp.showAdvantagesImageBeside && adv?.image);
+  const advImage = pairImages ? undefined : adv?.image;
   const prem = treatment.premiumFeatures;
   const tech = treatment.technologyShowcase;
   const hiw = treatment.howItWorks;
@@ -346,6 +349,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
               {treatment.videoUrl ? (
                 <video src={treatment.videoUrl} controls playsInline className="max-h-[480px] w-auto max-w-full rounded-[14px] bg-black" />
               ) : null}
+              {cfg.whoInColumn ? <div className="[&>div]:mt-0">{whoPanel}</div> : null}
 
             </div>
 
@@ -382,7 +386,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
               </div>
             </div>
           </div>
-        {!cfg.whoAfterRows ? whoPanel : null}
+        {!cfg.whoAfterRows && !cfg.whoInColumn ? whoPanel : null}
         {cfg.notSuitable ? (
           <div className="mt-10 overflow-hidden rounded-[22px] border border-[#e3b8b0] bg-[linear-gradient(135deg,#fdf1ee_0%,#f8e3de_100%)] p-6 shadow-[0_16px_40px_-26px_rgba(120,40,30,0.4)] lg:mt-14 lg:p-10">
             <div className="flex items-start gap-4">
@@ -561,7 +565,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                   <div key={ri} className="flex flex-col gap-4">
                     {r.heading ? <h2 className="font-subheading text-[26px] leading-[32px] font-semibold tracking-[-0.8px] text-forest uppercase">{r.heading}</h2> : null}
                     <div className="mx-auto w-full" style={{ maxWidth: r.fullImage.maxWidth ?? 1100 }}>
-                      <ZoomImage src={r.fullImage.src} alt={r.fullImage.alt} />
+                      <ZoomImage src={r.fullImage.src} alt={r.fullImage.alt} className="w-full" sizes="(min-width: 1024px) 1300px, 100vw" />
                     </div>
                   </div>
                 );
@@ -596,7 +600,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                           className={`relative mx-auto w-full overflow-hidden rounded-[16px] border border-black/8 shadow-md ${r.imageContain ? "bg-black" : ""} ${
                             r.imageAspect ? "lg:self-start" : "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[240px]"
                           }`}
-                          style={r.imageAspect ? { aspectRatio: r.imageAspect, width: Math.min(r.imageMaxWidth ?? 460, 480), maxWidth: "100%" } : undefined}
+                          style={r.imageAspect ? { aspectRatio: r.imageAspect, width: Math.min(r.imageMaxWidth ?? 460, 900), maxWidth: "100%" } : undefined}
                         >
                           <Image
                             src={r.image.src}
@@ -730,10 +734,16 @@ export default async function TreatmentEnglish(props: TemplateProps) {
           <div className="mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
             <SectionBars>{cmp.title}</SectionBars>
             {cmp.intro ? <p className="mt-4 max-w-[760px] text-[16px] leading-[26px] text-body-text">{cmp.intro}</p> : null}
-            <div className={`mt-8 grid grid-cols-1 gap-8 ${cmp.image ? "lg:grid-cols-[0.9fr_1.1fr]" : ""}`}>
-              {cmp.image ? (
+            {pairImages && cmp.image && adv?.image ? (
+              <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+                <ZoomImage src={cmp.image.src} alt={cmp.image.alt} sizes="(min-width: 1024px) 720px, 100vw" />
+                <ZoomImage src={adv.image.src} alt={adv.image.alt} sizes="(min-width: 1024px) 720px, 100vw" />
+              </div>
+            ) : null}
+            <div className={`mt-8 grid grid-cols-1 gap-8 ${cmp.image && !pairImages ? "lg:grid-cols-[1.1fr_1fr] lg:items-start" : ""}`}>
+              {cmp.image && !pairImages ? (
                 <div className="mx-auto w-full" style={{ maxWidth: cmp.imageMaxWidth ?? 640 }}>
-                  <ZoomImage src={cmp.image.src} alt={cmp.image.alt} />
+                  <ZoomImage src={cmp.image.src} alt={cmp.image.alt} sizes="(min-width: 1024px) 800px, 100vw" />
                 </div>
               ) : null}
               <div className="overflow-x-auto rounded-[16px] border border-tan/30 bg-white shadow-sm">
@@ -799,17 +809,17 @@ export default async function TreatmentEnglish(props: TemplateProps) {
           <div className="mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
             <SectionBars>{adv.title}</SectionBars>
             {adv.intro ? <p className="mt-4 max-w-[760px] text-[16px] leading-[26px] text-body-text">{adv.intro}</p> : null}
-            <div className={adv.image ? "mt-8 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-10" : ""}>
-              {adv.image ? (
-                <div className="mx-auto w-full lg:self-center" style={{ maxWidth: Math.min(adv.imageMaxWidth ?? 900, 560) }}>
-                  <ZoomImage src={adv.image.src} alt={adv.image.alt} />
+            <div className={advImage ? "mt-8 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,var(--adv-w))_1fr] lg:gap-10" : ""} style={advImage ? ({ "--adv-w": `${Math.min(adv.imageMaxWidth ?? 560, 760)}px` } as React.CSSProperties) : undefined}>
+              {advImage ? (
+                <div className="mx-auto w-full lg:self-center" style={{ maxWidth: Math.min(adv.imageMaxWidth ?? 900, 900) }}>
+                  <ZoomImage src={advImage.src} alt={advImage.alt} sizes="(min-width: 1024px) 800px, 100vw" />
                 </div>
               ) : null}
-              <div className={adv.image ? "grid grid-cols-1 auto-rows-fr gap-4 sm:grid-cols-2" : `mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 ${adv.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-6"}`}>
+              <div className={advImage ? "grid grid-cols-1 auto-rows-fr gap-4 sm:grid-cols-2" : `mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 ${adv.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-6"}`}>
                 {adv.items.map((it, i) => {
                   const a = ACCENTS[i % ACCENTS.length];
                   return (
-                    <div key={it.title} className={`flex flex-col justify-center gap-2 rounded-[16px] border p-5 ${adv.image ? (adv.items.length % 2 === 1 && i === adv.items.length - 1 ? "sm:col-span-2" : "") : cs("lg", i, adv.items.length)}`} style={{ background: a.tint, borderColor: a.line, borderLeft: `4px solid ${a.grad[0]}` }}>
+                    <div key={it.title} className={`flex flex-col justify-center gap-2 rounded-[16px] border p-5 ${advImage ? (adv.items.length % 2 === 1 && i === adv.items.length - 1 ? "sm:col-span-2" : "") : cs("lg", i, adv.items.length)}`} style={{ background: a.tint, borderColor: a.line, borderLeft: `4px solid ${a.grad[0]}` }}>
                       <h3 className="font-subheading text-[16px] font-semibold text-forest">{it.title}</h3>
                       <p className="text-[15px] leading-[23px] text-body-text">{it.description}</p>
                     </div>
@@ -906,7 +916,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
       ) : null}
 
       {/* The existing treatment areas list, kept word for word */}
-      {treatment.treatmentAreas && treatment.treatmentAreas.length > 0 ? (
+      {treatment.treatmentAreas && treatment.treatmentAreas.length > 0 && !treatment.hideTreatmentAreasCard ? (
         <section className={creamBg}>
           <div className="relative mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
             {treatment.treatmentAreasHeading ? (
@@ -971,6 +981,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
       ) : null}
 
       {/* New: the areas we treat, with a card each */}
+      {cfg.areas ? (
       <section className="w-full px-5">
         <div className="mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
           <div className="max-w-[760px]">
@@ -989,7 +1000,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
             {cfg.areas.cards.map((c, i) => {
               const a = ACCENTS[i % ACCENTS.length];
               return (
-                <div key={c.title} className={`flex flex-col gap-4 rounded-[18px] border bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${cs("xl", i, cfg.areas.cards.length)}`} style={{ borderColor: a.line, borderTop: `4px solid ${a.grad[0]}` }}>
+                <div key={c.title} className={`flex flex-col gap-4 rounded-[18px] border bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${cs("xl", i, cfg.areas?.cards.length ?? 0)}`} style={{ borderColor: a.line, borderTop: `4px solid ${a.grad[0]}` }}>
                   <div className="flex items-center gap-3">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(a), color: a.ink }}>
                       <Icon name={c.icon} className="h-6 w-6" />
@@ -1016,7 +1027,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                       <>
                         {c.priceLabel ?? "From"} <strong className="font-subheading text-[16px] font-semibold text-forest">{c.price}</strong>
                       </>
-                    ) : (
+                    ) : c.noPrice ? null : (
                       "Price confirmed at your consultation"
                     )}
                   </p>
@@ -1026,6 +1037,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
           </div>
         </div>
       </section>
+      ) : null}
 
       {/* Gallery */}
       {galleryImages.length > 0 && cfg.gallery ? (

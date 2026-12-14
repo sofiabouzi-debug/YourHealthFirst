@@ -225,7 +225,11 @@
         "note": "Gratis si se reserva el tratamiento"
       },
       {
-        "service": "Restauración capilar PRP estándar",
+        "service": "Restauración capilar PRP estándar (inyecciones manuales)",
+        "price": "From £250"
+      },
+      {
+        "service": "PRP estándar cuero cabelludo completo (inyectado con U225)",
         "price": "£400"
       },
       {

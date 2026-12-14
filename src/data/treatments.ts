@@ -1981,6 +1981,7 @@ export const treatmentDetails: TreatmentDetail[] = [
           src: "/images/treatments/prp-hair-loss/prp-treatment-process-steps.jpg",
           alt: "What happens during your PRP hair treatment — consultation, blood collection, PRP preparation, scalp treatment, personalised treatment plan",
           aspectRatio: "2000/704",
+          maxWidth: 1300,
         },
       },
       {
@@ -2042,7 +2043,7 @@ export const treatmentDetails: TreatmentDetail[] = [
         alt: "Manual PRP vs U225 PRP Injections comparison",
       },
       imageAspect: "1254/1254",
-      imageMaxWidth: 720,
+      imageMaxWidth: 880,
       columnLabels: ["Manual PRP Injections", "U225 PRP Injections"],
       rows: [
         {
@@ -2102,10 +2103,10 @@ export const treatmentDetails: TreatmentDetail[] = [
         alt: "Your PRP Hair Restoration Options graphic",
       },
       imageAspect: "1254/1254",
-      imageMaxWidth: 720,
+      imageMaxWidth: 880,
       items: [
         {
-          title: "1. Standard PRP Hair Restoration — £400",
+          title: "1. Standard PRP Hair Restoration — From £250",
           description:
             "Our traditional platelet-rich plasma hair restoration treatment. Your own blood is processed to prepare PRP, which is then manually injected into selected areas of the scalp. PRP contains naturally occurring growth factors involved in tissue repair and cellular signalling — research into PRP for androgenetic alopecia has reported potential improvements in hair density and hair count, although the evidence remains variable and individual responses differ. May be used to support scalp and follicle health, hair density, hair thickness, the appearance of thinning hair and overall hair quality. Up to 10 mL platelet preparation, full scalp, manual administration.",
         },
@@ -2145,7 +2146,7 @@ export const treatmentDetails: TreatmentDetail[] = [
       "Those who want to strengthen existing hair before more advanced loss",
     ],
     results: "Reduced shedding from 4–6 weeks, density improvement from 3 months",
-    priceFrom: "£400",
+    priceFrom: "£250",
     faqs: [
       {
         question: "How many sessions will I need?",
