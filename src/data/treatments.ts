@@ -2874,7 +2874,7 @@ export const treatmentDetails: TreatmentDetail[] = [
       "Calves",
     ],
     results: "Visible improvements after 2–4 sessions, optimal at 12 weeks",
-    priceFrom: "From £200 per session",
+    priceFrom: "From £250 per session",
     faqs: [
       {
         question: "How many sessions will I need?",

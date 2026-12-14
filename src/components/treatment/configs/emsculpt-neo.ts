@@ -13,7 +13,7 @@ const cfg: NewPageConfig = {
   emailSubject: "Emsculpt Neo consultation",
   facts: [
     { label: "Results", value: "Visible improvements after 2–4 sessions, optimal at 12 weeks", icon: "calendar" },
-    { label: "Starting from", value: "From £200 per session", sub: `4 sessions ${four}`, icon: "target" },
+    { label: "Starting from", value: `From ${one} per session`, sub: `4 sessions ${four}`, icon: "target" },
     { label: "Course", value: "4 sessions, 5 to 10 days apart", sub: "Each session takes about 30 minutes", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
@@ -73,7 +73,8 @@ const cfg: NewPageConfig = {
         icon: "check",
         title: "Double-area sessions",
         text: "Two body parts can be treated at the same time in one appointment, with no hidden fees.",
-        confirm: "please confirm the price of a double-area session",
+        price: one,
+        priceLabel: "Per session, from",
       },
     ],
   },
@@ -201,7 +202,7 @@ const cfg: NewPageConfig = {
       "A comparison with fat freezing",
     ],
     questions: [
-      "What does a double-area session cost? Your page says double-area sessions are offered with no hidden fees, but your price list only has 1 session at £200 and 4 sessions at £600.",
+      "The single session is now £250 on every area card, including the double-area card. Is a double-area session also from £250? Does the course of 4 sessions stay at £600 now that the single session is £250?",
       "Who should not have Emsculpt Neo (for example pregnancy, metal implants or a pacemaker)? It is not on your current page, so we have not listed it.",
       "People search for Emsculpt and Emsculpt London as well as Emsculpt Neo. Do you also offer the original Emsculpt, or only Emsculpt Neo?",
       "Your current page has no before and after photos. People search for Emsculpt Neo before and after about 210 times a month. Do you have patient photos (with consent) we can add?",
