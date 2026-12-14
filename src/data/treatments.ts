@@ -2042,7 +2042,7 @@ export const treatmentDetails: TreatmentDetail[] = [
         alt: "Manual PRP vs U225 PRP Injections comparison",
       },
       imageAspect: "1254/1254",
-      imageMaxWidth: 720,
+      imageMaxWidth: 880,
       columnLabels: ["Manual PRP Injections", "U225 PRP Injections"],
       rows: [
         {
@@ -2102,7 +2102,7 @@ export const treatmentDetails: TreatmentDetail[] = [
         alt: "Your PRP Hair Restoration Options graphic",
       },
       imageAspect: "1254/1254",
-      imageMaxWidth: 720,
+      imageMaxWidth: 880,
       items: [
         {
           title: "1. Standard PRP Hair Restoration — From £250",
