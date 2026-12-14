@@ -202,7 +202,7 @@ const cfg: NewPageConfig = {
       "A comparison with fat freezing",
     ],
     questions: [
-      "The single session is now £250 on every area card, including the double-area card. Is a double-area session also from £250? Does the course of 4 sessions stay at £600 now that the single session is £250?",
+      "The single session is now £250 on every area card, including the double-area card. Is a double-area session also from £250? The course of 4 sessions stays at £600.",
       "Who should not have Emsculpt Neo (for example pregnancy, metal implants or a pacemaker)? It is not on your current page, so we have not listed it.",
       "People search for Emsculpt and Emsculpt London as well as Emsculpt Neo. Do you also offer the original Emsculpt, or only Emsculpt Neo?",
       "Your current page has no before and after photos. People search for Emsculpt Neo before and after about 210 times a month. Do you have patient photos (with consent) we can add?",
