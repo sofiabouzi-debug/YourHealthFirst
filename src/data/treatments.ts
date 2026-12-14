@@ -2385,11 +2385,11 @@ export const treatmentDetails: TreatmentDetail[] = [
       },
       {
         image: {
-          src: "/images/treatments/exosome/sofia-scalp-exosome-treatment.jpg",
-          alt: "Sofia Bouzian administering EXO OX exosome therapy to the scalp",
+          src: "/images/treatments/exosome/sofia-facial-exosome-treatment.jpg",
+          alt: "Sofia Bouzian administering EXO OX exosome therapy by injection",
         },
         imageSide: "right",
-        imageAspect: "933/990",
+        imageAspect: "969/1081",
         body: ["Exosome Hair Therapy may be considered for:"],
         itemsLayout: "boxes",
         items: [
