@@ -13,3 +13,4 @@ import "./polynucleotides";
 import "./microneedling";
 import "./cryopen";
 import "./photo-aging";
+import "./mounjaro";

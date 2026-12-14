@@ -346,6 +346,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
               {treatment.videoUrl ? (
                 <video src={treatment.videoUrl} controls playsInline className="max-h-[480px] w-auto max-w-full rounded-[14px] bg-black" />
               ) : null}
+              {cfg.whoInColumn ? <div className="[&>div]:mt-0">{whoPanel}</div> : null}
 
             </div>
 
@@ -382,7 +383,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
               </div>
             </div>
           </div>
-        {!cfg.whoAfterRows ? whoPanel : null}
+        {!cfg.whoAfterRows && !cfg.whoInColumn ? whoPanel : null}
         {cfg.notSuitable ? (
           <div className="mt-10 overflow-hidden rounded-[22px] border border-[#e3b8b0] bg-[linear-gradient(135deg,#fdf1ee_0%,#f8e3de_100%)] p-6 shadow-[0_16px_40px_-26px_rgba(120,40,30,0.4)] lg:mt-14 lg:p-10">
             <div className="flex items-start gap-4">
@@ -906,7 +907,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
       ) : null}
 
       {/* The existing treatment areas list, kept word for word */}
-      {treatment.treatmentAreas && treatment.treatmentAreas.length > 0 ? (
+      {treatment.treatmentAreas && treatment.treatmentAreas.length > 0 && !treatment.hideTreatmentAreasCard ? (
         <section className={creamBg}>
           <div className="relative mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
             {treatment.treatmentAreasHeading ? (
@@ -971,6 +972,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
       ) : null}
 
       {/* New: the areas we treat, with a card each */}
+      {cfg.areas ? (
       <section className="w-full px-5">
         <div className="mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
           <div className="max-w-[760px]">
@@ -989,7 +991,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
             {cfg.areas.cards.map((c, i) => {
               const a = ACCENTS[i % ACCENTS.length];
               return (
-                <div key={c.title} className={`flex flex-col gap-4 rounded-[18px] border bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${cs("xl", i, cfg.areas.cards.length)}`} style={{ borderColor: a.line, borderTop: `4px solid ${a.grad[0]}` }}>
+                <div key={c.title} className={`flex flex-col gap-4 rounded-[18px] border bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${cs("xl", i, cfg.areas?.cards.length ?? 0)}`} style={{ borderColor: a.line, borderTop: `4px solid ${a.grad[0]}` }}>
                   <div className="flex items-center gap-3">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(a), color: a.ink }}>
                       <Icon name={c.icon} className="h-6 w-6" />
@@ -1016,7 +1018,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                       <>
                         {c.priceLabel ?? "From"} <strong className="font-subheading text-[16px] font-semibold text-forest">{c.price}</strong>
                       </>
-                    ) : (
+                    ) : c.noPrice ? null : (
                       "Price confirmed at your consultation"
                     )}
                   </p>
@@ -1026,6 +1028,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
           </div>
         </div>
       </section>
+      ) : null}
 
       {/* Gallery */}
       {galleryImages.length > 0 && cfg.gallery ? (

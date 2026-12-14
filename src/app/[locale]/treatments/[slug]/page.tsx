@@ -524,6 +524,57 @@ export default async function TreatmentPage({ params }: Props) {
     </>
   );
 
+  const comingSoonSections = treatment.comingSoon ? (
+    <>
+        <section className="relative w-full overflow-hidden bg-[linear-gradient(120deg,#faf4ea_0%,#f0e0c8_100%)] px-5">
+          <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-tan/15 blur-[110px]" />
+          <div className="relative mx-auto max-w-[1100px] py-[80px] lg:py-[100px]">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
+              <div className="flex flex-col gap-5">
+                <div className="w-fit rounded-full border-[0.8px] border-forest/20 px-4 py-2">
+                  <p className="font-nav text-[12px] font-semibold tracking-[3px] text-forest uppercase">
+                    {treatment.comingSoon.badge}
+                  </p>
+                </div>
+                <h2 className="font-display text-[30px] font-bold leading-[36px] tracking-[-1px] text-forest uppercase lg:text-[40px] lg:leading-[46px]">
+                  {treatment.comingSoon.heading}
+                </h2>
+                {treatment.comingSoon.subheading && (
+                  <p className="font-subheading text-[18px] italic text-rust">{treatment.comingSoon.subheading}</p>
+                )}
+                {treatment.comingSoon.paragraphs.map((para, i) => (
+                  <p key={i} className="text-[16px] leading-[27px] text-body-text">
+                    {para}
+                  </p>
+                ))}
+              </div>
+              {treatment.comingSoon.image && (
+                <div className="overflow-hidden rounded-[16px] border border-tan/25 shadow-lg">
+                  <Image
+                    src={treatment.comingSoon.image.src}
+                    alt={treatment.comingSoon.image.alt}
+                    width={treatment.comingSoon.image.width}
+                    height={treatment.comingSoon.image.height}
+                    sizes="(min-width: 1024px) 540px, 100vw"
+                    className="h-auto w-full"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+        <section className="relative w-full overflow-hidden border-t border-tan/20 bg-cream px-5">
+          <div className="pointer-events-none absolute right-0 bottom-0 h-[360px] w-[360px] translate-x-1/3 rounded-full bg-rust/10 blur-[110px]" />
+          <div className="relative mx-auto max-w-[900px] py-[70px] lg:py-[90px]">
+            <h3 className="mb-6 text-center font-subheading text-[20px] font-medium leading-[26px] tracking-[-0.5px] text-forest uppercase lg:text-[24px]">
+              {treatment.comingSoon.faqsHeading}
+            </h3>
+            <TreatmentFaqAccordion items={treatment.comingSoon.faqs} />
+          </div>
+        </section>
+    </>
+  ) : null;
+
   const areaSizeGuideSection = (
     <>
       {treatment.areaSizeGuide && (
@@ -832,6 +883,7 @@ export default async function TreatmentPage({ params }: Props) {
         }))}
         sanitySettings={sanitySettings}
         cfg={newPageConfig}
+        extra={comingSoonSections}
         extraAfterRows={
           treatment.featureImages?.length || treatment.areaSizeGuide || treatment.beforeAfterPairs?.length || treatment.relatedLinks?.length ? (
             <>
@@ -2680,59 +2732,7 @@ export default async function TreatmentPage({ params }: Props) {
         </section>
       )}
 
-      {/* Coming soon launch section */}
-      {treatment.comingSoon && (
-        <section className="relative w-full overflow-hidden bg-[linear-gradient(120deg,#faf4ea_0%,#f0e0c8_100%)] px-5">
-          <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-tan/15 blur-[110px]" />
-          <div className="relative mx-auto max-w-[1100px] py-[80px] lg:py-[100px]">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
-              <div className="flex flex-col gap-5">
-                <div className="w-fit rounded-full border-[0.8px] border-forest/20 px-4 py-2">
-                  <p className="font-nav text-[12px] font-semibold tracking-[3px] text-forest uppercase">
-                    {treatment.comingSoon.badge}
-                  </p>
-                </div>
-                <h2 className="font-display text-[30px] font-bold leading-[36px] tracking-[-1px] text-forest uppercase lg:text-[40px] lg:leading-[46px]">
-                  {treatment.comingSoon.heading}
-                </h2>
-                {treatment.comingSoon.subheading && (
-                  <p className="font-subheading text-[18px] italic text-rust">{treatment.comingSoon.subheading}</p>
-                )}
-                {treatment.comingSoon.paragraphs.map((para, i) => (
-                  <p key={i} className="text-[16px] leading-[27px] text-body-text">
-                    {para}
-                  </p>
-                ))}
-              </div>
-              {treatment.comingSoon.image && (
-                <div className="overflow-hidden rounded-[16px] border border-tan/25 shadow-lg">
-                  <Image
-                    src={treatment.comingSoon.image.src}
-                    alt={treatment.comingSoon.image.alt}
-                    width={treatment.comingSoon.image.width}
-                    height={treatment.comingSoon.image.height}
-                    sizes="(min-width: 1024px) 540px, 100vw"
-                    className="h-auto w-full"
-                  />
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Coming soon — FAQs (kept as its own section, separate from the launch intro above) */}
-      {treatment.comingSoon && (
-        <section className="relative w-full overflow-hidden border-t border-tan/20 bg-cream px-5">
-          <div className="pointer-events-none absolute right-0 bottom-0 h-[360px] w-[360px] translate-x-1/3 rounded-full bg-rust/10 blur-[110px]" />
-          <div className="relative mx-auto max-w-[900px] py-[70px] lg:py-[90px]">
-            <h3 className="mb-6 text-center font-subheading text-[20px] font-medium leading-[26px] tracking-[-0.5px] text-forest uppercase lg:text-[24px]">
-              {treatment.comingSoon.faqsHeading}
-            </h3>
-            <TreatmentFaqAccordion items={treatment.comingSoon.faqs} />
-          </div>
-        </section>
-      )}
+      {comingSoonSections}
 
       {/* Real patient gallery */}
       {(treatment.gallery || (sanityTreatment?.galleryImages && sanityTreatment.galleryImages.length > 0)) && (
