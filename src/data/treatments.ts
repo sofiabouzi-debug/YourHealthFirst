@@ -1981,6 +1981,7 @@ export const treatmentDetails: TreatmentDetail[] = [
           src: "/images/treatments/prp-hair-loss/prp-treatment-process-steps.jpg",
           alt: "What happens during your PRP hair treatment — consultation, blood collection, PRP preparation, scalp treatment, personalised treatment plan",
           aspectRatio: "2000/704",
+          maxWidth: 1300,
         },
       },
       {

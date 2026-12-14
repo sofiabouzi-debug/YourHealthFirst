@@ -565,7 +565,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                   <div key={ri} className="flex flex-col gap-4">
                     {r.heading ? <h2 className="font-subheading text-[26px] leading-[32px] font-semibold tracking-[-0.8px] text-forest uppercase">{r.heading}</h2> : null}
                     <div className="mx-auto w-full" style={{ maxWidth: r.fullImage.maxWidth ?? 1100 }}>
-                      <ZoomImage src={r.fullImage.src} alt={r.fullImage.alt} />
+                      <ZoomImage src={r.fullImage.src} alt={r.fullImage.alt} className="w-full" sizes="(min-width: 1024px) 1300px, 100vw" />
                     </div>
                   </div>
                 );
