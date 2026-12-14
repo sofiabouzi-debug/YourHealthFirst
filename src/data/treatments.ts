@@ -194,6 +194,8 @@ export interface TreatmentDetail {
   /** Process diagrams shown under the how-it-works intro (e.g. step-by-step, before/during/after) */
   /** Show processDiagrams side by side at equal height (wraps on small screens) */
   processDiagramsRow?: boolean;
+  /** With processDiagramsRow: black picture frames of one equal size with no white border, for dark pictures (new-design pages only) */
+  processDiagramsDark?: boolean;
   /** With processDiagramsRow: force identical box width+height (crops each image via object-cover) instead of preserving each image's own aspect ratio */
   processDiagramsEqualSize?: boolean;
   /** Render the process diagrams before the care instructions section */
@@ -2995,6 +2997,7 @@ export const treatmentDetails: TreatmentDetail[] = [
         height: 1024,
       },
     ],
+    processDiagramsDark: true,
     contraindications: {
       title: "Who Should Not Have This Treatment",
       items: [

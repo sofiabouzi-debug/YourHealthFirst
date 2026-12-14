@@ -18,12 +18,15 @@ interface ProcessDiagramsProps {
   diagrams: ProcessDiagramItem[];
   isRow?: boolean;
   howItWorks?: boolean;
+  /** Black picture frames of one equal size with no white border, for dark pictures */
+  dark?: boolean;
 }
 
 export default function ProcessDiagrams({
   diagrams,
   isRow = true,
   howItWorks = true,
+  dark = false,
 }: ProcessDiagramsProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -42,8 +45,8 @@ export default function ProcessDiagrams({
 
   return (
     <>
-      <section className={`w-full px-5 ${howItWorks ? "" : "bg-cream"}`}>
-        <div className="mx-auto max-w-[1400px] py-[60px] lg:py-[80px]">
+      <section className={`w-full px-5 ${howItWorks || dark ? "" : "bg-cream"}`}>
+        <div className={`mx-auto max-w-[1400px] ${dark ? "py-[24px]" : "py-[60px] lg:py-[80px]"}`}>
           {isRow ? (
             <div className="flex flex-col gap-6">
               {/* 1. Side-by-side row for paired diagrams */}
@@ -63,16 +66,27 @@ export default function ProcessDiagrams({
                       <div
                         key={diagram.src}
                         onClick={() => setLightboxIndex(originalIndex >= 0 ? originalIndex : 0)}
-                        className="group relative w-full overflow-hidden rounded-[16px] border border-black/8 bg-white p-4 shadow-sm flex items-center justify-center transition-all duration-300 hover:shadow-xl hover:border-tan/60 cursor-pointer"
+                        className={`group relative w-full overflow-hidden rounded-[16px] shadow-sm flex items-center justify-center transition-all duration-300 hover:shadow-xl cursor-pointer ${dark ? "bg-[#0b0805]" : "border border-black/8 bg-white p-4 hover:border-tan/60"}`}
+                        style={dark ? { aspectRatio: "5/4" } : undefined}
                         title="Click to view and zoom in"
                       >
-                        <Image
-                          src={diagram.src}
-                          alt={diagram.alt}
-                          width={diagram.width ?? 1600}
-                          height={diagram.height ?? 1000}
-                          className="h-auto w-full object-contain rounded-[8px] transition-transform duration-300 group-hover:scale-[1.02]"
-                        />
+                        {dark ? (
+                          <Image
+                            src={diagram.src}
+                            alt={diagram.alt}
+                            fill
+                            sizes="(min-width: 768px) 700px, 100vw"
+                            className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                          />
+                        ) : (
+                          <Image
+                            src={diagram.src}
+                            alt={diagram.alt}
+                            width={diagram.width ?? 1600}
+                            height={diagram.height ?? 1000}
+                            className="h-auto w-full object-contain rounded-[8px] transition-transform duration-300 group-hover:scale-[1.02]"
+                          />
+                        )}
 
                         {/* Subtle expansion badge on hover */}
                         <div className="absolute bottom-4 right-4 flex items-center gap-1.5 rounded-full bg-forest/85 px-3 py-1.5 text-[11px] font-medium text-cream shadow-md backdrop-blur-sm opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 translate-y-1">
