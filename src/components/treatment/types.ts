@@ -41,6 +41,8 @@ export type CompareCard = {
 export type NewPageConfig = {
   /** "draft" shows the draft markers and Sofia boxes and is hidden on the live site. "live" shows the clean page. */
   status: "draft" | "live";
+  /** Overrides the "From" price shown in the price call-out, when the content editor holds an older figure */
+  priceFrom?: string;
   /** Used in the subject of the booking email */
   emailSubject: string;
   /** Appended to the page title in the H1, default " in London" */

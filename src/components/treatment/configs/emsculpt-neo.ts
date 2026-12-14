@@ -9,6 +9,7 @@ const saving = Number.isFinite(save) && save > 0 ? ` A course of 4 sessions cost
 
 const cfg: NewPageConfig = {
   status: "draft",
+  priceFrom: `From ${one} per session`,
   whoImage: { src: "/images/treatments/emsculpt-neo/who-panel.jpg", alt: "A sleek body-contouring applicator on a folded ivory towel on dark green marble" },
   emailSubject: "Emsculpt Neo consultation",
   facts: [

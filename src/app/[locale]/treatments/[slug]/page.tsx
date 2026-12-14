@@ -821,7 +821,7 @@ export default async function TreatmentPage({ params }: Props) {
         benefits={pageBenefits}
         suitableFor={pageSuitableFor}
         faqs={pageFaqs}
-        priceFrom={pagePriceFrom}
+        priceFrom={newPageConfig.priceFrom ?? pagePriceFrom}
         category={pageCategory}
         related={relatedTreatments.map((tItem) => ({
           slug: tItem.slug,
