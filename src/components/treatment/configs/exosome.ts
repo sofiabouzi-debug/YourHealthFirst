@@ -29,18 +29,17 @@ const cfg: NewPageConfig = {
   emailSubject: "Exosome therapy consultation",
   facts: [
     { label: "Results", value: "Initial improvement within a few weeks, progressing further over 3–6 months", icon: "calendar" },
-    { label: "Starting from", value: `${one} for 1 session`, sub: `Course of 4 for the face ${total(four)}`, icon: "target" },
+    { label: "Starting from", value: `${one} for 1 session`, sub: `Course of 4 ${total(four)}`, icon: "target" },
     { label: "Course", value: "A short course, spaced several weeks apart", sub: "Progress is reviewed at each visit", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
   sidebar: {
-    title: "Exosome facial prices",
+    title: "Exosome microneedling prices",
     rows: [
       { label: "1 session", value: one },
       { label: "Course of 2", value: total(two) },
       { label: "Course of 3", value: total(three) },
       { label: "Course of 4", value: total(four) },
-      { label: "Exosome hair, 1 session", value: hairOne },
     ],
   },
   whoForExtra: [
@@ -115,10 +114,10 @@ const cfg: NewPageConfig = {
   },
   prices: {
     title: "Exosome therapy — price list in London",
-    intro: `Exosome therapy is priced per session, and each session uses one vial of HA solution and one vial of exosomes. For the face, courses of 2, 3 and 4 sessions are priced as a total. For the hair, the price per session falls when sessions are bought together. The consultation is ${consultationLine()}.`,
+    intro: `Exosome therapy is priced per session, and each session uses one vial of HA solution and one vial of exosomes. For exosome microneedling, courses of 2, 3 and 4 sessions are priced as a total. For exosome hair treatment, the price per session falls when sessions are bought together. The consultation is ${consultationLine()}.`,
     cards: [
       {
-        title: "Exosome facial",
+        title: "Exosome microneedling",
         icon: "face",
         accent: 1,
         rows: [
@@ -142,8 +141,8 @@ const cfg: NewPageConfig = {
         note: "Each session uses 1 vial of HA solution and 1 vial of exosomes.",
       },
     ],
-    footnote: `For the face, a course of 4 sessions comes to ${fourTotal} instead of ${fourSingles}, a saving of ${fourSave}. For the hair, 4 sessions bought together come to ${hairFourTotal} instead of ${hairFourSingles}, a saving of ${hairFourSave}. How many sessions to plan is agreed at your consultation.`,
-    footnoteConfirm: `the live page says "From £699 per session", but the price list now says ${one} for 1 face session and ${hairOne} for 1 hair session. Which is correct?`,
+    footnote: `For exosome microneedling, a course of 4 sessions comes to ${fourTotal} instead of ${fourSingles}, a saving of ${fourSave}. For exosome hair treatment, 4 sessions bought together come to ${hairFourTotal} instead of ${hairFourSingles}, a saving of ${hairFourSave}. How many sessions to plan is agreed at your consultation.`,
+    footnoteConfirm: `the live page says "From £699 per session", but the price list now says ${one} for 1 exosome microneedling session and ${hairOne} for 1 exosome hair session. Which is correct?`,
     consultationText: "At YourHealthFirst we take your medical history, assess your skin or scalp and agree with you whether exosome therapy is right for you and how many sessions to plan.",
   },
   compare: {
@@ -156,7 +155,7 @@ const cfg: NewPageConfig = {
         rows: [
           { k: "What it is", v: "A standardised, highly concentrated product, with 75 billion exosomes per vial. Exosomes are not stem cells. They are tiny vesicles that carry signalling molecules between cells." },
           { k: "Good for", v: "Patients who have not achieved the results they wanted from PRP alone, and those looking for a more powerful regenerative treatment, for skin or for hair." },
-          { k: "Price", v: `Face: ${one} for 1 session, ${total(four)} for 4. Hair: ${hairOne} for 1 session, ${hairFour} for 4 when bought together.` },
+          { k: "Price", v: `Exosome microneedling: ${one} for 1 session, ${total(four)} for 4. Exosome hair: ${hairOne} for 1 session, ${hairFour} for 4 when bought together.` },
         ],
       },
       {
@@ -187,7 +186,7 @@ const cfg: NewPageConfig = {
   extraFaqs: [
     {
       question: "How much does exosome therapy cost in London?",
-      answer: `At YourHealthFirst, a session of exosome therapy for the face is ${one}, and for the hair it is ${hairOne}. Each session uses 1 vial of HA solution and 1 vial of exosomes. For the face, a course of 2 sessions is ${total(two)}, a course of 3 is ${total(three)} and a course of 4 is ${total(four)}. For the hair, when sessions are bought together the price per session is ${hairTwo} for 2, ${hairThree} for 3 and ${hairFour} for 4. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says From £699 per session. Please confirm which price is current")}`,
+      answer: `At YourHealthFirst, an exosome microneedling session is ${one}, and an exosome hair session is ${hairOne}. Each session uses 1 vial of HA solution and 1 vial of exosomes. For exosome microneedling, a course of 2 sessions is ${total(two)}, a course of 3 is ${total(three)} and a course of 4 is ${total(four)}. For exosome hair treatment, when sessions are bought together the price per session is ${hairTwo} for 2, ${hairThree} for 3 and ${hairFour} for 4. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says From £699 per session. Please confirm which price is current")}`,
     },
     {
       question: "Is exosome treatment in London worth it?",
@@ -215,7 +214,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "How much does a course of exosome therapy cost?",
-      answer: `Most patients follow a short course of sessions, spaced several weeks apart. For the face, a course of 4 sessions comes to ${fourTotal} instead of ${fourSingles}, a saving of ${fourSave}. For the hair, 4 sessions bought together come to ${hairFourTotal} (${hairFour} each) instead of ${hairFourSingles}. How many sessions to plan is agreed at your consultation.`,
+      answer: `Most patients follow a short course of sessions, spaced several weeks apart. For exosome microneedling, a course of 4 sessions comes to ${fourTotal} instead of ${fourSingles}, a saving of ${fourSave}. For exosome hair treatment, 4 sessions bought together come to ${hairFourTotal} (${hairFour} each) instead of ${hairFourSingles}. How many sessions to plan is agreed at your consultation.`,
     },
     {
       question: "Can I see exosome therapy before and after photos?",
@@ -249,7 +248,7 @@ const cfg: NewPageConfig = {
       "Eleven more questions, including exosomes against stem cell therapy and exosome microneedling",
     ],
     questions: [
-      "The live page says \"From £699 per session\". The price list now has the face (exosomes with microneedling) at £600 for 1 session, £1,000 for a course of 2, £1,400 for 3 and £2,000 for 4, and the hair at £800 for 1 session, £650 each for 2, £550 each for 3 and £500 each for 4. Are these right? A course of 3 (£1,400) works out cheaper per session than a course of 4 (£2,000), so please check those two.",
+      "The live page says \"From £699 per session\". The price list now has exosome microneedling at £600 for 1 session, £1,000 for a course of 2, £1,400 for 3 and £2,000 for 4, and exosome hair at £800 for 1 session, £650 each for 2, £550 each for 3 and £500 each for 4. Are these right? A course of 3 (£1,400) works out cheaper per session than a course of 4 (£2,000), so please check those two.",
       "Your page says exosomes are \"up to 1,000 times more potent than PRP\", that they increase collagen \"by up to 600% and elastin by up to 300%\", and that the treatment is often used for \"psoriasis, atopic dermatitis and other inflammatory skin conditions\". These are strong claims, and advertising rules can be strict about them. We have not changed anything. Do you want to keep this wording or soften it?",
       "Your page says exosomes are \"safe\" and carry \"no risk of immune rejection\". Do you want to keep that wording?",
       "Exosome products are regulated in different ways, and the rules are changing. Is EXO OX supplied for use in the UK, and is there a statement you would like us to add?",
