@@ -383,6 +383,44 @@ export default async function TreatmentEnglish(props: TemplateProps) {
             </div>
           </div>
         {!cfg.whoAfterRows ? whoPanel : null}
+        {cfg.notSuitable ? (
+          <div className="mt-10 overflow-hidden rounded-[22px] border border-[#e3b8b0] bg-[linear-gradient(135deg,#fdf1ee_0%,#f8e3de_100%)] p-6 shadow-[0_16px_40px_-26px_rgba(120,40,30,0.4)] lg:mt-14 lg:p-10">
+            <div className="flex items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#b5362a] text-white shadow-sm">
+                <Icon name="shield" className="h-5 w-5" />
+              </span>
+              <div className="flex flex-col gap-3">
+                <h2 className="font-subheading text-[24px] leading-[30px] font-semibold tracking-[-0.5px] text-[#8c2a20] uppercase lg:text-[28px] lg:leading-[34px]">{cfg.notSuitable.title}</h2>
+                <p className="max-w-[900px] text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">
+                  {cfg.notSuitable.intro}
+                  {cfg.notSuitable.confirm ? (
+                    <>
+                      {" "}
+                      <Confirm note={`Sofia: ${cfg.notSuitable.confirm}`} />
+                    </>
+                  ) : null}
+                </p>
+              </div>
+            </div>
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+              {cfg.notSuitable.groups.map((g) => (
+                <div key={g.title} className="flex flex-col gap-4 rounded-[18px] border border-[#e8c9c3] bg-white/85 p-6" style={{ borderTop: "4px solid #b5362a" }}>
+                  <h3 className="font-subheading text-[14px] font-bold tracking-[1.2px] text-[#8c2a20] uppercase">{g.title}</h3>
+                  <ul className="flex flex-col gap-3">
+                    {g.items.map((it) => (
+                      <li key={it.k} className="flex items-start gap-3">
+                        <span className="mt-[9px] h-[7px] w-[7px] shrink-0 rounded-full bg-[#b5362a]" />
+                        <span className="text-[15px] leading-[24px] text-body-text">
+                          <strong className="font-semibold text-forest">{it.k}:</strong> {it.v}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
 
           {cfg.video ? (
             <div className="mt-10 grid grid-cols-1 items-center gap-8 rounded-[22px] bg-cream p-6 lg:mt-14 lg:grid-cols-[auto_1fr] lg:gap-12 lg:p-10">

@@ -30,6 +30,43 @@ const cfg: NewPageConfig = {
     "You would like to tone and lift your buttocks without surgery.",
     "You want to talk through Emsculpt Neo before you decide.",
   ],
+  notSuitable: {
+    title: "Who is Emsculpt Neo not suitable for?",
+    intro:
+      "Emsculpt NEO isn't suitable if you are pregnant, have an implanted electronic device (like a pacemaker or defibrillator), or have metal implants, copper coils, or hernias in the treatment area. Because it combines radiofrequency heat with strong electromagnetic muscle contractions, UK clinics typically screen out or postpone treatment for several groups.",
+    groups: [
+      {
+        title: "Implants and devices",
+        items: [
+          { k: "Electronic implants", v: "Pacemakers, internal defibrillators, neurostimulators, or implanted drug pumps rule treatment out regardless of where they sit." },
+          { k: "Metal implants and coils", v: "Plates, screws, pins, joint replacements, or body piercings in or near the treatment zone can heat up or interfere with the energy. A metal copper coil (IUD) is usually a barrier for abdominal treatment, whereas non-metal hormonal coils require a case-by-case check with your clinic." },
+        ],
+      },
+      {
+        title: "Pregnancy, postpartum and age",
+        items: [
+          { k: "Pregnancy", v: "Treatment is avoided during pregnancy." },
+          { k: "Breastfeeding", v: "Many clinics advise waiting until after breastfeeding, or until your doctor clears you and cycles return, due to hormonal shifts, sensitivity, and protocol preferences." },
+          { k: "Under 18s", v: "Generally not treated unless specifically approved under clinical guidance." },
+        ],
+      },
+      {
+        title: "Medical conditions and healing",
+        items: [
+          { k: "Hernias or recent surgery", v: "Strong involuntary contractions can strain a hernia or disrupt tissue that is still healing; unhealed scars or surgical mesh near the site need medical review first." },
+          { k: "Cancer, bleeding, or severe illness", v: "Active malignancy, bleeding disorders or blood thinners, epilepsy, significant heart or lung issues, impaired sensation, or an active fever/skin infection on the day usually mean avoiding or delaying sessions." },
+        ],
+      },
+      {
+        title: "Not a fit for every goal",
+        items: [
+          { k: "General weight loss", v: "It targets localised fat and muscle tone rather than whole-body weight loss on the scales." },
+          { k: "Very thick fat layers", v: "If there is a thick layer of fat over the muscle, the stimulation may feel less effective, so clinicians sometimes suggest addressing fat first or looking at other options." },
+        ],
+      },
+    ],
+    confirm: "please check that this list matches how you screen patients at YourHealthFirst",
+  },
   areas: {
     title: "Emsculpt Neo treatment areas in London",
     intro:
