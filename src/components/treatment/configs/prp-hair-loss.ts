@@ -25,8 +25,8 @@ const cfg: NewPageConfig = {
     rows: [
       { label: "Standard PRP (manual injections)", value: standard },
       { label: "Standard PRP full scalp (injected with U225)", value: standardU225 },
-      { label: "Advanced PRP Cellular Matrix + Biotin", value: advanced },
-      { label: "Supreme (+ Exosomes)", value: supreme },
+      { label: "Advanced PRP Cellular Matrix + Biotin (injected with U225)", value: advanced },
+      { label: "Supreme (+ Exosomes) (injected with U225)", value: supreme },
     ],
   },
   whoForExtra: [
