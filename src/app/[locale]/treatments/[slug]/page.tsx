@@ -724,23 +724,18 @@ export default async function TreatmentPage({ params }: Props) {
             )}
             <div className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${treatment.featureImagesFourUp ? "lg:grid-cols-12" : ""}`}>
               {treatment.featureImages.filter((f) => !f.premiumGroup).map((feature, fi, plain) => {
-                // Four to a row on large screens. The cards in a short last row share the full width, so the row has no empty space
+                // Four to a row on large screens, every card the same size. A short last row is centred under the rows above it
                 const fourUp = Boolean(treatment.featureImagesFourUp);
                 const n = plain.length;
                 const tail = n % 4;
-                const inTail = fourUp && tail !== 0 && fi >= n - tail;
+                const firstOfTail = fourUp && tail !== 0 && fi === n - tail;
                 const lastOdd = n % 2 === 1 && fi === n - 1;
-                const wide = inTail && tail !== 3;
                 const cardCls = [
-                  fourUp ? (inTail ? (tail === 1 ? "lg:col-span-12" : tail === 2 ? "lg:col-span-6" : "lg:col-span-4") : "lg:col-span-3") : "",
-                  lastOdd ? "sm:col-span-2" : "",
-                  lastOdd && fourUp ? "sm:flex sm:items-center" : "",
-                  wide ? "lg:flex lg:items-center" : inTail && lastOdd ? "lg:block" : "",
+                  fourUp ? "lg:col-span-3" : "",
+                  firstOfTail ? (tail === 1 ? "lg:col-start-5" : tail === 2 ? "lg:col-start-4" : "lg:col-start-2") : "",
+                  lastOdd && fourUp ? "sm:col-span-2 sm:flex sm:items-center lg:block" : "",
                 ].join(" ");
-                const imgCls = [
-                  lastOdd && fourUp ? "sm:w-[42%] sm:shrink-0" : "",
-                  wide ? (tail === 1 ? "lg:w-[30%] lg:shrink-0" : "lg:w-[42%] lg:shrink-0") : inTail && lastOdd ? "lg:w-full" : "",
-                ].join(" ");
+                const imgCls = lastOdd && fourUp ? "sm:w-[42%] sm:shrink-0 lg:w-full" : "";
                 return (
                 <div
                   key={feature.title}
@@ -758,17 +753,17 @@ export default async function TreatmentPage({ params }: Props) {
                       className={treatment.featureImagesContain ? "object-contain" : "object-cover"}
                     />
                   </div>
-                  <div className={wide ? "p-6 sm:p-8" : "p-6"}>
-                    <h3 className={`font-subheading font-semibold text-forest ${wide ? "text-[20px] leading-[26px]" : "text-[16px] leading-[22px]"}`}>
+                  <div className="p-6">
+                    <h3 className="font-subheading text-[16px] font-semibold leading-[22px] text-forest">
                       {feature.title}
                     </h3>
-                    <p className={`mt-2 text-body-text ${wide ? "text-[16px] leading-[26px]" : "text-[14px] leading-[22px]"}`}>
+                    <p className="mt-2 text-[14px] leading-[22px] text-body-text">
                       {feature.description}
                     </p>
                     {feature.points && feature.points.length > 0 ? (
                       <ul className="mt-3 space-y-2">
                         {feature.points.map((pt) => (
-                          <li key={pt} className={`flex items-start gap-2 text-body-text ${wide ? "text-[15px] leading-[23px]" : "text-[14px] leading-[22px]"}`}>
+                          <li key={pt} className="flex items-start gap-2 text-[14px] leading-[22px] text-body-text">
                             <span aria-hidden className="mt-[7px] h-[7px] w-[7px] shrink-0 rounded-full bg-gold" />
                             <span>{pt}</span>
                           </li>
