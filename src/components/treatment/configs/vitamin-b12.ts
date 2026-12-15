@@ -8,7 +8,7 @@ const course4 = priceOf("vitamin-b12", /^Course of 4 single/i);
 const course4Double = priceOf("vitamin-b12", /^Course of 4 double/i);
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
   whoImage: { src: "/images/treatments/vitamin-b12/who-panel.jpg", alt: "A glass ampoule of deep rose-red liquid and a sterile syringe on ivory silk in warm golden light" },
   emailSubject: "Vitamin B12 injection",
   facts: [
@@ -20,10 +20,10 @@ const cfg: NewPageConfig = {
   sidebar: {
     title: "Vitamin B12 injection prices",
     rows: [
-      { label: "Single injection", value: single },
-      { label: "Double injection", value: double },
-      { label: "Course of 4 single injections", value: course4 },
-      { label: "Course of 4 double injections", value: course4Double },
+      { label: "Single injection (1ml)", value: single },
+      { label: "Double injection (2ml)", value: double },
+      { label: "Course of 4 single injections (1ml each)", value: course4 },
+      { label: "Course of 4 double injections (2ml each)", value: course4Double },
     ],
   },
   whoForExtra: [
@@ -101,8 +101,8 @@ const cfg: NewPageConfig = {
         icon: "bolt",
         accent: 1,
         rows: [
-          { l: "Single injection", p: single },
-          { l: "Double injection", p: double },
+          { l: "Single injection (1ml)", p: single },
+          { l: "Double injection (2ml)", p: double },
         ],
         note: "A quick energy lift, or a top-up between courses.",
       },
@@ -111,15 +111,35 @@ const cfg: NewPageConfig = {
         icon: "layers",
         accent: 2,
         rows: [
-          { l: "4 single injections", p: course4 },
-          { l: "4 double injections", p: course4Double },
+          { l: "4 single injections (1ml each)", p: course4 },
+          { l: "4 double injections (2ml each)", p: course4Double },
         ],
         note: "A course for sustained benefit, particularly for a confirmed deficiency.",
       },
     ],
     footnote: "How many injections you need, and how often, is agreed with Sofia after your consultation.",
-    footnoteConfirm: `the live page says "£50 single shot / £190 course of 4 / £260 course of 6", but the price list says ${single} for a single injection and ${course4} for a course of 4, and has no course of 6. Which prices are current? And what does a "double injection" mean?`,
+    footnoteConfirm: `the live page says "£50 single shot / £190 course of 4 / £260 course of 6", but the price list says ${single} for a single injection and ${course4} for a course of 4, and has no course of 6. Which prices are current?`,
     consultationText: "At YourHealthFirst we take your medical history, talk through your symptoms and agree with you whether a B12 injection is right for you, and the schedule to follow.",
+  },
+  topic: {
+    title: "Vitamin B12 injections during perimenopause and menopause",
+    intro:
+      "Tiredness, brain fog and low mood are common in perimenopause and menopause, and they can overlap with the symptoms of low vitamin B12. A B12 injection is not a hormone treatment. It helps when low B12, or trouble absorbing it, is part of the picture.",
+    introConfirm: "this section is new, written from your note on B12 in perimenopause and menopause. Please check the wording and the claims",
+    cards: [
+      { icon: "bolt", title: "Energy and red blood cells", text: "B12 supports healthy red blood cells and energy metabolism, which can ease the exhaustion, weakness or breathlessness that low B12 or B12 deficiency anaemia can cause." },
+      { icon: "target", title: "Brain fog and focus", text: "B12 plays a part in brain and nerve health, so correcting a low level may help with poor concentration or memory." },
+      { icon: "user", title: "Mood support", text: "B12 is involved in making serotonin and dopamine, so low levels can add to low mood or irritability." },
+      { icon: "hand", title: "Nerve health", text: "B12 protects the nerve sheath. If low B12 is behind tingling, pins and needles or numbness, which can overlap with menopause symptoms, correcting it can help." },
+      { icon: "layers", title: "Hormone pathways", text: "B12 supports methylation, which helps the body break down homocysteine and metabolise hormones. It does not replace hormone replacement therapy (HRT)." },
+    ],
+    reports: "Some people also report more energy, less fatigue, clearer thinking and a better sense of wellbeing after B12 injections during menopause. Experiences vary, and results cannot be guaranteed.",
+    note: "A B12 injection does not replace HRT. It helps most when you are actually low in B12, or do not absorb it well from food or tablets. We talk this through with you at your consultation.",
+    nextStep: {
+      title: "Practical next steps",
+      lead: "Get tested first.",
+      text: "Your GP or a menopause clinic can check your B12 level, and sometimes active B12 or related markers, so you know whether your symptoms come from low B12, from the menopause or from something else.",
+    },
   },
   compare: {
     title: "B12 injection or B12 tablets?",
@@ -159,7 +179,7 @@ const cfg: NewPageConfig = {
   extraFaqs: [
     {
       question: "How much does a B12 injection cost in London?",
-      answer: `At YourHealthFirst a single B12 injection is ${single} and a double injection is ${double}. A course of 4 single injections is ${course4} and a course of 4 double injections is ${course4Double}. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says £50 single and £190 course of 4. Please confirm the current prices")}`,
+      answer: `At YourHealthFirst a single B12 injection (1ml) is ${single} and a double injection (2ml) is ${double}. A course of 4 single injections is ${course4} and a course of 4 double injections is ${course4Double}. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says £50 single and £190 course of 4. Please confirm the current prices")}`,
     },
     {
       question: "Where can I have a B12 injection in London?",
@@ -197,6 +217,34 @@ const cfg: NewPageConfig = {
       question: "Who gives the injection?",
       answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, advises you and gives your injection at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
     },
+    {
+      question: "Can vitamin B12 injections help with menopause symptoms?",
+      answer: "Vitamin B12 injections during perimenopause or menopause mainly help if you actually have a B12 deficiency or trouble absorbing it. They can relieve overlapping symptoms such as fatigue, brain fog and low mood, but they do not act as a hormone replacement. Some people also report more energy, less fatigue and clearer thinking after B12 injections during menopause. Experiences vary, and results cannot be guaranteed.",
+    },
+    {
+      question: "Do B12 injections replace HRT?",
+      answer: "No. A B12 injection does not replace hormone replacement therapy (HRT). B12 supports methylation, which helps the body break down homocysteine and metabolise hormones, but it does not replace the hormones that fall during the menopause. If you are thinking about HRT, speak to your GP or a menopause clinic.",
+    },
+    {
+      question: "Why do some women become low in B12 around the menopause?",
+      answer: "Some women can become low in B12 around the menopause because of changes in diet or because their body absorbs B12 less well. Low B12 can add to tiredness, brain fog, low mood, and tingling or numbness, so it is worth checking whether it is part of the picture.",
+    },
+    {
+      question: "Should I get tested before having a B12 injection for menopause symptoms?",
+      answer: "Yes, get tested first. Your GP or a menopause clinic can check your B12 level, and sometimes active B12 or related markers, so you know whether your symptoms come from low B12, from the menopause or from something else. We talk this through with you at your consultation.",
+    },
+    {
+      question: "Which menopause symptoms can low B12 make worse?",
+      answer: "Low B12 can add to fatigue, brain fog and poor concentration, low mood or irritability, and tingling, pins and needles or numbness. Other common menopause symptoms, such as hot flushes, night sweats, sleep problems and vaginal dryness, are not caused by low B12, and a B12 injection does not treat them.",
+    },
+    {
+      question: "What are the benefits of a B12 injection?",
+      answer: "The benefits are mainly seen when your B12 is low or you do not absorb it well. B12 supports red blood cell production and energy metabolism, which can ease the exhaustion, weakness or breathlessness caused by low B12 or deficiency anaemia. It plays a part in brain and nerve health, so correcting a low level may help with concentration, memory and brain fog. It helps the body make brain chemicals such as serotonin and dopamine, which may ease low mood or irritability if low B12 is contributing. It also protects the nerve sheath (myelin), which can help with tingling, pins and needles or numbness. If your B12 level is already normal, you are less likely to notice a difference.",
+    },
+    {
+      question: "What happens to my weight when I take B12?",
+      answer: "Vitamin B12 does not directly make you gain or lose body fat. What you notice on the scales mostly depends on whether your B12 level is normal or low. If it is normal, extra B12 will not speed up your metabolism or burn fat, and because B12 is water-soluble your body clears any excess. If you are low or deficient, low B12 can drain your energy and sometimes dull your appetite, which can lead to weight loss. Correcting a deficiency can bring your appetite and energy back, so you may regain weight you lost while deficient, and it can be easier to stay active. Other weight changes after starting a B12 product usually come from other things, such as changes in diet or routine.",
+    },
   ],
   sofia: {
     stats:
@@ -215,7 +263,8 @@ const cfg: NewPageConfig = {
       "Ten more questions, including symptoms, safety, vegans and blood tests",
     ],
     questions: [
-      "The live page says \"£50 single shot / £190 course of 4 / £260 course of 6\", but the price list says £60 for a single injection, £80 for a double, £200 for a course of 4 singles and £280 for a course of 4 doubles, and there is no course of 6. Which is correct? What does \"double injection\" mean?",
+      "I added a section on B12 in perimenopause and menopause, written from your note, with five cards (energy, brain fog, mood, nerve health, hormone pathways) and a line that B12 does not replace HRT. The five points now play as a scroll animation of a drawn figure (the fog clears, the mood lifts, the tingling settles). That shows the symptom easing, which hints at a result, so are you comfortable with it? I also added two FAQs from your latest notes: the benefits of B12 (mainly when deficient) and what happens to your weight when you take B12. The weight answer says B12 does not speed up metabolism or burn fat, but the old page FAQ \"Do B12 injections help with weight loss?\" says B12 can \"support metabolism\" and is popular in weight management programmes. I kept the old FAQ as it is. Should I replace its answer with the new one so they agree? I also added five menopause FAQs written from your note and the menopause article you sent, including that B12 does not treat hot flushes, night sweats, sleep problems or vaginal dryness. Please check them. Are you happy with the claims about mood and about hormone pathways, and with the line that some people report more energy and clearer thinking? Your note says to get tested first through a GP or menopause clinic. Do you offer the B12 blood test yourselves, so we can say so and link to the phlebotomy page?",
+      "The live page says \"£50 single shot / £190 course of 4 / £260 course of 6\", but the price list says £60 for a single injection, £80 for a double, £220 for a course of 4 singles (1ml) and £300 for a course of 4 doubles (2ml), and there is no course of 6. Which is correct?",
       "Your page says B12 is \"popular as part of a broader wellness or weight management programme\", and lists benefits such as \"supports digestion, heart health and healthy cholesterol levels\" and \"helps reduce stress\". These are health claims, and advertising rules can be strict about them. We have not changed anything. Do you want to keep this wording or soften it?",
       "Do you offer a B12 blood test, or refer patients for one? If you do, we can link to the phlebotomy page.",
       "Is a prescription or a medical questionnaire needed before the injection? We have only written that we take a medical history.",

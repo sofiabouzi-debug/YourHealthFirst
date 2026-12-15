@@ -611,20 +611,20 @@
         "note": "Gratuit avec traitement"
       },
       {
-        "service": "Coup de rappel à injection unique",
+        "service": "Coup de rappel à injection unique (1 ml)",
         "price": "£60"
       },
       {
-        "service": "Coup de rappel à double injection",
+        "service": "Coup de rappel à double injection (2 ml)",
         "price": "£80"
       },
       {
-        "service": "Séance de 4 injections uniques",
-        "price": "£200"
+        "service": "Séance de 4 injections uniques (1 ml each)",
+        "price": "£220"
       },
       {
-        "service": "Séance de 4 doubles injections",
-        "price": "£280"
+        "service": "Séance de 4 doubles injections (2 ml each)",
+        "price": "£300"
       }
     ]
   },
