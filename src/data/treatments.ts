@@ -3849,6 +3849,12 @@ export const treatmentDetails: TreatmentDetail[] = [
         image: "/images/treatments/mesotherapy/mesox/enzymes-box.jpg",
       },
       {
+        title: "Meso Ox Hybrid",
+        description:
+          "A professional hyaluroosmetical mesoceutical, preservative free. Its formula combines calcium hydroxyapatite, hyaluronic acid, mannitol and theophylline.",
+        image: "/images/treatments/mesotherapy/mesox/meso-ox-hybrid-box.jpg",
+      },
+      {
         title: "Exo Ox",
         description:
           "High-concentration plant-based exosomes for advanced skin regeneration. Lyophilised Centella Asiatica exosomes combined with a hyaluronic acid solution, with 75 billion particles — the highest concentration on the market. Enhances skin appearance, promotes deep hydration, stimulates cellular regeneration and combats signs of ageing in the skin and hair.",

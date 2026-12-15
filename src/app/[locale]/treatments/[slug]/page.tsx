@@ -723,13 +723,16 @@ export default async function TreatmentPage({ params }: Props) {
               </div>
             )}
             <div className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${treatment.featureImagesFourUp ? "lg:grid-cols-4" : ""}`}>
-              {treatment.featureImages.filter((f) => !f.premiumGroup).map((feature) => (
+              {treatment.featureImages.filter((f) => !f.premiumGroup).map((feature, fi, plain) => {
+                // A last card alone in its row spans the full width, picture beside the text, so the row has no empty space
+                const wide = Boolean(treatment.featureImagesFourUp) && plain.length % 4 === 1 && fi === plain.length - 1;
+                return (
                 <div
                   key={feature.title}
-                  className="overflow-hidden rounded-[12px] border border-black/8 shadow-sm"
+                  className={`overflow-hidden rounded-[12px] border border-black/8 shadow-sm ${wide ? "sm:col-span-2 sm:flex sm:items-center lg:col-span-4" : ""}`}
                 >
                   <div
-                    className={`relative w-full ${treatment.featureImagesContain ? "bg-white" : ""}`}
+                    className={`relative w-full ${treatment.featureImagesContain ? "bg-white" : ""} ${wide ? "sm:w-[42%] sm:shrink-0 lg:w-[30%]" : ""}`}
                     style={{ aspectRatio: treatment.featureImagesContain ? "16/10" : "4/3" }}
                   >
                     <Image
@@ -740,16 +743,17 @@ export default async function TreatmentPage({ params }: Props) {
                       className={treatment.featureImagesContain ? "object-contain" : "object-cover"}
                     />
                   </div>
-                  <div className="p-6">
-                    <h3 className="font-subheading text-[16px] font-semibold leading-[22px] text-forest">
+                  <div className={wide ? "p-6 sm:p-8" : "p-6"}>
+                    <h3 className={`font-subheading font-semibold text-forest ${wide ? "text-[20px] leading-[26px]" : "text-[16px] leading-[22px]"}`}>
                       {feature.title}
                     </h3>
-                    <p className="mt-2 text-[14px] leading-[22px] text-body-text">
+                    <p className={`mt-2 text-body-text ${wide ? "text-[16px] leading-[26px]" : "text-[14px] leading-[22px]"}`}>
                       {feature.description}
                     </p>
                   </div>
                 </div>
-              ))}
+                );
+              })}
               {treatment.featureImages.some((f) => f.premiumGroup) && (
                 <div className="relative overflow-hidden rounded-[18px] border border-[#a37f4a]/40 bg-[linear-gradient(135deg,#b8925a_0%,#dcbf93_50%,#b8925a_100%)] p-5 shadow-[0_20px_50px_-20px_rgba(120,90,40,0.6)] sm:col-span-2 lg:col-span-4 lg:p-8">
                   <div className="pointer-events-none absolute -right-[8%] -top-[40%] h-[320px] w-[320px] rounded-full bg-white/30 blur-[100px]" />
