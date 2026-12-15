@@ -83,6 +83,9 @@ const draftBoxes = "rounded-[20px] border-2 border-dashed border-[#d9a400] bg-[#
 
 /* ------------------------------------------------------------------- page */
 
+/** A short line ending in a colon that introduces a list of boxes, such as "Skin:" or "Hair:", shown as a clear heading */
+const isRowLabel = (p: string) => /^[A-Za-z][A-Za-z &]{1,18}:$/.test(p.trim());
+
 export default async function TreatmentEnglish(props: TemplateProps) {
   const { locale, docId, slug, treatment, title, tagline, intro, body, benefits, suitableFor, faqs, priceFrom, category, related, sanitySettings, cfg, extra, extraAfterRows, lead, faqsEyebrow, contact } = props;
 
@@ -531,7 +534,9 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                           {r.heading ? <h2 className="font-subheading text-[22px] leading-[28px] font-semibold tracking-[-0.5px] text-forest uppercase lg:text-[26px] lg:leading-[32px]">{r.heading}</h2> : null}
                           {r.subheading ? <p className="text-[15px] leading-[24px] text-body-text/80 italic">{r.subheading}</p> : null}
                           {[...(r.text ?? []), ...(r.body ?? [])].map((p, i) => (
-                            <p key={i} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
+                            isRowLabel(p)
+                              ? <p key={i} className="mt-2 inline-block self-start border-b-[3px] border-gold pb-1 font-subheading text-[26px] leading-[32px] font-semibold tracking-[-0.5px] text-forest lg:text-[32px] lg:leading-[38px]">{p.replace(/:$/, "")}</p>
+                              : <p key={i} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
                           ))}
                           {(r.items ?? []).map((it, i) => (
                             <div key={i} className="flex items-start gap-3 rounded-[14px] bg-white/70 p-4">
@@ -622,7 +627,9 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                       <p key={i} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
                     ))}
                     {(r.body ?? []).map((p, i) => (
-                      <p key={i} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
+                      isRowLabel(p)
+                        ? <p key={i} className="mt-2 inline-block self-start border-b-[3px] border-gold pb-1 font-subheading text-[26px] leading-[32px] font-semibold tracking-[-0.5px] text-forest lg:text-[32px] lg:leading-[38px]">{p.replace(/:$/, "")}</p>
+                        : <p key={i} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
                     ))}
                     {hasMedia && r.items && r.items.length > 0 ? (
                       r.itemsLayout === "boxes" ? (
