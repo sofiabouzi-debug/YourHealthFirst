@@ -3865,6 +3865,13 @@ export const treatmentDetails: TreatmentDetail[] = [
         image: "/images/treatments/mesotherapy/mesox/meso-ox-hydralight-box.jpg",
       },
       {
+        title: "Exo Ox Intim",
+        description:
+          "Exo Ox Intim is formulated for the sensitive intimate area. It contains 75 trillion plant-based exosomes, the highest concentration available on the market, to support skin health and appearance.",
+        points: ["Intense hydration and cellular regeneration", "Added CBD to soothe irritation and support skin recovery", "Comprehensive care and protection for the intimate area"],
+        image: "/images/treatments/mesotherapy/mesox/exo-ox-intim-box.jpg",
+      },
+      {
         title: "Exo Ox",
         description:
           "High-concentration plant-based exosomes for advanced skin regeneration. Lyophilised Centella Asiatica exosomes combined with a hyaluronic acid solution, with 75 billion particles — the highest concentration on the market. Enhances skin appearance, promotes deep hydration, stimulates cellular regeneration and combats signs of ageing in the skin and hair.",
