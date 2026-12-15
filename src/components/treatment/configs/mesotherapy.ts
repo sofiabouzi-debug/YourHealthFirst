@@ -209,7 +209,6 @@ const cfg: NewPageConfig = {
       "Eleven more questions, including cost, hair and the U225 Meso Gun",
     ],
     questions: [
-      "Meso Ox Hybrid is now in the product list, with only what is on the box (calcium hydroxyapatite, hyaluronic acid, mannitol, theophylline). What is it used for, and do you want a description or indications added?",
       "The price list says small £200, medium £250 and large £275. Your area guide shows full scalp as both a medium area (\"scalp\") and a large area (\"full scalp\"), and neck and hands as medium, while the price list gives the full scalp as large and arms and lower back as medium. Can you confirm which size band each area is in?",
       "Is there a package price for a course of 6 to 8 sessions?",
       "Hair mesotherapy and mesotherapy for localised fat (Mesox PPC) are on your page. Do you offer them at the small, medium and large prices, and which formulations do you currently use?",

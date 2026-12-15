@@ -161,6 +161,8 @@ export interface TreatmentDetail {
   featureImages?: {
     title: string;
     description: string;
+    /** Short key points, shown as a tick list under the description */
+    points?: string[];
     image: string;
     /** Render this card inside the shared dark premium box at the end of the grid */
     premiumGroup?: boolean;
@@ -3851,8 +3853,16 @@ export const treatmentDetails: TreatmentDetail[] = [
       {
         title: "Meso Ox Hybrid",
         description:
-          "A professional hyaluroosmetical mesoceutical, preservative free. Its formula combines calcium hydroxyapatite, hyaluronic acid, mannitol and theophylline.",
+          "Meso OX Hybrid is an innovative body mesoceutical that targets cellulite and skin flaccidity. It leverages Calcium Hydroxyapatite, a bio-stimulating agent, to naturally boost collagen and elastin production, enhancing skin structure and elasticity. Suspended in a hydrating hyaluronic acid cocktail, it also includes Mannitol to facilitate drainage and Theophylline to tighten the skin.",
+        points: ["Stimulates natural collagen and elastin for improved skin firmness", "Hydrates and rejuvenates damaged skin", "Reduces the appearance of cellulite and smooths skin texture"],
         image: "/images/treatments/mesotherapy/mesox/meso-ox-hybrid-box.jpg",
+      },
+      {
+        title: "Meso Ox Hydralight",
+        description:
+          "Meso OX Hydralight is expertly designed for the prevention and treatment of devitalized skin and early signs of aging. Its rich formula has a high concentration of vitamins, minerals, amino acids and trace elements, all essential for optimal cellular function, enhanced with hyaluronic acid.",
+        points: ["Deep hydration to combat dryness and improve skin texture", "Essential nutrients to support cellular repair and renewal", "Prevention of the first signs of aging, for a youthful, radiant complexion"],
+        image: "/images/treatments/mesotherapy/mesox/meso-ox-hydralight-box.jpg",
       },
       {
         title: "Exo Ox",

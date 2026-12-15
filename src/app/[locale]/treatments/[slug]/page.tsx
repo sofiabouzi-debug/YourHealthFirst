@@ -722,17 +722,32 @@ export default async function TreatmentPage({ params }: Props) {
                 <div className="flex-1 border-t border-black/8" />
               </div>
             )}
-            <div className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${treatment.featureImagesFourUp ? "lg:grid-cols-4" : ""}`}>
+            <div className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${treatment.featureImagesFourUp ? "lg:grid-cols-12" : ""}`}>
               {treatment.featureImages.filter((f) => !f.premiumGroup).map((feature, fi, plain) => {
-                // A last card alone in its row spans the full width, picture beside the text, so the row has no empty space
-                const wide = Boolean(treatment.featureImagesFourUp) && plain.length % 4 === 1 && fi === plain.length - 1;
+                // Four to a row on large screens. The cards in a short last row share the full width, so the row has no empty space
+                const fourUp = Boolean(treatment.featureImagesFourUp);
+                const n = plain.length;
+                const tail = n % 4;
+                const inTail = fourUp && tail !== 0 && fi >= n - tail;
+                const lastOdd = n % 2 === 1 && fi === n - 1;
+                const wide = inTail && tail !== 3;
+                const cardCls = [
+                  fourUp ? (inTail ? (tail === 1 ? "lg:col-span-12" : tail === 2 ? "lg:col-span-6" : "lg:col-span-4") : "lg:col-span-3") : "",
+                  lastOdd ? "sm:col-span-2" : "",
+                  lastOdd && fourUp ? "sm:flex sm:items-center" : "",
+                  wide ? "lg:flex lg:items-center" : inTail && lastOdd ? "lg:block" : "",
+                ].join(" ");
+                const imgCls = [
+                  lastOdd && fourUp ? "sm:w-[42%] sm:shrink-0" : "",
+                  wide ? (tail === 1 ? "lg:w-[30%] lg:shrink-0" : "lg:w-[42%] lg:shrink-0") : inTail && lastOdd ? "lg:w-full" : "",
+                ].join(" ");
                 return (
                 <div
                   key={feature.title}
-                  className={`overflow-hidden rounded-[12px] border border-black/8 shadow-sm ${wide ? "sm:col-span-2 sm:flex sm:items-center lg:col-span-4" : ""}`}
+                  className={`overflow-hidden rounded-[12px] border border-black/8 shadow-sm ${cardCls}`}
                 >
                   <div
-                    className={`relative w-full ${treatment.featureImagesContain ? "bg-white" : ""} ${wide ? "sm:w-[42%] sm:shrink-0 lg:w-[30%]" : ""}`}
+                    className={`relative w-full ${treatment.featureImagesContain ? "bg-white" : ""} ${imgCls}`}
                     style={{ aspectRatio: treatment.featureImagesContain ? "16/10" : "4/3" }}
                   >
                     <Image
@@ -750,12 +765,22 @@ export default async function TreatmentPage({ params }: Props) {
                     <p className={`mt-2 text-body-text ${wide ? "text-[16px] leading-[26px]" : "text-[14px] leading-[22px]"}`}>
                       {feature.description}
                     </p>
+                    {feature.points && feature.points.length > 0 ? (
+                      <ul className="mt-3 space-y-2">
+                        {feature.points.map((pt) => (
+                          <li key={pt} className={`flex items-start gap-2 text-body-text ${wide ? "text-[15px] leading-[23px]" : "text-[14px] leading-[22px]"}`}>
+                            <span aria-hidden className="mt-[7px] h-[7px] w-[7px] shrink-0 rounded-full bg-gold" />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </div>
                 </div>
                 );
               })}
               {treatment.featureImages.some((f) => f.premiumGroup) && (
-                <div className="relative overflow-hidden rounded-[18px] border border-[#a37f4a]/40 bg-[linear-gradient(135deg,#b8925a_0%,#dcbf93_50%,#b8925a_100%)] p-5 shadow-[0_20px_50px_-20px_rgba(120,90,40,0.6)] sm:col-span-2 lg:col-span-4 lg:p-8">
+                <div className="relative overflow-hidden rounded-[18px] border border-[#a37f4a]/40 bg-[linear-gradient(135deg,#b8925a_0%,#dcbf93_50%,#b8925a_100%)] p-5 shadow-[0_20px_50px_-20px_rgba(120,90,40,0.6)] sm:col-span-2 lg:col-span-12 lg:p-8">
                   <div className="pointer-events-none absolute -right-[8%] -top-[40%] h-[320px] w-[320px] rounded-full bg-white/30 blur-[100px]" />
                   <div className="relative mb-6 flex items-center gap-4">
                     <span className="font-subheading text-[18px] font-semibold tracking-[3px] text-forest uppercase lg:text-[22px]">{t("mostPopularTreatments")}</span>
