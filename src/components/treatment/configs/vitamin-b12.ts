@@ -217,6 +217,26 @@ const cfg: NewPageConfig = {
       question: "Who gives the injection?",
       answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, advises you and gives your injection at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
     },
+    {
+      question: "Can vitamin B12 injections help with menopause symptoms?",
+      answer: "Vitamin B12 injections during perimenopause or menopause mainly help if you actually have a B12 deficiency or trouble absorbing it. They can relieve overlapping symptoms such as fatigue, brain fog and low mood, but they do not act as a hormone replacement. Some people also report more energy, less fatigue and clearer thinking after B12 injections during menopause. Experiences vary, and results cannot be guaranteed.",
+    },
+    {
+      question: "Do B12 injections replace HRT?",
+      answer: "No. A B12 injection does not replace hormone replacement therapy (HRT). B12 supports methylation, which helps the body break down homocysteine and metabolise hormones, but it does not replace the hormones that fall during the menopause. If you are thinking about HRT, speak to your GP or a menopause clinic.",
+    },
+    {
+      question: "Why do some women become low in B12 around the menopause?",
+      answer: "Some women can become low in B12 around the menopause because of changes in diet or because their body absorbs B12 less well. Low B12 can add to tiredness, brain fog, low mood, and tingling or numbness, so it is worth checking whether it is part of the picture.",
+    },
+    {
+      question: "Should I get tested before having a B12 injection for menopause symptoms?",
+      answer: "Yes, get tested first. Your GP or a menopause clinic can check your B12 level, and sometimes active B12 or related markers, so you know whether your symptoms come from low B12, from the menopause or from something else. We talk this through with you at your consultation.",
+    },
+    {
+      question: "Which menopause symptoms can low B12 make worse?",
+      answer: "Low B12 can add to fatigue, brain fog and poor concentration, low mood or irritability, and tingling, pins and needles or numbness. Other common menopause symptoms, such as hot flushes, night sweats, sleep problems and vaginal dryness, are not caused by low B12, and a B12 injection does not treat them.",
+    },
   ],
   sofia: {
     stats:
@@ -235,7 +255,7 @@ const cfg: NewPageConfig = {
       "Ten more questions, including symptoms, safety, vegans and blood tests",
     ],
     questions: [
-      "I added a section on B12 in perimenopause and menopause, written from your note, with five cards (energy, brain fog, mood, nerve health, hormone pathways) and a line that B12 does not replace HRT. The five points now play as a scroll animation of a drawn figure (the fog clears, the mood lifts, the tingling settles). That shows the symptom easing, which hints at a result, so are you comfortable with it? Are you happy with the claims about mood and about hormone pathways, and with the line that some people report more energy and clearer thinking? Your note says to get tested first through a GP or menopause clinic. Do you offer the B12 blood test yourselves, so we can say so and link to the phlebotomy page?",
+      "I added a section on B12 in perimenopause and menopause, written from your note, with five cards (energy, brain fog, mood, nerve health, hormone pathways) and a line that B12 does not replace HRT. The five points now play as a scroll animation of a drawn figure (the fog clears, the mood lifts, the tingling settles). That shows the symptom easing, which hints at a result, so are you comfortable with it? I also added five menopause FAQs written from your note and the menopause article you sent, including that B12 does not treat hot flushes, night sweats, sleep problems or vaginal dryness. Please check them. Are you happy with the claims about mood and about hormone pathways, and with the line that some people report more energy and clearer thinking? Your note says to get tested first through a GP or menopause clinic. Do you offer the B12 blood test yourselves, so we can say so and link to the phlebotomy page?",
       "The live page says \"£50 single shot / £190 course of 4 / £260 course of 6\", but the price list says £60 for a single injection, £80 for a double, £220 for a course of 4 singles (1ml) and £300 for a course of 4 doubles (2ml), and there is no course of 6. Which is correct?",
       "Your page says B12 is \"popular as part of a broader wellness or weight management programme\", and lists benefits such as \"supports digestion, heart health and healthy cholesterol levels\" and \"helps reduce stress\". These are health claims, and advertising rules can be strict about them. We have not changed anything. Do you want to keep this wording or soften it?",
       "Do you offer a B12 blood test, or refer patients for one? If you do, we can link to the phlebotomy page.",
