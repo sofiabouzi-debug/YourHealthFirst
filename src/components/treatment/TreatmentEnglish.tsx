@@ -104,7 +104,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
   const EMAIL_HREF = `mailto:info@yourhealthfirst.uk?subject=${encodeURIComponent(cfg.emailSubject)}`;
 
   const stripDraft = (s: string) => s.replace(/ \[Sofia to confirm:[^\]]*\]/g, "");
-  const allFaqs: TreatmentFaq[] = [...faqs, ...cfg.extraFaqs.map((f) => (draft ? f : { ...f, answer: stripDraft(f.answer) }))];
+  const allFaqs: TreatmentFaq[] = [...faqs.filter((f) => !cfg.hideFaqs?.includes(f.question)), ...cfg.extraFaqs.map((f) => (draft ? f : { ...f, answer: stripDraft(f.answer) }))];
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

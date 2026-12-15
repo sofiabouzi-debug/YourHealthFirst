@@ -220,6 +220,7 @@ const cfg: NewPageConfig = {
     ],
   },
   approach: "A personalised approach to body contouring, in a medical clinic on Wimpole Street. Each treatment starts with a consultation, and the plan is agreed with you before any injection.",
+  hideFaqs: ["How does the treatment work?"],
   extraFaqs: [
     {
       question: "How much do Aqualyx fat dissolving injections cost in London?",

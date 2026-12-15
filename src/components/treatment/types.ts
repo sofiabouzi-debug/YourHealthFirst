@@ -98,6 +98,8 @@ export type NewPageConfig = {
   steps: { title: string; items: TreatmentStep[]; note: string };
   approach: string;
   extraFaqs: TreatmentFaq[];
+  /** Questions (exact text) to leave out of the FAQ list, whatever its source, because the clinic says the answer is wrong */
+  hideFaqs?: string[];
   sofia: { stats: string; found: string[]; better: string[]; questions: string[] };
 };
 
