@@ -13,6 +13,7 @@ import { Icon, type IconName } from "../phlebotomy/icons";
 import { ACCENTS, accentGradient } from "../phlebotomy/accents";
 import TreatmentSteps from "../antiwrinkle/TreatmentSteps";
 import ZoomImage from "../dermalfillers/ZoomImage";
+import TopicScroll from "./TopicScroll";
 import type { TemplateProps } from "./types";
 
 /**
@@ -1062,22 +1063,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
               ) : null}
             </p>
           </div>
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-6">
-            {cfg.topic.cards.map((c, i) => {
-              const a = ACCENTS[i % ACCENTS.length];
-              return (
-                <div key={c.title} className={`flex flex-col gap-4 rounded-[18px] border bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${cs("xl", i, cfg.topic?.cards.length ?? 0)}`} style={{ borderColor: a.line, borderTop: `4px solid ${a.grad[0]}` }}>
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(a), color: a.ink }}>
-                      <Icon name={c.icon} className="h-6 w-6" />
-                    </span>
-                    <h3 className="font-subheading text-[14px] font-bold tracking-[1.2px] uppercase" style={{ color: a.text }}>{c.title}</h3>
-                  </div>
-                  <p className="text-[15px] leading-[24px] text-body-text">{c.text}</p>
-                </div>
-              );
-            })}
-          </div>
+          <TopicScroll cards={cfg.topic.cards} />
           {cfg.topic.reports ? (
             <p className="mt-6 text-[16px] leading-[26px] text-body-text">{cfg.topic.reports}</p>
           ) : null}
