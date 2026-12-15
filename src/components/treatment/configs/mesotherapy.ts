@@ -193,6 +193,10 @@ const cfg: NewPageConfig = {
       question: "Do I need a consultation first?",
       answer: `Yes. At YourHealthFirst we take a full medical history and assess your skin, so that we can agree whether mesotherapy is right for you and which formulation and technique to use. The consultation is ${consultationLine()}.`,
     },
+    {
+      question: "Is there a mesotherapy clinic near me in London?",
+      answer: "Yes. If you are searching for mesotherapy near me in central London, at YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
+    },
   ],
   sofia: {
     stats:

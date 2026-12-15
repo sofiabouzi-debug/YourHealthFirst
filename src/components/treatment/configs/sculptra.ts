@@ -202,6 +202,10 @@ const cfg: NewPageConfig = {
       question: "Who carries out the treatment?",
       answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, carries out your consultation and your treatment.${draftNote("please confirm how you want your title written")}`,
     },
+    {
+      question: "How long does Sculptra last?",
+      answer: "Results can last up to 2 years after the 2nd session, or more. Sculptra works gradually by stimulating your own collagen, so we review your progress at follow-up appointments and advise whether you need more treatment.",
+    },
   ],
   sofia: {
     stats:

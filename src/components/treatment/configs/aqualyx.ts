@@ -266,6 +266,14 @@ const cfg: NewPageConfig = {
       question: "Do I need a consultation first?",
       answer: `Yes. At YourHealthFirst we take a full medical history and look at the area you would like to treat, so that we can agree whether Aqualyx is right for you. The consultation is ${consultationLine()}.`,
     },
+    {
+      question: "Is there an Aqualyx clinic near me in London?",
+      answer: "Yes. If you are searching for Aqualyx near me in central London, at YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
+    },
+    {
+      question: "Can I see Aqualyx before and after photos?",
+      answer: "Yes. The before and after photos on this page show results from patients treated with Aqualyx at YourHealthFirst Clinic in London. Results vary from person to person, and we talk through what to expect at your consultation.",
+    },
   ],
   sofia: {
     stats:

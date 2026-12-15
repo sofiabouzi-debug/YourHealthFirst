@@ -54,22 +54,22 @@ export const seoMeta = {
     "anti-wrinkles": {
       title: "Anti-Wrinkle Injections London | YourHealthFirst",
       description:
-        "Find out about anti-wrinkle injections at YourHealthFirst Clinic in London. Discuss your goals, suitability, expected results and options at a consultation.",
+        "Anti-wrinkle injections in London near Harley Street at YourHealthFirst Clinic, for forehead lines, frown lines and crow's feet. Book a consultation.",
     },
     "dermal-fillers": {
-      title: "Dermal Fillers London | YourHealthFirst Clinic",
+      title: "Dermal Fillers London | Harley Street | YourHealthFirst",
       description:
-        "Explore dermal filler treatments at YourHealthFirst Clinic in London. Arrange a consultation to discuss facial balance, suitability and your individual goals.",
+        "Dermal fillers in London at YourHealthFirst Clinic near Harley Street, including cheeks, chin, jawline and tear troughs. Book a consultation.",
     },
     sunekos: {
-      title: "Sunekos Treatment London | YourHealthFirst",
+      title: "Sunekos London | Skin Booster Treatment | YourHealthFirst",
       description:
-        "Learn about Sunekos skin-rejuvenation treatment at YourHealthFirst Clinic in London. Book a consultation to discuss suitability and a personalised plan.",
+        "Sunekos treatment in London for the eyes, face and neck at YourHealthFirst Clinic. Book a consultation to discuss suitability and a personalised plan.",
     },
     profhilo: {
-      title: "Profhilo Treatment London | YourHealthFirst",
+      title: "Profhilo London | Skin Booster Treatment | YourHealthFirst",
       description:
-        "Discover Profhilo at YourHealthFirst Clinic in London. Discuss skin hydration and quality goals with a practitioner and find out whether treatment may suit you.",
+        "Profhilo treatment at YourHealthFirst Clinic in London, near Harley Street. Find out how many sessions you may need and discuss suitability at a consultation.",
     },
     polynucleotides: {
       title: "Polynucleotide Treatment London | YourHealthFirst",
@@ -77,39 +77,39 @@ export const seoMeta = {
         "Learn about polynucleotide treatments at YourHealthFirst Clinic in London. Book a consultation to discuss skin concerns, suitability and your treatment options.",
     },
     sculptra: {
-      title: "Sculptra Treatment London | YourHealthFirst Clinic",
+      title: "Sculptra London | Collagen Booster | YourHealthFirst",
       description:
-        "Find out about Sculptra treatment at YourHealthFirst Clinic in London. Discuss your facial rejuvenation goals, suitability and treatment plan at a consultation.",
+        "Sculptra treatment at YourHealthFirst Clinic in London. Find out how long it lasts, then discuss your goals and suitability at a consultation.",
     },
     "prp-face-body": {
-      title: "PRP Facial Rejuvenation London | YourHealthFirst",
+      title: "PRP London | PRP Facial & Body Treatment | YourHealthFirst",
       description:
-        "Explore platelet-rich plasma (PRP) treatments at YourHealthFirst Clinic in London. Arrange a consultation to discuss facial rejuvenation and suitability.",
+        "PRP treatment in London, including the PRP facial known as the vampire facial, at YourHealthFirst Clinic. Book a consultation to discuss suitability.",
     },
     "prp-hair-loss": {
-      title: "PRP Hair Loss Treatment London | YourHealthFirst",
+      title: "PRP Hair Treatment London | Hair Loss | YourHealthFirst",
       description:
-        "Learn about PRP hair treatment at YourHealthFirst Clinic in London. Book a consultation to discuss hair thinning and whether PRP may be right for you.",
+        "PRP hair treatment in London for thinning hair and hair loss at YourHealthFirst Clinic. Book a consultation to discuss whether PRP may be right for you.",
     },
     exosome: {
-      title: "Exosome Therapy London | YourHealthFirst Clinic",
+      title: "Exosome Therapy London | Skin & Hair | YourHealthFirst",
       description:
-        "Explore exosome therapy at YourHealthFirst Clinic in London. Arrange a consultation to discuss the treatment, available options and suitability for your needs.",
+        "Exosome therapy in London for skin and hair, including exosome microneedling, at YourHealthFirst Clinic. Book a consultation to discuss suitability.",
     },
     cryolipolysis: {
-      title: "Cryolipolysis Fat Freezing London | YourHealthFirst",
+      title: "Fat Freezing London | Cryolipolysis | YourHealthFirst",
       description:
-        "Discover cryolipolysis, also known as fat freezing, at YourHealthFirst Clinic in London. Book a consultation to discuss suitability and body-contouring options.",
+        "Fat freezing (cryolipolysis) near Harley Street in central London at YourHealthFirst Clinic. Discuss suitability and body-contouring options at a consultation.",
     },
     "emsculpt-neo": {
-      title: "Emsculpt Neo Body Sculpting London | YourHealthFirst",
+      title: "Emsculpt Neo London | Body Sculpting | YourHealthFirst",
       description:
-        "Learn about Emsculpt Neo body-contouring treatment at YourHealthFirst Clinic in London. Discuss your goals, suitability and options at a consultation.",
+        "Emsculpt Neo body-contouring treatment in London at YourHealthFirst Clinic. Discuss your goals, suitability and options at a consultation.",
     },
     aqualyx: {
-      title: "Aqualyx Fat Dissolving London | YourHealthFirst",
+      title: "Aqualyx London | Fat Dissolving Injections | YourHealthFirst",
       description:
-        "Find out about Aqualyx treatment at YourHealthFirst Clinic in London. Arrange a consultation to discuss localised areas, suitability and considerations.",
+        "Aqualyx fat dissolving injections in London at YourHealthFirst Clinic. Arrange a consultation to discuss localised areas, suitability and considerations.",
     },
     microneedling: {
       title: "Microneedling Treatment London | YourHealthFirst",
@@ -117,9 +117,9 @@ export const seoMeta = {
         "Discover microneedling at YourHealthFirst Clinic in London. Book a consultation to discuss your skin concerns, treatment suitability and personalised aftercare.",
     },
     mesotherapy: {
-      title: "Mesotherapy Treatment London | YourHealthFirst",
+      title: "Mesotherapy London | Skin & Body Treatment | YourHealthFirst",
       description:
-        "Learn about mesotherapy at YourHealthFirst Clinic in London. Discuss your skin or hair concerns, treatment options and suitability at a consultation.",
+        "Mesotherapy in London for the face, neck, hair and body at YourHealthFirst Clinic. Discuss your concerns, options and suitability at a consultation.",
     },
     "photo-aging": {
       title: "Chemical Peels London | YourHealthFirst Clinic",
@@ -127,9 +127,9 @@ export const seoMeta = {
         "Explore chemical peel treatments at YourHealthFirst Clinic in London. Arrange a consultation to discuss skin concerns, suitable options and aftercare.",
     },
     sclerotherapy: {
-      title: "Sclerotherapy Spider Vein Treatment London | YourHealthFirst",
+      title: "Sclerotherapy London | Spider Veins | YourHealthFirst",
       description:
-        "Learn about sclerotherapy for visible thread or spider veins at YourHealthFirst Clinic in London. Book a consultation to discuss suitability and options.",
+        "Sclerotherapy in London for spider veins and thread veins at YourHealthFirst Clinic. Book a consultation to discuss suitability and treatment options.",
     },
     cryopen: {
       title: "CryoPen Skin Tag Removal London | YourHealthFirst",
@@ -137,14 +137,14 @@ export const seoMeta = {
         "Find out about CryoPen treatment at YourHealthFirst Clinic in London. Arrange an assessment to discuss the skin concern, suitability and treatment options.",
     },
     "vitamin-b12": {
-      title: "Vitamin B12 Injections London | YourHealthFirst",
+      title: "B12 Injection London | Vitamin B12 Shots | YourHealthFirst",
       description:
-        "Learn about vitamin B12 injections at YourHealthFirst Clinic in London. Arrange a consultation to discuss your needs and whether treatment is appropriate.",
+        "Learn about B12 injections and the menopause at YourHealthFirst Clinic in London. Arrange a consultation to discuss your needs and if treatment suits you.",
     },
     phlebotomy: {
-      title: "Private Blood Tests & Phlebotomy London | YourHealthFirst",
+      title: "Private Blood Tests London | Phlebotomy | YourHealthFirst",
       description:
-        "Need a private blood draw in London? YourHealthFirst Clinic offers phlebotomy appointments. Contact the clinic about available tests and preparation.",
+        "Private blood tests in London at YourHealthFirst Clinic near Harley Street, with phlebotomy appointments. Contact the clinic about tests and preparation.",
     },
   },
 } satisfies {
