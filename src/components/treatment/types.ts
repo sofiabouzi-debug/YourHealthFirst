@@ -100,6 +100,8 @@ export type NewPageConfig = {
   extraFaqs: TreatmentFaq[];
   /** Questions (exact text) to leave out of the FAQ list, whatever its source, because the clinic says the answer is wrong */
   hideFaqs?: string[];
+  /** Replaces the answer of a legacy FAQ (matched by its exact question), whatever its source, where the clinic says the text is wrong */
+  faqAnswerOverrides?: Record<string, string>;
   sofia: { stats: string; found: string[]; better: string[]; questions: string[] };
 };
 

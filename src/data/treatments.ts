@@ -161,6 +161,8 @@ export interface TreatmentDetail {
   featureImages?: {
     title: string;
     description: string;
+    /** Short key points, shown as a tick list under the description */
+    points?: string[];
     image: string;
     /** Render this card inside the shared dark premium box at the end of the grid */
     premiumGroup?: boolean;
@@ -3613,7 +3615,7 @@ export const treatmentDetails: TreatmentDetail[] = [
       "This infusion of ingredients nourishes and rejuvenates the skin while also stimulating the production of collagen and elastin, both essential for the skin's natural elasticity.",
       "Treatment time takes approximately thirty minutes and whilst not painful, it can be slightly uncomfortable, so an anaesthetic cream can be used if the skin is a little sensitive.",
       "With minimal downtime — a little bruising and swelling may occur, but it will be short-lived and should settle within 24 hours — skin will become more radiant, hydrated, nourished, and firmer with an improved texture.",
-      "A course of 6–8 sessions is advised every two weeks for the first time, with maintenance treatments 1–2 times a year.",
+      "A course of 4–6 sessions is advised every two weeks for the first time, with maintenance treatments 1–2 times a year.",
       "Mesotherapy can instantly improve dull, tired-looking skin and superficial wrinkles but can also help to improve sluggish blood circulation, aiding the body to flush out ageing toxins.",
       "This treatment can also be used to address pigmentation problems, and treat acne scarring, and can be combined to enhance the effects of other aesthetic treatments such as PRP, Botox or fillers.",
     ],
@@ -3849,6 +3851,34 @@ export const treatmentDetails: TreatmentDetail[] = [
         image: "/images/treatments/mesotherapy/mesox/enzymes-box.jpg",
       },
       {
+        title: "Meso Ox Hybrid",
+        description:
+          "A body mesoceutical that targets cellulite and skin flaccidity, with Calcium Hydroxyapatite, Mannitol and Theophylline.",
+        points: ["Boosts collagen and elastin", "Hydrates and rejuvenates skin", "Smooths cellulite and skin texture"],
+        image: "/images/treatments/mesotherapy/mesox/meso-ox-hybrid-box.jpg",
+      },
+      {
+        title: "Meso Ox Hydralight",
+        description:
+          "For the prevention and treatment of devitalised skin and early signs of aging, with vitamins, minerals, amino acids and hyaluronic acid.",
+        points: ["Deep hydration for smoother skin", "Nutrients for cell repair and renewal", "Prevents the first signs of aging"],
+        image: "/images/treatments/mesotherapy/mesox/meso-ox-hydralight-box.jpg",
+      },
+      {
+        title: "Exo Ox Intim",
+        description:
+          "Formulated for the sensitive intimate area, with 75 trillion plant-based exosomes, the highest concentration available.",
+        points: ["Intense hydration and regeneration", "CBD to soothe irritation", "Complete care for the intimate area"],
+        image: "/images/treatments/mesotherapy/mesox/exo-ox-intim-box.jpg",
+      },
+      {
+        title: "Exo Ox Clear",
+        description:
+          "A professional dermocosmetic for skin repair and barrier function.",
+        points: ["Soothing and anti-redness", "Balancing", "Regenerating"],
+        image: "/images/treatments/mesotherapy/mesox/exo-ox-clear-box.jpg",
+      },
+      {
         title: "Exo Ox",
         description:
           "High-concentration plant-based exosomes for advanced skin regeneration. Lyophilised Centella Asiatica exosomes combined with a hyaluronic acid solution, with 75 billion particles — the highest concentration on the market. Enhances skin appearance, promotes deep hydration, stimulates cellular regeneration and combats signs of ageing in the skin and hair.",
@@ -3886,13 +3916,13 @@ export const treatmentDetails: TreatmentDetail[] = [
       "Patients seeking skin brightening or anti-ageing treatment",
       "Anyone wanting a customised, multi-ingredient skin, body or hair booster",
     ],
-    results: "Visible improvement after 2–3 sessions; a course of 6–8 sessions is advised",
+    results: "Visible improvement after 2–3 sessions; a course of 4–6 sessions is advised",
     priceFrom: "£250 per session / £800 course of 4",
     faqs: [
       {
         question: "How many sessions will I need?",
         answer:
-          "A course of 6–8 sessions is advised every two weeks for the first time, with maintenance treatments 1–2 times a year.",
+          "A course of 4–6 sessions is advised every two weeks for the first time, with maintenance treatments 1–2 times a year.",
       },
       {
         question: "What results can I expect?",

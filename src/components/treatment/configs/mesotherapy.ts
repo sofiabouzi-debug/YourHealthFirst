@@ -8,14 +8,14 @@ const large = priceOf("mesotherapy", /^Large area/i);
 const course = (price: string, n: number) => (Number.isFinite(amount(price)) ? `£${(amount(price) * n).toLocaleString("en-GB")}` : "");
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
   whoAfterRows: true,
   whoImage: { src: "/images/treatments/mesotherapy/who-panel.jpg", alt: "Two glass ampoules of pale golden serum and a fine syringe on ivory silk in warm golden light" },
   emailSubject: "Mesotherapy consultation",
   facts: [
-    { label: "Results", value: "Visible improvement after 2–3 sessions; a course of 6–8 sessions is advised", icon: "calendar" },
+    { label: "Results", value: "Visible improvement after 2–3 sessions; a course of 4–6 sessions is advised", icon: "calendar" },
     { label: "Starting from", value: `${small} per area`, sub: `Medium area ${medium}, large area ${large}`, icon: "target" },
-    { label: "Course", value: "6–8 sessions, every two weeks", sub: "Then maintenance 1–2 times a year", icon: "layers" },
+    { label: "Course", value: "4–6 sessions, every two weeks", sub: "Then maintenance 1–2 times a year", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
   sidebar: {
@@ -85,7 +85,7 @@ const cfg: NewPageConfig = {
       { when: "Your appointment", icon: "clipboard", text: "A treatment takes approximately 30 to 45 minutes, depending on the area. It is generally well tolerated, and an anaesthetic cream can be used if the skin is sensitive." },
       { when: "Straight after", icon: "check", text: "Temporary redness, mild swelling, tenderness or small areas of bruising can occur at the injection points. A little bruising and swelling should settle within 24 hours." },
       { when: "Soon after", icon: "drop", text: "Some patients notice an improvement in skin hydration and radiance relatively soon after treatment." },
-      { when: "Every two weeks", icon: "calendar", text: "A course of 6 to 8 sessions, every two weeks, is advised the first time, although the number and frequency depend on your skin condition, the formulation and your goals." },
+      { when: "Every two weeks", icon: "calendar", text: "A course of 4 to 6 sessions, every two weeks, is advised the first time, although the number and frequency depend on your skin condition, the formulation and your goals." },
       { when: "Over the course", icon: "sparkle", text: "Skin becomes more radiant, hydrated and nourished, with firmer skin and an improved texture, developing progressively over the course." },
       { when: "Maintenance", icon: "layers", text: "After the course, maintenance treatments 1 to 2 times a year are advised." },
     ],
@@ -134,7 +134,7 @@ const cfg: NewPageConfig = {
   },
   steps: {
     title: "How mesotherapy works in London",
-    note: "A course of 6–8 sessions, every two weeks, then maintenance",
+    note: "A course of 4–6 sessions, every two weeks, then maintenance",
     items: [
       { icon: "consult", title: "Book", text: "Email us (preferred), or call or WhatsApp. Tell us which area and which concern you would like to treat." },
       { icon: "assess", title: "Consultation", text: "At YourHealthFirst we take your medical history, assess your skin and agree with you whether mesotherapy is right for you." },
@@ -145,6 +145,9 @@ const cfg: NewPageConfig = {
     ],
   },
   approach: "Mesotherapy delivered as part of a personalised aesthetic and regenerative skin approach, after an assessment of your skin and your goals, with the aim of natural-looking improvements in hydration, texture, radiance and overall skin quality.",
+  faqAnswerOverrides: {
+    "How many sessions will I need?": "A course of 4–6 sessions is advised every two weeks for the first time, with maintenance treatments 1–2 times a year.",
+  },
   extraFaqs: [
     {
       question: "How much does mesotherapy cost in London?",
@@ -152,7 +155,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "How much does a course of mesotherapy cost?",
-      answer: `A course of 6 to 8 sessions, every two weeks, is advised the first time. A course of 6 sessions comes to ${course(small, 6)} for a small area, ${course(medium, 6)} for a medium area and ${course(large, 6)} for a large area, at the prices above. Maintenance treatments are advised 1 to 2 times a year.${draftNote("please tell us whether there is a package price for a course")}`,
+      answer: `A course of 4 to 6 sessions, every two weeks, is advised the first time. A course of 6 sessions comes to ${course(small, 6)} for a small area, ${course(medium, 6)} for a medium area and ${course(large, 6)} for a large area, at the prices above. Maintenance treatments are advised 1 to 2 times a year.${draftNote("please tell us whether there is a package price for a course")}`,
     },
     {
       question: "Where can I have mesotherapy in London?",
@@ -209,8 +212,10 @@ const cfg: NewPageConfig = {
       "Eleven more questions, including cost, hair and the U225 Meso Gun",
     ],
     questions: [
+      "Exo Ox Clear is now in the product list with only what is on its box (skin repair, barrier function, soothing, anti-redness, balancing, regenerating). What is it used for, and do you want a description added?",
+      "Exo Ox Intim is now in the product list. Your text says 75 trillion plant-based exosomes, but the Exo Ox card on the same page says 75 billion. Which number is right for each?",
       "The price list says small £200, medium £250 and large £275. Your area guide shows full scalp as both a medium area (\"scalp\") and a large area (\"full scalp\"), and neck and hands as medium, while the price list gives the full scalp as large and arms and lower back as medium. Can you confirm which size band each area is in?",
-      "Is there a package price for a course of 6 to 8 sessions?",
+      "Is there a package price for a course of 4 to 6 sessions?",
       "Hair mesotherapy and mesotherapy for localised fat (Mesox PPC) are on your page. Do you offer them at the small, medium and large prices, and which formulations do you currently use?",
       "Your page mentions combining mesotherapy with \"PRP, Botox or fillers\" in one place. We have used the words \"anti-wrinkle injections\" in the new text, because brand names for prescription medicines cannot be used in advertising. Is that right?",
       "Do you have before and after photos, with consent? There are none on this page.",
