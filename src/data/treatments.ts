@@ -2291,11 +2291,11 @@ export const treatmentDetails: TreatmentDetail[] = [
       },
       {
         image: {
-          src: "/images/treatments/exosome/sofia-facial-exosome-treatment.jpg",
-          alt: "Sofia Bouzian administering EXO OX exosome therapy to the face",
+          src: "/images/treatments/exosome/sofia-microneedling-exosome-treatment.jpg",
+          alt: "Sofia Bouzian performing EXO OX exosome microneedling on the face",
         },
         imageSide: "left",
-        imageAspect: "969/1081",
+        imageAspect: "1188/1324",
         body: [
           "Exosomes are microscopic extracellular vesicles involved in cell-to-cell communication. They contain biologically active molecules that are being investigated for their potential role in cellular signalling, tissue repair, inflammation and regenerative processes. Current clinical research has reported promising outcomes in skin rejuvenation and hair restoration, although further high-quality research is still required.",
           "At YourHealthFirst Clinic, this advanced professional treatment is designed to support:",
@@ -2944,6 +2944,8 @@ export const treatmentDetails: TreatmentDetail[] = [
         imageSide: "right",
         imageContain: true,
         body: [
+          "Aqualyx is an injectable, non-surgical treatment that uses a deoxycholate-based solution to break down stubborn, localised pockets of fat beneath the skin.",
+          "The active ingredient is a deoxycholate-based solution, a synthetic version of deoxycholic acid, a bile acid your body naturally produces to help break down dietary fat. It disrupts the membranes of the fat cells, and your lymphatic system then clears the broken-down cells away over several weeks.",
           "Aqualyx is an injectable, hydrous, micro-gelatinous solution that is biocompatible and biodegradable. It causes the dissolution of fat cells, after which the body expels the released fatty acids naturally. Administered directly into the fat tissue with a thin cannula, anaesthesia usually isn't required, there are no incisions or stitches, and scarring is unlikely.",
           "Developed by aesthetic surgeon Prof. Pasquale Motolese in 2002, Aqualyx has been used for many years across Europe and beyond, with the manufacturer reporting sales of two million vials in two years and no major side effects recorded. Destroying the fat cells leads to a long-lasting solution provided patients remain at a stable weight — follow-up examinations seven years after therapy have still shown a relevant reduction in fat tissue in treated areas.",
         ],
@@ -3052,11 +3054,6 @@ export const treatmentDetails: TreatmentDetail[] = [
     results: "Progressive fat reduction over 6–8 weeks per session, sustained long-term",
     priceFrom: "From £250 (chin/jaws) / From £450 (abdomen)",
     faqs: [
-      {
-        question: "How does the treatment work?",
-        answer:
-          "Aqualyx is a water-based solution injected into stubborn fat areas around the body. It liquefies the fat cell membrane, which is then eliminated naturally by the body over the following weeks.",
-      },
       {
         question: "What happens during an Aqualyx treatment?",
         answer:

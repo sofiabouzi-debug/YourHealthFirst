@@ -636,19 +636,19 @@
     "items": [
       {
         "service": "1 sesión (1 vial de solución HA + 1 vial de exosoma)",
-        "price": "£800"
+        "price": "£600"
       },
       {
         "service": "2 sesiones (compradas juntas)",
-        "price": "£650 each"
+        "price": "£1,000 en total"
       },
       {
         "service": "3 sesiones (compradas juntas)",
-        "price": "£550 each"
+        "price": "£1,400 en total"
       },
       {
         "service": "4 sesiones (compradas juntas)",
-        "price": "£500 each"
+        "price": "£2,000 en total"
       }
     ]
   },
@@ -660,19 +660,19 @@
     "items": [
       {
         "service": "1 sesión (1 vial de solución HA + 1 vial de exosoma)",
-        "price": "£800"
+        "price": "£600"
       },
       {
         "service": "2 sesiones (compradas juntas)",
-        "price": "£650 each"
+        "price": "£1,000 en total"
       },
       {
         "service": "3 sesiones (compradas juntas)",
-        "price": "£550 each"
+        "price": "£1,400 en total"
       },
       {
         "service": "4 sesiones (compradas juntas)",
-        "price": "£500 each"
+        "price": "£2,000 en total"
       }
     ]
   },
