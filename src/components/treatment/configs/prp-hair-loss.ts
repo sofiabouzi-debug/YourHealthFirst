@@ -200,6 +200,10 @@ const cfg: NewPageConfig = {
       question: "Who carries out the treatment?",
       answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, carries out your consultation and your treatment. Sofia has over 10 years of experience in hair loss and PRP hair restoration, and was a speaker on alopecia and hair loss at Sharm Derma 2022 in Cairo.${draftNote("please confirm how you want your title written")}`,
     },
+    {
+      question: "Is there a PRP hair loss clinic near me in London?",
+      answer: "Yes. If you are searching for PRP hair treatment near me in central London, at YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
+    },
   ],
   sofia: {
     stats:

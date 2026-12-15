@@ -245,6 +245,14 @@ const cfg: NewPageConfig = {
       question: "What happens to my weight when I take B12?",
       answer: "Vitamin B12 does not directly make you gain or lose body fat. What you notice on the scales mostly depends on whether your B12 level is normal or low. If it is normal, extra B12 will not speed up your metabolism or burn fat, and because B12 is water-soluble your body clears any excess. If you are low or deficient, low B12 can drain your energy and sometimes dull your appetite, which can lead to weight loss. Correcting a deficiency can bring your appetite and energy back, so you may regain weight you lost while deficient, and it can be easier to stay active. Other weight changes after starting a B12 product usually come from other things, such as changes in diet or routine.",
     },
+    {
+      question: "Is there a B12 injection clinic near me in London?",
+      answer: "Yes. If you are searching for a B12 injection near me in central London, at YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
+    },
+    {
+      question: "Can I have a private B12 injection at YourHealthFirst?",
+      answer: "A private B12 injection is a short appointment, and the injection itself takes just a few minutes. You can book a single injection or a course, and we talk through whether treatment is appropriate for you at your consultation.",
+    },
   ],
   sofia: {
     stats:

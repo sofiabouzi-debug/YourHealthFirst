@@ -190,6 +190,10 @@ const cfg: NewPageConfig = {
       question: "Who carries out the treatment?",
       answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, assesses you and carries out your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
     },
+    {
+      question: "Is there a chemical peel clinic near me in London?",
+      answer: "Yes. If you are searching for a chemical peel near me in central London, at YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
+    },
   ],
   sofia: {
     stats:
