@@ -3872,6 +3872,13 @@ export const treatmentDetails: TreatmentDetail[] = [
         image: "/images/treatments/mesotherapy/mesox/exo-ox-intim-box.jpg",
       },
       {
+        title: "Exo Ox Clear",
+        description:
+          "A professional dermocosmetic for skin repair and barrier function.",
+        points: ["Soothing and anti-redness", "Balancing", "Regenerating"],
+        image: "/images/treatments/mesotherapy/mesox/exo-ox-clear-box.jpg",
+      },
+      {
         title: "Exo Ox",
         description:
           "High-concentration plant-based exosomes for advanced skin regeneration. Lyophilised Centella Asiatica exosomes combined with a hyaluronic acid solution, with 75 billion particles — the highest concentration on the market. Enhances skin appearance, promotes deep hydration, stimulates cellular regeneration and combats signs of ageing in the skin and hair.",

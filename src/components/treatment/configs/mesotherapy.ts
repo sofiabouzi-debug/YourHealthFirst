@@ -209,6 +209,7 @@ const cfg: NewPageConfig = {
       "Eleven more questions, including cost, hair and the U225 Meso Gun",
     ],
     questions: [
+      "Exo Ox Clear is now in the product list with only what is on its box (skin repair, barrier function, soothing, anti-redness, balancing, regenerating). What is it used for, and do you want a description added?",
       "Exo Ox Intim is now in the product list. Your text says 75 trillion plant-based exosomes, but the Exo Ox card on the same page says 75 billion. Which number is right for each?",
       "The price list says small £200, medium £250 and large £275. Your area guide shows full scalp as both a medium area (\"scalp\") and a large area (\"full scalp\"), and neck and hands as medium, while the price list gives the full scalp as large and arms and lower back as medium. Can you confirm which size band each area is in?",
       "Is there a package price for a course of 6 to 8 sessions?",
