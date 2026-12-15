@@ -121,6 +121,20 @@ const cfg: NewPageConfig = {
     footnoteConfirm: `the live page says "£50 single shot / £190 course of 4 / £260 course of 6", but the price list says ${single} for a single injection and ${course4} for a course of 4, and has no course of 6. Which prices are current?`,
     consultationText: "At YourHealthFirst we take your medical history, talk through your symptoms and agree with you whether a B12 injection is right for you, and the schedule to follow.",
   },
+  topic: {
+    title: "Vitamin B12 injections during perimenopause and menopause",
+    intro:
+      "Tiredness, brain fog and low mood are common in perimenopause and menopause, and they can overlap with the symptoms of low vitamin B12. A B12 injection is not a hormone treatment. It helps when low B12, or trouble absorbing it, is part of the picture.",
+    introConfirm: "this section is new, written from your note on B12 in perimenopause and menopause. Please check the wording and the claims",
+    cards: [
+      { icon: "bolt", title: "Energy and red blood cells", text: "B12 supports healthy red blood cells and energy metabolism, which can ease the exhaustion, weakness or breathlessness that low B12 or B12 deficiency anaemia can cause." },
+      { icon: "target", title: "Brain fog and focus", text: "B12 plays a part in brain and nerve health, so correcting a low level may help with poor concentration or memory." },
+      { icon: "user", title: "Mood support", text: "B12 is involved in making serotonin and dopamine, so low levels can add to low mood or irritability." },
+      { icon: "hand", title: "Nerve health", text: "B12 protects the nerve sheath. If low B12 is behind tingling, pins and needles or numbness, which can overlap with menopause symptoms, correcting it can help." },
+      { icon: "layers", title: "Hormone pathways", text: "B12 supports methylation, which helps the body break down homocysteine and metabolise hormones. It does not replace hormone replacement therapy (HRT)." },
+    ],
+    note: "A B12 injection does not replace HRT. It helps most when you are actually low in B12, or do not absorb it well from food or tablets. We talk this through with you at your consultation.",
+  },
   compare: {
     title: "B12 injection or B12 tablets?",
     intro: "There are two common ways to take extra vitamin B12. At your consultation we explain which is suitable for you.",
@@ -215,6 +229,7 @@ const cfg: NewPageConfig = {
       "Ten more questions, including symptoms, safety, vegans and blood tests",
     ],
     questions: [
+      "I added a section on B12 in perimenopause and menopause, written from your note, with five cards (energy, brain fog, mood, nerve health, hormone pathways) and a line that B12 does not replace HRT. Are you happy with the claims about mood and about hormone pathways, and do you want a blood test before a B12 injection for these symptoms?",
       "The live page says \"£50 single shot / £190 course of 4 / £260 course of 6\", but the price list says £60 for a single injection, £80 for a double, £220 for a course of 4 singles (1ml) and £300 for a course of 4 doubles (2ml), and there is no course of 6. Which is correct?",
       "Your page says B12 is \"popular as part of a broader wellness or weight management programme\", and lists benefits such as \"supports digestion, heart health and healthy cholesterol levels\" and \"helps reduce stress\". These are health claims, and advertising rules can be strict about them. We have not changed anything. Do you want to keep this wording or soften it?",
       "Do you offer a B12 blood test, or refer patients for one? If you do, we can link to the phlebotomy page.",

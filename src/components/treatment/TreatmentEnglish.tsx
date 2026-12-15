@@ -1046,6 +1046,45 @@ export default async function TreatmentEnglish(props: TemplateProps) {
       </section>
       ) : null}
 
+      {/* An extra topic section: heading, intro, a card each and an optional note */}
+      {cfg.topic ? (
+      <section className="w-full px-5">
+        <div className="mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
+          <div className="max-w-[760px]">
+            <SectionBars>{cfg.topic.title}</SectionBars>
+            <p className="mt-4 text-[16px] leading-[26px] text-body-text">
+              {cfg.topic.intro}
+              {SHOW_DRAFT_MARKERS ? (
+                <>
+                  {" "}
+                  <Confirm note={cfg.topic.introConfirm ?? "Sofia to check the wording in this section"} />
+                </>
+              ) : null}
+            </p>
+          </div>
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-6">
+            {cfg.topic.cards.map((c, i) => {
+              const a = ACCENTS[i % ACCENTS.length];
+              return (
+                <div key={c.title} className={`flex flex-col gap-4 rounded-[18px] border bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${cs("xl", i, cfg.topic?.cards.length ?? 0)}`} style={{ borderColor: a.line, borderTop: `4px solid ${a.grad[0]}` }}>
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(a), color: a.ink }}>
+                      <Icon name={c.icon} className="h-6 w-6" />
+                    </span>
+                    <h3 className="font-subheading text-[14px] font-bold tracking-[1.2px] uppercase" style={{ color: a.text }}>{c.title}</h3>
+                  </div>
+                  <p className="text-[15px] leading-[24px] text-body-text">{c.text}</p>
+                </div>
+              );
+            })}
+          </div>
+          {cfg.topic.note ? (
+            <p className="mt-6 rounded-[14px] border border-tan/40 bg-cream px-5 py-4 text-[15px] leading-[24px] text-body-text">{cfg.topic.note}</p>
+          ) : null}
+        </div>
+      </section>
+      ) : null}
+
       {/* Gallery */}
       {galleryImages.length > 0 && cfg.gallery ? (
         <section className="w-full px-5">
