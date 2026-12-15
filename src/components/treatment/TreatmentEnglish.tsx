@@ -1078,8 +1078,22 @@ export default async function TreatmentEnglish(props: TemplateProps) {
               );
             })}
           </div>
+          {cfg.topic.reports ? (
+            <p className="mt-6 text-[16px] leading-[26px] text-body-text">{cfg.topic.reports}</p>
+          ) : null}
           {cfg.topic.note ? (
-            <p className="mt-6 rounded-[14px] border border-tan/40 bg-cream px-5 py-4 text-[15px] leading-[24px] text-body-text">{cfg.topic.note}</p>
+            <p className="mt-4 rounded-[14px] border border-tan/40 bg-cream px-5 py-4 text-[15px] leading-[24px] text-body-text">{cfg.topic.note}</p>
+          ) : null}
+          {cfg.topic.nextStep ? (
+            <div className="mt-4 flex items-start gap-4 rounded-[14px] border border-forest/15 bg-white px-5 py-5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest text-gold">
+                <Icon name="check" className="h-5 w-5" />
+              </span>
+              <div>
+                <h3 className="font-subheading text-[14px] font-bold tracking-[1.2px] text-forest uppercase">{cfg.topic.nextStep.title}</h3>
+                <p className="mt-2 text-[15px] leading-[24px] text-body-text"><strong className="font-semibold text-forest">{cfg.topic.nextStep.lead}</strong> {cfg.topic.nextStep.text}</p>
+              </div>
+            </div>
           ) : null}
         </div>
       </section>

@@ -65,7 +65,7 @@ export type NewPageConfig = {
   /** The cards for the areas we treat. Leave out for a page where "areas" does not apply (for example an injection). */
   areas?: { title: string; intro: string; introConfirm?: string; cards: AreaCard[] };
   /** An extra topic section after the areas: a heading, an intro, a card each, and an optional note strip */
-  topic?: { title: string; intro: string; introConfirm?: string; cards: { icon: IconName; title: string; text: string }[]; note?: string };
+  topic?: { title: string; intro: string; introConfirm?: string; cards: { icon: IconName; title: string; text: string }[]; reports?: string; note?: string; nextStep?: { title: string; lead: string; text: string } };
   /** Show the "Who is it for" panel inside the text column, beside the sidebar, so a page with little text has no empty area */
   whoInColumn?: boolean;
   gallery?: { heading: string; note: string; pick?: number[] };

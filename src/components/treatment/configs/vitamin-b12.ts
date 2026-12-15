@@ -133,7 +133,13 @@ const cfg: NewPageConfig = {
       { icon: "hand", title: "Nerve health", text: "B12 protects the nerve sheath. If low B12 is behind tingling, pins and needles or numbness, which can overlap with menopause symptoms, correcting it can help." },
       { icon: "layers", title: "Hormone pathways", text: "B12 supports methylation, which helps the body break down homocysteine and metabolise hormones. It does not replace hormone replacement therapy (HRT)." },
     ],
+    reports: "Some people also report more energy, less fatigue, clearer thinking and a better sense of wellbeing after B12 injections during menopause. Experiences vary, and results cannot be guaranteed.",
     note: "A B12 injection does not replace HRT. It helps most when you are actually low in B12, or do not absorb it well from food or tablets. We talk this through with you at your consultation.",
+    nextStep: {
+      title: "Practical next steps",
+      lead: "Get tested first.",
+      text: "Your GP or a menopause clinic can check your B12 level, and sometimes active B12 or related markers, so you know whether your symptoms come from low B12, from the menopause or from something else.",
+    },
   },
   compare: {
     title: "B12 injection or B12 tablets?",
@@ -229,7 +235,7 @@ const cfg: NewPageConfig = {
       "Ten more questions, including symptoms, safety, vegans and blood tests",
     ],
     questions: [
-      "I added a section on B12 in perimenopause and menopause, written from your note, with five cards (energy, brain fog, mood, nerve health, hormone pathways) and a line that B12 does not replace HRT. Are you happy with the claims about mood and about hormone pathways, and do you want a blood test before a B12 injection for these symptoms?",
+      "I added a section on B12 in perimenopause and menopause, written from your note, with five cards (energy, brain fog, mood, nerve health, hormone pathways) and a line that B12 does not replace HRT. Are you happy with the claims about mood and about hormone pathways, and with the line that some people report more energy and clearer thinking? Your note says to get tested first through a GP or menopause clinic. Do you offer the B12 blood test yourselves, so we can say so and link to the phlebotomy page?",
       "The live page says \"£50 single shot / £190 course of 4 / £260 course of 6\", but the price list says £60 for a single injection, £80 for a double, £220 for a course of 4 singles (1ml) and £300 for a course of 4 doubles (2ml), and there is no course of 6. Which is correct?",
       "Your page says B12 is \"popular as part of a broader wellness or weight management programme\", and lists benefits such as \"supports digestion, heart health and healthy cholesterol levels\" and \"helps reduce stress\". These are health claims, and advertising rules can be strict about them. We have not changed anything. Do you want to keep this wording or soften it?",
       "Do you offer a B12 blood test, or refer patients for one? If you do, we can link to the phlebotomy page.",
