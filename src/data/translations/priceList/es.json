@@ -611,19 +611,19 @@
         "note": "Gratis con tratamiento"
       },
       {
-        "service": "Inyección de refuerzo de una sola inyección",
+        "service": "Inyección de refuerzo de una sola inyección (1 ml)",
         "price": "£60"
       },
       {
-        "service": "Tiro de refuerzo de doble inyección",
+        "service": "Tiro de refuerzo de doble inyección (2 ml)",
         "price": "£80"
       },
       {
-        "service": "Curso de 4 inyecciones únicas.",
+        "service": "Curso de 4 inyecciones únicas. (1 ml each)",
         "price": "£200"
       },
       {
-        "service": "Curso de 4 inyecciones dobles.",
+        "service": "Curso de 4 inyecciones dobles. (2 ml each)",
         "price": "£280"
       }
     ]

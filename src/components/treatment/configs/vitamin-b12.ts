@@ -20,10 +20,10 @@ const cfg: NewPageConfig = {
   sidebar: {
     title: "Vitamin B12 injection prices",
     rows: [
-      { label: "Single injection", value: single },
-      { label: "Double injection", value: double },
-      { label: "Course of 4 single injections", value: course4 },
-      { label: "Course of 4 double injections", value: course4Double },
+      { label: "Single injection (1ml)", value: single },
+      { label: "Double injection (2ml)", value: double },
+      { label: "Course of 4 single injections (1ml each)", value: course4 },
+      { label: "Course of 4 double injections (2ml each)", value: course4Double },
     ],
   },
   whoForExtra: [
@@ -101,8 +101,8 @@ const cfg: NewPageConfig = {
         icon: "bolt",
         accent: 1,
         rows: [
-          { l: "Single injection", p: single },
-          { l: "Double injection", p: double },
+          { l: "Single injection (1ml)", p: single },
+          { l: "Double injection (2ml)", p: double },
         ],
         note: "A quick energy lift, or a top-up between courses.",
       },
@@ -111,14 +111,14 @@ const cfg: NewPageConfig = {
         icon: "layers",
         accent: 2,
         rows: [
-          { l: "4 single injections", p: course4 },
-          { l: "4 double injections", p: course4Double },
+          { l: "4 single injections (1ml each)", p: course4 },
+          { l: "4 double injections (2ml each)", p: course4Double },
         ],
         note: "A course for sustained benefit, particularly for a confirmed deficiency.",
       },
     ],
     footnote: "How many injections you need, and how often, is agreed with Sofia after your consultation.",
-    footnoteConfirm: `the live page says "£50 single shot / £190 course of 4 / £260 course of 6", but the price list says ${single} for a single injection and ${course4} for a course of 4, and has no course of 6. Which prices are current? And what does a "double injection" mean?`,
+    footnoteConfirm: `the live page says "£50 single shot / £190 course of 4 / £260 course of 6", but the price list says ${single} for a single injection and ${course4} for a course of 4, and has no course of 6. Which prices are current?`,
     consultationText: "At YourHealthFirst we take your medical history, talk through your symptoms and agree with you whether a B12 injection is right for you, and the schedule to follow.",
   },
   compare: {
@@ -159,7 +159,7 @@ const cfg: NewPageConfig = {
   extraFaqs: [
     {
       question: "How much does a B12 injection cost in London?",
-      answer: `At YourHealthFirst a single B12 injection is ${single} and a double injection is ${double}. A course of 4 single injections is ${course4} and a course of 4 double injections is ${course4Double}. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says £50 single and £190 course of 4. Please confirm the current prices")}`,
+      answer: `At YourHealthFirst a single B12 injection (1ml) is ${single} and a double injection (2ml) is ${double}. A course of 4 single injections is ${course4} and a course of 4 double injections is ${course4Double}. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says £50 single and £190 course of 4. Please confirm the current prices")}`,
     },
     {
       question: "Where can I have a B12 injection in London?",
@@ -215,7 +215,7 @@ const cfg: NewPageConfig = {
       "Ten more questions, including symptoms, safety, vegans and blood tests",
     ],
     questions: [
-      "The live page says \"£50 single shot / £190 course of 4 / £260 course of 6\", but the price list says £60 for a single injection, £80 for a double, £200 for a course of 4 singles and £280 for a course of 4 doubles, and there is no course of 6. Which is correct? What does \"double injection\" mean?",
+      "The live page says \"£50 single shot / £190 course of 4 / £260 course of 6\", but the price list says £60 for a single injection, £80 for a double, £200 for a course of 4 singles and £280 for a course of 4 doubles, and there is no course of 6. Which is correct?",
       "Your page says B12 is \"popular as part of a broader wellness or weight management programme\", and lists benefits such as \"supports digestion, heart health and healthy cholesterol levels\" and \"helps reduce stress\". These are health claims, and advertising rules can be strict about them. We have not changed anything. Do you want to keep this wording or soften it?",
       "Do you offer a B12 blood test, or refer patients for one? If you do, we can link to the phlebotomy page.",
       "Is a prescription or a medical questionnaire needed before the injection? We have only written that we take a medical history.",

@@ -611,19 +611,19 @@
         "note": "Free with treatment"
       },
       {
-        "service": "Single injection booster shot",
+        "service": "Single injection booster shot (1 ml)",
         "price": "£60"
       },
       {
-        "service": "Double injection booster shot",
+        "service": "Double injection booster shot (2 ml)",
         "price": "£80"
       },
       {
-        "service": "Course of 4 single injections",
+        "service": "Course of 4 single injections (1 ml each)",
         "price": "£200"
       },
       {
-        "service": "Course of 4 double injections",
+        "service": "Course of 4 double injections (2 ml each)",
         "price": "£280"
       }
     ]
