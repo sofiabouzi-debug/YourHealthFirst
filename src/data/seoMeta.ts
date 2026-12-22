@@ -112,9 +112,9 @@ export const seoMeta = {
         "Aqualyx fat dissolving injections in London at YourHealthFirst Clinic. Arrange a consultation to discuss localised areas, suitability and considerations.",
     },
     microneedling: {
-      title: "Microneedling Treatment London | YourHealthFirst",
+      title: "Microneedling London | Skin Treatment | YourHealthFirst",
       description:
-        "Discover microneedling at YourHealthFirst Clinic in London. Book a consultation to discuss your skin concerns, treatment suitability and personalised aftercare.",
+        "Microneedling in London at YourHealthFirst Clinic. See before and after photos, then book a consultation to discuss your skin concerns and aftercare.",
     },
     mesotherapy: {
       title: "Mesotherapy London | Skin & Body Treatment | YourHealthFirst",
