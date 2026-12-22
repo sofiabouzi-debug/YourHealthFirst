@@ -1045,7 +1045,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                       ))
                     ) : c.price ? (
                       <>
-                        {c.priceLabel ?? "From"} <strong className="font-subheading text-[16px] font-semibold text-forest">{c.price}</strong>
+                        {/^From|–/.test(c.price ?? "") ? null : <>{c.priceLabel ?? "From"} </>}<strong className="font-subheading text-[16px] font-semibold text-forest">{c.price}</strong>
                       </>
                     ) : c.noPrice ? null : (
                       "Price confirmed at your consultation"
