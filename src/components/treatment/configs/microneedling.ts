@@ -3,6 +3,8 @@ import { registerNewPage } from "../registry";
 import { consultation, consultationLine, draftNote, priceOf } from "./util";
 
 const session = priceOf("microneedling", /^Microneedling session/i);
+const largeArea = "£250";
+const sizeRows = [{ l: "Small area", p: `From ${session}` }, { l: "Large area", p: `From ${largeArea}` }];
 
 const cfg: NewPageConfig = {
   status: "draft",
@@ -19,8 +21,10 @@ const cfg: NewPageConfig = {
   sidebar: {
     title: "Microneedling prices",
     rows: [
-      { label: "Microneedling session", value: `From ${session}` },
-      { label: "Microneedling + Mesotherapy", value: `From ${session}` },
+      { label: "Microneedling, small area", value: `From ${session}` },
+      { label: "Microneedling, large area", value: `From ${largeArea}` },
+      { label: "Microneedling + Mesotherapy, small area", value: `From ${session}` },
+      { label: "Microneedling + Mesotherapy, large area", value: `From ${largeArea}` },
       { label: "Consultation", value: consultation?.price ?? "" },
       { label: "Consultation if you go ahead", value: "Free of charge" },
     ],
@@ -94,14 +98,14 @@ const cfg: NewPageConfig = {
         title: "Microneedling session",
         icon: "layers",
         accent: 1,
-        rows: [{ l: "One session", p: `From ${session}` }],
+        rows: sizeRows,
         note: "A course of sessions is usually recommended. Sofia agrees how many with you at your consultation.",
       },
       {
         title: "Microneedling + Mesotherapy",
         icon: "drop",
         accent: 2,
-        rows: [{ l: "One session", p: `From ${session}` }],
+        rows: sizeRows,
         note: "Microneedling combined with mesotherapy. Sofia agrees whether the combination suits your skin at your consultation.",
       },
     ],
@@ -119,7 +123,7 @@ const cfg: NewPageConfig = {
         rows: [
           { k: "How it works", v: "A pen makes tiny controlled channels in the skin, which prompts the skin to repair itself and remodel collagen." },
           { k: "Good for", v: "Texture, acne scars, fine lines and general rejuvenation." },
-          { k: "Price", v: `From ${session} per session` },
+          { k: "Price", v: `Small area from ${session}, large area from ${largeArea}` },
         ],
       },
       {
@@ -149,7 +153,7 @@ const cfg: NewPageConfig = {
   extraFaqs: [
     {
       question: "How much does microneedling cost in London?",
-      answer: `At YourHealthFirst a microneedling session starts from ${session}. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("please confirm whether there is a course price")}`,
+      answer: `At YourHealthFirst microneedling starts from ${session} for a small area and ${largeArea} for a large area, on its own or combined with mesotherapy. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("please confirm whether there is a course price")}`,
     },
     {
       question: "Where can I have microneedling in London?",
