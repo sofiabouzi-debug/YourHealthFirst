@@ -133,7 +133,7 @@ const cfg: NewPageConfig = {
       },
     ],
     footnote: "The final price depends on the lesion, which your practitioner confirms at your assessment.",
-    footnoteConfirm: `the price list gives a ${consult} CryoPen consultation, while our general consultation is £50 (free if you go ahead). Which one applies to CryoPen? Is the consultation fee taken off if you treat the lesion?`,
+    footnoteConfirm: "is the CryoPen consultation fee taken off the treatment price if the patient goes ahead?",
     consultationText: "At YourHealthFirst the practitioner checks every lesion before treatment. Anything changing, bleeding, irregular or painful is referred for medical assessment first.",
   },
   compare: {
@@ -225,7 +225,6 @@ const cfg: NewPageConfig = {
       "Nine more questions, including price, aftercare and who should not have it",
     ],
     questions: [
-      `The price list gives a ${consult} CryoPen consultation, while the general consultation is £50 (free if you go ahead). Which applies to CryoPen?`,
       'Your page says "-89°C", "725 PSI", "safe near the eyes" and "no follow-up care needed". These are technical and safety claims. Are they all from the manufacturer? We have not changed anything.',
       "Do you treat anything beyond the lesions listed, such as seborrhoeic keratosis or molluscum? The live page lists them. Do they have a price?",
       "Do you have before and after photos with written consent? CryoPen pages work well with them.",
