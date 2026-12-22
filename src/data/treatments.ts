@@ -3408,10 +3408,6 @@ export const treatmentDetails: TreatmentDetail[] = [
       "Microneedling is a minimally invasive skin rejuvenation treatment designed to improve skin texture, firmness, hydration and overall skin quality. Also known as collagen induction therapy, microneedling uses a professional microneedling pen with fine sterile needles to create controlled microscopic channels in the skin.",
     introRows: [
       {
-        video: { src: "/videos/treatments/microneedling-demo.mp4", title: "Microneedling treatment demonstration" },
-        imageAspect: "9/16",
-        imageMaxWidth: 420,
-        imageSide: "right",
         heading: "Microneedling London – Skin Rejuvenation & Collagen Induction",
         body: [
           "These tiny channels stimulate the skin's natural repair processes and can encourage the production of collagen and elastin, helping the skin become smoother, firmer and more refined over time.",

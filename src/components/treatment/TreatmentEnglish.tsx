@@ -87,6 +87,9 @@ const draftBoxes = "rounded-[20px] border-2 border-dashed border-[#d9a400] bg-[#
 /** A short line ending in a colon that introduces a list of boxes, such as "Skin:" or "Hair:", shown as a clear heading */
 const isRowLabel = (p: string) => /^[A-Za-z][A-Za-z &]{1,18}:$/.test(p.trim());
 
+/** A paragraph that opens with a **bold question** is shown as a small heading followed by the rest of the paragraph */
+const boldLead = (p: string) => p.match(/^\*\*(.+?)\*\*\s*(.*)$/);
+
 export default async function TreatmentEnglish(props: TemplateProps) {
   const { locale, docId, slug, treatment, title, tagline, intro, body, benefits, suitableFor, faqs, priceFrom, category, related, sanitySettings, cfg, extra, extraAfterRows, lead, faqsEyebrow, contact } = props;
 
@@ -628,7 +631,14 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                       <p key={i} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
                     ))}
                     {(r.body ?? []).map((p, i) => (
-                      isRowLabel(p)
+                      boldLead(p)
+                        ? (
+                          <div key={i} className="mt-2 flex flex-col gap-2">
+                            <h3 className="font-subheading text-[22px] leading-[29px] font-semibold tracking-[-0.4px] text-forest">{boldLead(p)![1]}</h3>
+                            <p className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{boldLead(p)![2]}</p>
+                          </div>
+                        )
+                        : isRowLabel(p)
                         ? <p key={i} className="mt-2 inline-block self-start border-b-[3px] border-gold pb-1 font-subheading text-[26px] leading-[32px] font-semibold tracking-[-0.5px] text-forest lg:text-[32px] lg:leading-[38px]">{p.replace(/:$/, "")}</p>
                         : <p key={i} className="text-[16px] leading-[27px] tracking-[-0.2px] text-body-text">{p}</p>
                     ))}
@@ -663,7 +673,9 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                         const cnt = r.items!.length;
                         const threeCol = stack && (cnt === 3 || cnt >= 5);
                         const last = i === cnt - 1;
-                        const span = last ? (threeCol ? (cnt % 3 === 1 ? "lg:col-span-3 sm:col-span-2" : cnt % 3 === 2 ? "lg:col-span-2" : "") : cnt % 2 === 1 ? "sm:col-span-2" : "") : "";
+                        const twoSpan = cnt % 2 === 1 ? "sm:col-span-2" : "";
+                        const threeSpan = cnt % 3 === 1 ? "lg:col-span-3" : cnt % 3 === 2 ? "lg:col-span-2" : "lg:col-span-1";
+                        const span = last ? (threeCol ? `${twoSpan} ${threeSpan}` : twoSpan) : "";
                         return (
                           <li
                             key={i}
