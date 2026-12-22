@@ -1105,7 +1105,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
             <h2 className="mt-2 text-center font-subheading text-[26px] leading-[32px] font-medium tracking-[-1px] text-forest uppercase lg:text-[32px] lg:leading-[38px]">{cfg.gallery.heading}</h2>
             <p className="mx-auto mt-3 max-w-[560px] text-center text-[15px] leading-[24px] text-body-text">Real before &amp; after results from patients treated at YourHealthFirst Clinic.</p>
             <p className="mx-auto mt-2 max-w-[640px] text-center text-[14px] leading-[22px] text-body-text/80">{cfg.gallery.note}</p>
-            <div className={`mx-auto mt-10 grid grid-cols-1 gap-5 ${galleryImages.length === 1 ? "max-w-[430px]" : galleryImages.length === 2 ? "max-w-[880px] sm:grid-cols-2" : galleryImages.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : galleryImages.length === 5 ? "sm:grid-cols-2 lg:grid-cols-5" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
+            <div className={`mx-auto mt-10 grid grid-cols-1 gap-5 ${galleryImages.length === 1 ? "max-w-[430px]" : galleryImages.length === 2 ? "max-w-[880px] sm:grid-cols-2" : galleryImages.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
               {galleryImages.map((g) => (
                 <div key={g.src} className="group relative overflow-hidden rounded-[12px] bg-[#16100a] shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
                   <div className="relative aspect-square w-full">
@@ -1113,8 +1113,18 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                   </div>
                 </div>
               ))}
+              {/* With five pictures, a sixth tile completes the second row and carries the gallery link */}
+              {galleryImages.length === 5 ? (
+                <Link href={`/gallery?treatment=${slug}`} className="group flex min-h-[220px] flex-col items-center justify-center gap-5 rounded-[12px] bg-[#16100a] p-8 text-center shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
+                  <span className="font-nav text-[12px] font-semibold tracking-[3px] text-tan uppercase">{t("galleryTitle")}</span>
+                  <span className="font-subheading text-[24px] leading-[32px] font-medium tracking-[-0.5px] text-cream uppercase">See more real results</span>
+                  <span className="inline-flex h-12 items-center justify-center rounded-[8px] bg-[#a8896a] px-7 font-nav text-[14px] font-semibold tracking-[-0.3px] text-cream transition-opacity group-hover:opacity-90">
+                    {t("viewGalleryCta")}
+                  </span>
+                </Link>
+              ) : null}
             </div>
-            <div className="mt-8 text-center">
+            <div className={galleryImages.length === 5 ? "hidden" : "mt-8 text-center"}>
               <Link href={`/gallery?treatment=${slug}`} className="inline-flex h-12 items-center justify-center rounded-[8px] bg-[#a8896a] px-7 font-nav text-[14px] font-semibold tracking-[-0.3px] text-cream transition-opacity hover:opacity-90">
                 {t("viewGalleryCta")}
               </Link>
