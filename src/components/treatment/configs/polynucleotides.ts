@@ -180,6 +180,10 @@ const cfg: NewPageConfig = {
       answer: "They do different jobs. Dermal fillers add volume or contour, while polynucleotides focus on skin quality, hydration and elasticity. Some patients have both, and your practitioner can advise which suits your concern.",
     },
     {
+      question: "Are polynucleotides better than Botox?",
+      answer: "Polynucleotides aren't universally better than Botox. They do completely different jobs, so which one wins depends on what's actually causing your lines or skin concerns. Polynucleotides focus on skin quality, hydration and elasticity, while Botox relaxes the muscles that create expression lines. Your practitioner can advise which suits your concern.",
+    },
+    {
       question: "Can polynucleotides be used under the eyes?",
       answer: "Yes. Under-eye polynucleotide treatment may be considered for fine lines, crepey skin and texture around the eyes in appropriately selected patients. Where traditional fillers are not suitable, it can be a gentler option.",
     },
