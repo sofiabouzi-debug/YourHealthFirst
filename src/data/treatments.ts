@@ -4211,7 +4211,7 @@ export const treatmentDetails: TreatmentDetail[] = [
     gallery: {
       folder: "/images/gallery/cryopen",
       prefix: "cryopen",
-      count: 4,
+      count: 5,
       ext: "jpeg",
     },
     videoId: "vOsMKH-s6DQ",

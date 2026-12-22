@@ -93,7 +93,7 @@ export const gallerySections: GallerySection[] = [
     group: "cryopen",
     title: "CryoPen",
     description: "Precision skin lesion removal results — fibromas, actinic keratosis and other benign lesions.",
-    images: make("cryopen", "cryopen", "jpeg", 4, "CryoPen skin lesion removal"),
+    images: make("cryopen", "cryopen", "jpeg", 5, "CryoPen skin lesion removal"),
   },
   {
     group: "prp-cellular-matrix",
