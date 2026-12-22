@@ -72,9 +72,9 @@ export const seoMeta = {
         "Profhilo treatment at YourHealthFirst Clinic in London, near Harley Street. Find out how many sessions you may need and discuss suitability at a consultation.",
     },
     polynucleotides: {
-      title: "Polynucleotide Treatment London | YourHealthFirst",
+      title: "Polynucleotides London | Skin Treatment | YourHealthFirst",
       description:
-        "Learn about polynucleotide treatments at YourHealthFirst Clinic in London. Book a consultation to discuss skin concerns, suitability and your treatment options.",
+        "Polynucleotide injections in London at YourHealthFirst Clinic, including under the eyes. Book a consultation to discuss suitability and your options.",
     },
     sculptra: {
       title: "Sculptra London | Collagen Booster | YourHealthFirst",

@@ -1359,11 +1359,11 @@ export default async function TreatmentEnglish(props: TemplateProps) {
           </div>
           <div className="flex items-center gap-5 rounded-[20px] border border-white/15 bg-white/[0.06] p-5">
             <div className="relative h-[110px] w-[110px] shrink-0 overflow-hidden rounded-full border-2 border-tan/60">
-              <Image src="/images/hero-portrait.jpg" alt="Sofia Bouzian" fill sizes="110px" className="object-cover object-top" />
+              <Image src="/images/hero-portrait.jpg" alt={cfg.hideName ? "Your practitioner at YourHealthFirst Clinic" : "Sofia Bouzian"} fill sizes="110px" className="object-cover object-top" />
             </div>
             <div className="flex flex-col gap-1.5">
               <h3 className="font-subheading text-[13px] font-semibold tracking-[2px] text-tan uppercase">Your practitioner</h3>
-              <p className="font-subheading text-[16px] font-semibold text-cream">Sofia Bouzian</p>
+              {cfg.hideName ? null : <p className="font-subheading text-[16px] font-semibold text-cream">Sofia Bouzian</p>}
               <p className="text-[14px] leading-[22px] text-tan">Aesthetic Practitioner &amp; Clinical Director</p>
               <p className="text-[14px] leading-[22px] text-white/75">
                 Master of Science (MSc), Postgraduate Diploma (PGDip), and a Level 7 Qualification in Aesthetic Medicine. Founder of YourHealthFirst Clinic in Harley Street, London.

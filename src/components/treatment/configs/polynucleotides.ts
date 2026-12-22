@@ -8,13 +8,15 @@ const neck = priceOf("polynucleotides", /^Neck/i);
 const hair = priceOf("polynucleotides", /^Hair/i);
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
+  priceFrom: `From ${eyes}`,
+  hideName: true,
   whoImage: { src: "/images/treatments/polynucleotides/who-panel.jpg", alt: "A gold-capped glass vial of clear serum and a fine sterile syringe on ivory silk beside eucalyptus in warm golden light" },
   emailSubject: "Polynucleotides consultation",
   facts: [
     { label: "Results", value: "Initial improvement in 2–4 weeks, full results over a few months, lasting 6–12 months", icon: "calendar" },
     { label: "Starting from", value: `${eyes} for eyes or hair`, sub: `Face ${face}, neck ${neck}`, icon: "target" },
-    { label: "Course", value: "3–4 sessions, 2–4 weeks apart", sub: "Agreed with Sofia at your consultation", icon: "layers" },
+    { label: "Course", value: "3–4 sessions, 2–4 weeks apart", sub: "Agreed at your consultation", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
   sidebar: {
@@ -82,7 +84,7 @@ const cfg: NewPageConfig = {
     title: "What to expect from polynucleotide treatment",
     intro: "Polynucleotide treatment is usually a course of sessions. This is how it tends to go.",
     items: [
-      { when: "Your consultation", icon: "clipboard", text: "Sofia assesses your skin, reviews your medical history, allergies and goals, and tells you whether polynucleotides are right for you." },
+      { when: "Your consultation", icon: "clipboard", text: "Your practitioner assesses your skin, reviews your medical history, allergies and goals, and tells you whether polynucleotides are right for you." },
       { when: "The session", icon: "target", text: "The area is cleansed, and a topical anaesthetic cream is applied beforehand for comfort. Small amounts of product are then injected with a fine needle." },
       { when: "Straight afterwards", icon: "drop", text: "Small raised bumps at the injection sites, redness and mild swelling are common, and they usually settle over a few days." },
       { when: "After 2–4 weeks", icon: "sparkle", text: "Most patients notice an improvement in skin texture and moisture. This is also when a follow-up session is usually due." },
@@ -115,7 +117,7 @@ const cfg: NewPageConfig = {
         note: "For the under-eye area, and for hair and scalp.",
       },
     ],
-    footnote: "A course is typically 3–4 sessions, 2–4 weeks apart. Sofia confirms what you need after your consultation.",
+    footnote: "A course is typically 3–4 sessions, 2–4 weeks apart. Your practitioner confirms what you need after your consultation.",
     footnoteConfirm: `the live page says "From £399 per session", but the price list has ${eyes} for eyes, ${face} for face, ${neck} for neck and ${hair} for hair. Which is current? Is there a course price?`,
     consultationText: "At YourHealthFirst we assess your skin, review your medical history and agree a plan with you before any treatment.",
   },
@@ -157,7 +159,7 @@ const cfg: NewPageConfig = {
       { icon: "results", title: "Review", text: "A follow-up may be arranged to assess progress and discuss further sessions." },
     ],
   },
-  approach: "A personalised approach. Sofia assesses your skin and agrees how many sessions you need, and treatment is only recommended if it is appropriate for you.",
+  approach: "A personalised approach. Your practitioner assesses your skin and agrees how many sessions you need, and treatment is only recommended if it is appropriate for you.",
   extraFaqs: [
     {
       question: "How much do polynucleotides cost in London?",
@@ -180,6 +182,14 @@ const cfg: NewPageConfig = {
       answer: "They do different jobs. Dermal fillers add volume or contour, while polynucleotides focus on skin quality, hydration and elasticity. Some patients have both, and your practitioner can advise which suits your concern.",
     },
     {
+      question: "Are polynucleotides better than Botox?",
+      answer: "Polynucleotides aren't universally better than Botox. They do completely different jobs, so which one wins depends on what's actually causing your lines or skin concerns. Polynucleotides focus on skin quality, hydration and elasticity, while Botox relaxes the muscles that create expression lines. Your practitioner can advise which suits your concern.",
+    },
+    {
+      question: "Can polynucleotides help with crepey skin?",
+      answer: "Yes. Polynucleotides work best on thin, crepey or dehydrated skin, such as under the eyes, neck or chest, making it look smoother and firmer. They can also help firm and subtly tighten mild skin laxity, mainly by boosting collagen, elastin and skin elasticity over time, rather than giving an instant lifted or surgical result.",
+    },
+    {
       question: "Can polynucleotides be used under the eyes?",
       answer: "Yes. Under-eye polynucleotide treatment may be considered for fine lines, crepey skin and texture around the eyes in appropriately selected patients. Where traditional fillers are not suitable, it can be a gentler option.",
     },
@@ -188,8 +198,8 @@ const cfg: NewPageConfig = {
       answer: "Polynucleotides are also used on the scalp to support the follicles and the condition of the scalp. Hair is priced separately on our price list, and your practitioner will explain what to expect at your consultation.",
     },
     {
-      question: "How many polynucleotide sessions will I need?",
-      answer: "A course of about 3–4 sessions is often recommended, usually 2–4 weeks apart. The right number depends on the product, the area and your skin, and Sofia will agree it with you at your consultation. There is no guaranteed timeline for results.",
+      question: "Is 2 sessions of polynucleotides enough?",
+      answer: "Two sessions of polynucleotides can be enough for mild concerns or a subtle boost, though 4 sessions, spaced roughly 2–4 weeks apart, are more commonly used for fuller, cumulative skin quality results. Your practitioner will agree the number with you at your consultation.",
     },
     {
       question: "Who should not have polynucleotide treatment?",
@@ -197,7 +207,11 @@ const cfg: NewPageConfig = {
     },
     {
       question: "Who gives the treatment?",
-      answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, assesses you and gives your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
+      answer: `Our Aesthetic Practitioner & Clinical Director assesses you and gives your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
+    },
+    {
+      question: "Is there a polynucleotide treatment clinic near me in London?",
+      answer: "Yes. If you are searching for polynucleotides near me in central London, at YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
     },
   ],
   sofia: {
