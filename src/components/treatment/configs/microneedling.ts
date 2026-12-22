@@ -6,18 +6,19 @@ const session = priceOf("microneedling", /^Microneedling session/i);
 
 const cfg: NewPageConfig = {
   status: "draft",
+  priceFrom: `From ${session}`,
   whoImage: { src: "/images/treatments/microneedling/who-panel.jpg", alt: "A slim steel microneedling pen and a gold-capped vial of serum on ivory silk beside eucalyptus in warm golden light" },
   emailSubject: "Microneedling consultation",
   facts: [
     { label: "Results", value: "Visible improvement over a course of sessions; full results within 6 months", icon: "calendar" },
-    { label: "Starting from", value: `${session} per session`, sub: "Consultation is free if you go ahead", icon: "target" },
-    { label: "Downtime", value: "Redness for a short time", sub: "Relatively little compared with resurfacing", icon: "clock" },
+    { label: "Starting from", value: `From ${session}`, sub: "Consultation is free if you go ahead", icon: "target" },
+    { label: "Downtime", value: "1–3 days of visible redness", sub: "Light flaking through day 5, full surface healing in about 5–10 days", icon: "clock" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
   sidebar: {
     title: "Microneedling prices",
     rows: [
-      { label: "Microneedling session", value: session },
+      { label: "Microneedling session", value: `From ${session}` },
       { label: "Consultation", value: consultation?.price ?? "" },
       { label: "Consultation if you go ahead", value: "Free of charge" },
     ],
@@ -78,7 +79,7 @@ const cfg: NewPageConfig = {
       { when: "Your consultation", icon: "clipboard", text: "Your practitioner assesses your skin and concerns and agrees a plan, including how many sessions you are likely to need." },
       { when: "The session", icon: "target", text: "A topical anaesthetic cream may be applied first, then the pen is passed over the area. You may feel warmth, vibration, pressure or mild prickling." },
       { when: "Straight afterwards", icon: "drop", text: "The skin may look red or flushed, feel warm, slightly swollen, sensitive and tight." },
-      { when: "The first days", icon: "clock", text: "Mild redness can last for a short period, depending on the intensity and your skin. Your practitioner gives you aftercare advice." },
+      { when: "The first days", icon: "clock", text: "Expect 1–3 days of visible redness, with light flaking through day 5 and full surface healing in about 5–10 days. Your practitioner gives you aftercare advice." },
       { when: "Over the weeks", icon: "sparkle", text: "Many patients notice more radiance and smoothness first. Texture and firmness improve more gradually as the skin remodels collagen." },
       { when: "Within 6 months", icon: "calendar", text: "Full results develop over a course of sessions, and for acne scars improvement takes time." },
     ],
@@ -91,7 +92,7 @@ const cfg: NewPageConfig = {
         title: "Microneedling session",
         icon: "layers",
         accent: 1,
-        rows: [{ l: "One session", p: session }],
+        rows: [{ l: "One session", p: `From ${session}` }],
         note: "A course of sessions is usually recommended. Sofia agrees how many with you at your consultation.",
       },
     ],
@@ -109,7 +110,7 @@ const cfg: NewPageConfig = {
         rows: [
           { k: "How it works", v: "A pen makes tiny controlled channels in the skin, which prompts the skin to repair itself and remodel collagen." },
           { k: "Good for", v: "Texture, acne scars, fine lines and general rejuvenation." },
-          { k: "Price", v: `${session} per session` },
+          { k: "Price", v: `From ${session} per session` },
         ],
       },
       {
@@ -131,7 +132,7 @@ const cfg: NewPageConfig = {
       { icon: "assess", title: "Consultation", text: "Your practitioner assesses your skin type, concerns and the area to be treated." },
       { icon: "prepare", title: "Preparation", text: "The skin is cleansed, and a topical anaesthetic cream may be applied for comfort." },
       { icon: "inject", title: "Treatment", text: "A professional microneedling pen is passed over the area, with the depth chosen for your skin and concern." },
-      { icon: "aftercare", title: "Aftercare", text: "You receive aftercare advice, and any redness usually settles quickly." },
+      { icon: "aftercare", title: "Aftercare", text: "You receive aftercare advice. Visible redness usually lasts 1–3 days." },
       { icon: "results", title: "Your course", text: "Results build over several sessions as the skin remodels collagen." },
     ],
   },
@@ -139,7 +140,7 @@ const cfg: NewPageConfig = {
   extraFaqs: [
     {
       question: "How much does microneedling cost in London?",
-      answer: `At YourHealthFirst a microneedling session is ${session}. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("please confirm whether there is a course price")}`,
+      answer: `At YourHealthFirst a microneedling session starts from ${session}. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("please confirm whether there is a course price")}`,
     },
     {
       question: "Where can I have microneedling in London?",

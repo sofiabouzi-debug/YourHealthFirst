@@ -3503,7 +3503,7 @@ export const treatmentDetails: TreatmentDetail[] = [
           {
             title: "Is there any downtime after Microneedling?",
             description:
-              "Microneedling involves relatively little downtime compared with more invasive resurfacing procedures, but temporary skin reactions are expected. Immediately following treatment, the skin may appear red or flushed, warm, slightly swollen, or sensitive and tight. Mild redness can persist for a short period, depending on the treatment intensity and individual skin response. Your practitioner will provide personalised aftercare advice.",
+              "Microneedling involves relatively little downtime compared with more invasive resurfacing procedures, but temporary skin reactions are expected. Immediately following treatment, the skin may appear red or flushed, warm, slightly swollen, or sensitive and tight. Mild redness can persist for a short period, depending on the treatment intensity and individual skin response. Your practitioner will provide personalised aftercare advice. Expect 1–3 days of visible redness, with light flaking through day 5 and full surface healing in about 5–10 days.",
           },
           {
             title: "How many Microneedling treatments will I need?",
