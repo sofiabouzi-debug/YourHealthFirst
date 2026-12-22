@@ -21,8 +21,7 @@ const cfg: NewPageConfig = {
   sidebar: {
     title: "Microneedling prices",
     rows: [
-      { label: "Microneedling, small area", value: `From ${session}` },
-      { label: "Microneedling, large area", value: `From ${largeArea}` },
+      { label: "Microneedling session", value: `From ${session}` },
       { label: "Microneedling + Mesotherapy, small area", value: `From ${session}` },
       { label: "Microneedling + Mesotherapy, large area", value: `From ${largeArea}` },
       { label: "Consultation", value: consultation?.price ?? "" },
@@ -98,7 +97,7 @@ const cfg: NewPageConfig = {
         title: "Microneedling session",
         icon: "layers",
         accent: 1,
-        rows: sizeRows,
+        rows: [{ l: "One session", p: `From ${session}` }],
         note: "A course of sessions is usually recommended. Sofia agrees how many with you at your consultation.",
       },
       {
@@ -123,7 +122,7 @@ const cfg: NewPageConfig = {
         rows: [
           { k: "How it works", v: "A pen makes tiny controlled channels in the skin, which prompts the skin to repair itself and remodel collagen." },
           { k: "Good for", v: "Texture, acne scars, fine lines and general rejuvenation." },
-          { k: "Price", v: `Small area from ${session}, large area from ${largeArea}` },
+          { k: "Price", v: `From ${session} per session` },
         ],
       },
       {
@@ -153,7 +152,7 @@ const cfg: NewPageConfig = {
   extraFaqs: [
     {
       question: "How much does microneedling cost in London?",
-      answer: `At YourHealthFirst microneedling starts from ${session} for a small area and ${largeArea} for a large area, on its own or combined with mesotherapy. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("please confirm whether there is a course price")}`,
+      answer: `At YourHealthFirst a microneedling session starts from ${session}. Microneedling combined with mesotherapy starts from ${session} for a small area and ${largeArea} for a large area. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("please confirm whether there is a course price")}`,
     },
     {
       question: "Where can I have microneedling in London?",
