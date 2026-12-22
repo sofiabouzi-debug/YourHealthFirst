@@ -184,6 +184,10 @@ const cfg: NewPageConfig = {
       answer: "Polynucleotides aren't universally better than Botox. They do completely different jobs, so which one wins depends on what's actually causing your lines or skin concerns. Polynucleotides focus on skin quality, hydration and elasticity, while Botox relaxes the muscles that create expression lines. Your practitioner can advise which suits your concern.",
     },
     {
+      question: "Can polynucleotides help tighten loose skin?",
+      answer: "Polynucleotides can help firm and subtly tighten mild skin laxity, mainly by boosting collagen, elastin and skin elasticity over time, rather than giving an instant lifted or surgical result.",
+    },
+    {
       question: "Can polynucleotides be used under the eyes?",
       answer: "Yes. Under-eye polynucleotide treatment may be considered for fine lines, crepey skin and texture around the eyes in appropriately selected patients. Where traditional fillers are not suitable, it can be a gentler option.",
     },
@@ -193,7 +197,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "How many polynucleotide sessions will I need?",
-      answer: "A course of about 3–4 sessions is often recommended, usually 2–4 weeks apart. The right number depends on the product, the area and your skin, and Sofia will agree it with you at your consultation. There is no guaranteed timeline for results.",
+      answer: "Two sessions of polynucleotides can be enough for mild concerns or a subtle boost, though 4 sessions, spaced roughly 2–4 weeks apart, are more commonly used for fuller, cumulative skin quality results. Your practitioner will agree the number with you at your consultation.",
     },
     {
       question: "Who should not have polynucleotide treatment?",
