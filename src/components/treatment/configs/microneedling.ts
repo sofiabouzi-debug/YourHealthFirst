@@ -6,6 +6,7 @@ const session = priceOf("microneedling", /^Microneedling session/i);
 
 const cfg: NewPageConfig = {
   status: "draft",
+  h1Suffix: ", collagen induction therapy in London",
   priceFrom: `From ${session}`,
   whoImage: { src: "/images/treatments/microneedling/who-panel.jpg", alt: "A slim steel microneedling pen and a gold-capped vial of serum on ivory silk beside eucalyptus in warm golden light" },
   emailSubject: "Microneedling consultation",
