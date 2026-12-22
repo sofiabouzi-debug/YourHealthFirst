@@ -184,8 +184,8 @@ const cfg: NewPageConfig = {
       answer: "Polynucleotides aren't universally better than Botox. They do completely different jobs, so which one wins depends on what's actually causing your lines or skin concerns. Polynucleotides focus on skin quality, hydration and elasticity, while Botox relaxes the muscles that create expression lines. Your practitioner can advise which suits your concern.",
     },
     {
-      question: "Can polynucleotides help tighten loose skin?",
-      answer: "Polynucleotides can help firm and subtly tighten mild skin laxity, mainly by boosting collagen, elastin and skin elasticity over time, rather than giving an instant lifted or surgical result.",
+      question: "Can polynucleotides help with crepey skin?",
+      answer: "Yes. Polynucleotides work best on thin, crepey or dehydrated skin, such as under the eyes, neck or chest, making it look smoother and firmer. They can also help firm and subtly tighten mild skin laxity, mainly by boosting collagen, elastin and skin elasticity over time, rather than giving an instant lifted or surgical result.",
     },
     {
       question: "Can polynucleotides be used under the eyes?",
