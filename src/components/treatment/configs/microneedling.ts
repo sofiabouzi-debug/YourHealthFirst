@@ -20,6 +20,7 @@ const cfg: NewPageConfig = {
     title: "Microneedling prices",
     rows: [
       { label: "Microneedling session", value: `From ${session}` },
+      { label: "Microneedling + Mesotherapy", value: `From ${session}` },
       { label: "Consultation", value: consultation?.price ?? "" },
       { label: "Consultation if you go ahead", value: "Free of charge" },
     ],
@@ -95,6 +96,13 @@ const cfg: NewPageConfig = {
         accent: 1,
         rows: [{ l: "One session", p: `From ${session}` }],
         note: "A course of sessions is usually recommended. Sofia agrees how many with you at your consultation.",
+      },
+      {
+        title: "Microneedling + Mesotherapy",
+        icon: "drop",
+        accent: 2,
+        rows: [{ l: "One session", p: `From ${session}` }],
+        note: "Microneedling combined with mesotherapy. Sofia agrees whether the combination suits your skin at your consultation.",
       },
     ],
     footnote: "The number of sessions depends on your skin, your goals and the area. Acne scarring and more established concerns may need a different plan.",
