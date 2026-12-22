@@ -196,7 +196,7 @@ const cfg: NewPageConfig = {
       answer: "Polynucleotides are also used on the scalp to support the follicles and the condition of the scalp. Hair is priced separately on our price list, and your practitioner will explain what to expect at your consultation.",
     },
     {
-      question: "How many polynucleotide sessions will I need?",
+      question: "Is 2 sessions of polynucleotides enough?",
       answer: "Two sessions of polynucleotides can be enough for mild concerns or a subtle boost, though 4 sessions, spaced roughly 2–4 weeks apart, are more commonly used for fuller, cumulative skin quality results. Your practitioner will agree the number with you at your consultation.",
     },
     {
