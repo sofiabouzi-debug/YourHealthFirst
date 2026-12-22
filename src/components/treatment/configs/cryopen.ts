@@ -13,6 +13,7 @@ const verrucae = priceOf("cryopen", /^Viral verrucae/i);
 
 const cfg: NewPageConfig = {
   status: "draft",
+  hideName: true,
   whoImage: { src: "/images/treatments/cryopen/who-panel.jpg", alt: "A slim precise steel instrument with a wisp of cold vapour on ivory silk beside eucalyptus in warm golden light" },
   emailSubject: "CryoPen consultation",
   facts: [
@@ -205,7 +206,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "Who carries out the treatment?",
-      answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, assesses you and carries out your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
+      answer: `Our Aesthetic Practitioner & Clinical Director assesses you and carries out your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
     },
   ],
   sofia: {

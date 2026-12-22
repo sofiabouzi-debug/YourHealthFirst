@@ -49,6 +49,8 @@ export type NewPageConfig = {
   emailSubject: string;
   /** Appended to the page title in the H1, default " in London" */
   h1Suffix?: string;
+  /** Show the practitioner card without the practitioner's name */
+  hideName?: boolean;
   facts: { label: string; value: string; sub?: string; icon: IconName }[];
   /** Optional picture for the "Who is it for" panel */
   whoImage?: { src: string; alt: string };

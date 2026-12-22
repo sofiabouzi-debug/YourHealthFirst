@@ -11,6 +11,7 @@ const four = priceOf("photodynamic-therapy", /^4 treatments/i);
 
 const cfg: NewPageConfig = {
   status: "draft",
+  hideName: true,
   whoImage: { src: "/images/treatments/photo-aging/who-panel.jpg", alt: "A small amber glass bottle and a dish of pale peel solution on ivory silk, with a soft green and amber glow in warm golden light" },
   emailSubject: "Photodynamic peel consultation",
   facts: [
@@ -113,7 +114,7 @@ const cfg: NewPageConfig = {
           { l: "1 treatment", p: one },
           { l: "4 treatments", p: four },
         ],
-        note: "Sofia advises how many treatments suit your skin.",
+        note: "Your practitioner advises how many treatments suit your skin.",
       },
     ],
     footnote: "Combining peels or treating several areas is agreed with your practitioner.",
@@ -156,7 +157,7 @@ const cfg: NewPageConfig = {
       { icon: "results", title: "Results", text: "Results can last from 1 to 3 years, depending on the indication and your habits." },
     ],
   },
-  approach: "A personalised approach. Sofia chooses the peel for your concern, and treatment is only recommended if it is suitable for you.",
+  approach: "A personalised approach. Your practitioner chooses the peel for your concern, and treatment is only recommended if it is suitable for you.",
   extraFaqs: [
     {
       question: "How much does a chemical peel cost in London?",
@@ -180,7 +181,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "How many treatments do I need?",
-      answer: "Sofia agrees this with you at your consultation. A course of 4 treatments is available on our price list, and results can last from 1 to 3 years after treatment.",
+      answer: "Your practitioner agrees this with you at your consultation. A course of 4 treatments is available on our price list, and results can last from 1 to 3 years after treatment.",
     },
     {
       question: "Can I have the peel with other treatments?",
@@ -188,7 +189,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "Who carries out the treatment?",
-      answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, assesses you and carries out your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
+      answer: `Our Aesthetic Practitioner & Clinical Director assesses you and carries out your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
     },
   ],
   sofia: {

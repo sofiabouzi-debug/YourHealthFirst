@@ -11,6 +11,7 @@ const d15 = priceOf("mounjaro", /Mounjaro 15mg/i);
 
 const cfg: NewPageConfig = {
   status: "draft",
+  hideName: true,
   priceFrom: `From ${d25} per pen`,
   emailSubject: "Mounjaro weight management consultation",
   facts: [

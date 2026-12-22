@@ -9,12 +9,13 @@ const hair = priceOf("polynucleotides", /^Hair/i);
 
 const cfg: NewPageConfig = {
   status: "draft",
+  hideName: true,
   whoImage: { src: "/images/treatments/polynucleotides/who-panel.jpg", alt: "A gold-capped glass vial of clear serum and a fine sterile syringe on ivory silk beside eucalyptus in warm golden light" },
   emailSubject: "Polynucleotides consultation",
   facts: [
     { label: "Results", value: "Initial improvement in 2–4 weeks, full results over a few months, lasting 6–12 months", icon: "calendar" },
     { label: "Starting from", value: `${eyes} for eyes or hair`, sub: `Face ${face}, neck ${neck}`, icon: "target" },
-    { label: "Course", value: "3–4 sessions, 2–4 weeks apart", sub: "Agreed with Sofia at your consultation", icon: "layers" },
+    { label: "Course", value: "3–4 sessions, 2–4 weeks apart", sub: "Agreed at your consultation", icon: "layers" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
   sidebar: {
@@ -82,7 +83,7 @@ const cfg: NewPageConfig = {
     title: "What to expect from polynucleotide treatment",
     intro: "Polynucleotide treatment is usually a course of sessions. This is how it tends to go.",
     items: [
-      { when: "Your consultation", icon: "clipboard", text: "Sofia assesses your skin, reviews your medical history, allergies and goals, and tells you whether polynucleotides are right for you." },
+      { when: "Your consultation", icon: "clipboard", text: "Your practitioner assesses your skin, reviews your medical history, allergies and goals, and tells you whether polynucleotides are right for you." },
       { when: "The session", icon: "target", text: "The area is cleansed, and a topical anaesthetic cream is applied beforehand for comfort. Small amounts of product are then injected with a fine needle." },
       { when: "Straight afterwards", icon: "drop", text: "Small raised bumps at the injection sites, redness and mild swelling are common, and they usually settle over a few days." },
       { when: "After 2–4 weeks", icon: "sparkle", text: "Most patients notice an improvement in skin texture and moisture. This is also when a follow-up session is usually due." },
@@ -115,7 +116,7 @@ const cfg: NewPageConfig = {
         note: "For the under-eye area, and for hair and scalp.",
       },
     ],
-    footnote: "A course is typically 3–4 sessions, 2–4 weeks apart. Sofia confirms what you need after your consultation.",
+    footnote: "A course is typically 3–4 sessions, 2–4 weeks apart. Your practitioner confirms what you need after your consultation.",
     footnoteConfirm: `the live page says "From £399 per session", but the price list has ${eyes} for eyes, ${face} for face, ${neck} for neck and ${hair} for hair. Which is current? Is there a course price?`,
     consultationText: "At YourHealthFirst we assess your skin, review your medical history and agree a plan with you before any treatment.",
   },
@@ -157,7 +158,7 @@ const cfg: NewPageConfig = {
       { icon: "results", title: "Review", text: "A follow-up may be arranged to assess progress and discuss further sessions." },
     ],
   },
-  approach: "A personalised approach. Sofia assesses your skin and agrees how many sessions you need, and treatment is only recommended if it is appropriate for you.",
+  approach: "A personalised approach. Your practitioner assesses your skin and agrees how many sessions you need, and treatment is only recommended if it is appropriate for you.",
   extraFaqs: [
     {
       question: "How much do polynucleotides cost in London?",
@@ -205,7 +206,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "Who gives the treatment?",
-      answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, assesses you and gives your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
+      answer: `Our Aesthetic Practitioner & Clinical Director assesses you and gives your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
     },
   ],
   sofia: {
