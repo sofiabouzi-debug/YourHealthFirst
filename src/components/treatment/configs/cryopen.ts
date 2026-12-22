@@ -14,12 +14,12 @@ const verrucae = priceOf("cryopen", /^Viral verrucae/i);
 const cfg: NewPageConfig = {
   status: "draft",
   hideName: true,
-  priceFrom: "From £30 per lesion",
+  priceFrom: "From £25",
   whoImage: { src: "/images/treatments/cryopen/who-panel.jpg", alt: "A slim precise steel instrument with a wisp of cold vapour on ivory silk beside eucalyptus in warm golden light" },
   emailSubject: "CryoPen consultation",
   facts: [
     { label: "Results", value: "Lesion falls away within 1–4 weeks post-treatment", icon: "calendar" },
-    { label: "Starting from", value: "From £30 per lesion", sub: `Age spots ${age}, verrucae ${verrucae}`, icon: "target" },
+    { label: "Starting from", value: "From £25", icon: "target" },
     { label: "Speed", value: "A 2mm lesion can be treated in as little as 10 seconds", sub: "Assessment and preparation come first", icon: "clock" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
