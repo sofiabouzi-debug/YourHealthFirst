@@ -178,6 +178,14 @@ const cfg: NewPageConfig = {
   approach: "A personalised approach. Sofia advises whether a B12 injection is suitable for you, and a schedule to match, and persistent or worsening symptoms should be discussed with a healthcare professional.",
   extraFaqs: [
     {
+      question: "Are B12 shots the same as B12 injections?",
+      answer: `Yes. B12 shots and vitamin B12 injections are the same treatment. At YourHealthFirst, B12 shots in London are given at 2 Wimpole Street. A single injection (1ml) is ${single} and a double injection (2ml) is ${double}.`,
+    },
+    {
+      question: "Do you offer vitamin injections in London?",
+      answer: "We offer vitamin B12 injections in London at 2 Wimpole Street. We take your medical history and talk through your symptoms, then agree with you whether a B12 injection is right for you before anything is given.",
+    },
+    {
       question: "How much does a B12 injection cost in London?",
       answer: `At YourHealthFirst a single B12 injection (1ml) is ${single} and a double injection (2ml) is ${double}. A course of 4 single injections is ${course4} and a course of 4 double injections is ${course4Double}. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says £50 single and £190 course of 4. Please confirm the current prices")}`,
     },
