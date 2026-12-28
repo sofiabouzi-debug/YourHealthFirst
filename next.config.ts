@@ -31,6 +31,28 @@ const legacyRedirects: [string, string][] = [
   ["/sofia-bouzian", "/en/about-us"],
   ["/dr-malgorzata-stanzek", "/en/about-us"],
   ["/refund-policy", "/en/price-list"],
+  // Old pages Search Console still reports as "Not found" (December 2026)
+  ["/aqualyx", "/en/treatments/aqualyx"],
+  ["/contactus", "/en/contact-us"],
+  ["/find-us", "/en/contact-us"],
+  ["/dermal-fillers-london", "/en/treatments/dermal-fillers"],
+  ["/emsculpt-neo-body-sculpting-treatment", "/en/treatments/emsculpt-neo"],
+  ["/hair-loss-treatment", "/en/treatments/prp-hair-loss"],
+  ["/lemon-bottle-fat-freezing", "/en/treatments/cryolipolysis"],
+  ["/mesotherapy", "/en/treatments/mesotherapy"],
+  ["/mounjaro", "/en/treatments/mounjaro"],
+  ["/our-services", "/en/treatments"],
+  ["/service-skin-care-clinic", "/en/treatments"],
+  ["/phlebotomy-blood-drawn-and-centrifugal-london", "/en/treatments/phlebotomy"],
+  ["/phlebotomy-blood-drawn-centrifugal-service", "/en/treatments/phlebotomy"],
+  ["/photodynamic-therapy", "/en/treatments/photo-aging"],
+  ["/polynucleotides", "/en/treatments/polynucleotides"],
+  ["/pricing", "/en/price-list"],
+  ["/prp-face-body-rejuvenation", "/en/treatments/prp-face-body"],
+  ["/sclerotherapy-spider-veins", "/en/treatments/sclerotherapy"],
+  ["/sculptra", "/en/treatments/sculptra"],
+  ["/sunekos-treatment", "/en/treatments/sunekos"],
+  ["/vitamin-b12-injections-near-me", "/en/treatments/vitamin-b12"],
 ];
 
 const nextConfig: NextConfig = {
