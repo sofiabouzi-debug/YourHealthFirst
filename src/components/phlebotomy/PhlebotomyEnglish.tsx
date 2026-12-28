@@ -8,6 +8,7 @@ import type { TreatmentFaq } from "@/data/treatments";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { Icon, type IconName } from "./icons";
+import SampleJourney from "./SampleJourney";
 import AppointmentSteps, { type JourneyStep } from "./AppointmentSteps";
 import { ACCENTS, accentGradient } from "./accents";
 import KitSending from "./KitSending";
@@ -147,12 +148,6 @@ const guides: { slug: string; title: string; blurb: string }[] = [
   { slug: "what-to-expect-home-phlebotomy-visit", title: "What to expect during a home phlebotomy visit", blurb: "A patient's guide" },
   { slug: "manage-anxiety-during-blood-collection", title: "Tips for managing anxiety during blood collection", blurb: "Practical techniques for nervous patients" },
   { slug: "why-book-private-phlebotomy-london", title: "Why book a private phlebotomy service in London?", blurb: "The advantages of a private appointment" },
-];
-
-const services: { icon: IconName; title: string; text: string }[] = [
-  { icon: "drop", title: "Phlebotomy", text: "Private blood draws for adults and children at 2 Wimpole Street. Adults from £80, children under 16 from £120." },
-  { icon: "layers", title: "Centrifuging", text: "We centrifuge your tubes on site when your laboratory's instructions require it. £10 per tube." },
-  { icon: "box", title: "Freezing", text: "If your requisition form asks for it, we freeze the sample and keep it at the clinic until it is collected by courier." },
 ];
 
 const guideIcons: IconName[] = ["shield", "clipboard", "child", "truck", "chat", "check"];
@@ -380,28 +375,8 @@ export default async function PhlebotomyEnglish() {
         </div>
       </section>
 
-      {/* Phlebotomy, centrifuging and freezing: the three services Sofia wants found */}
-      <section className="w-full px-5">
-        <div className="mx-auto max-w-[1400px] pb-[70px] lg:pb-[90px]">
-          <h2 className="text-center font-display text-[28px] font-bold leading-[34px] tracking-[-1px] text-forest uppercase lg:text-[40px] lg:leading-[46px]">
-            Phlebotomy, Centrifuging and Freezing Service
-          </h2>
-          <p className="mx-auto mt-4 max-w-[720px] text-center text-[16px] leading-[27px] text-body-text">
-            A phlebotomy service in London where your blood is taken and, if your laboratory asks for it, centrifuged and frozen at the same clinic.
-          </p>
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {services.map((s) => (
-              <div key={s.title} className="flex flex-col items-center gap-4 rounded-[18px] border border-tan/30 bg-cream px-7 py-9 text-center shadow-sm">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-tan text-white">
-                  <Icon name={s.icon} className="h-7 w-7" />
-                </span>
-                <h3 className="font-display text-[23px] font-bold leading-[28px] text-forest uppercase">{s.title}</h3>
-                <p className="text-[15px] leading-[25px] text-body-text">{s.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Phlebotomy, centrifuging and freezing, shown with a 3D sample */}
+      <SampleJourney />
 
       {/* Who it is for */}
       <section className={creamBg}>
