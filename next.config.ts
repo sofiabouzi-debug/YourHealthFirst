@@ -55,6 +55,32 @@ const legacyRedirects: [string, string][] = [
   ["/vitamin-b12-injections-near-me", "/en/treatments/vitamin-b12"],
 ];
 
+// Pages that Google already lists without a language in the address (for example /treatments/sculptra).
+// The language middleware sends them to /en with a temporary 307, so Google keeps both addresses and splits the
+// credit between them. A permanent redirect tells Google to use the /en address. The home page "/" is left alone
+// because it chooses the language. Links inside the site must therefore always include the language.
+const noLocaleSections = [
+  "treatments",
+  "price-list",
+  "about-us",
+  "contact-us",
+  "gallery",
+  "press",
+  "blogs",
+  "blog",
+  "photobiodynamic-therapy",
+  "fotoage",
+  "longevity",
+  "home-skincare",
+  "cookie-policy",
+  "privacy-policy",
+  "terms",
+];
+const noLocaleRedirects = noLocaleSections.flatMap((section) => [
+  { source: `/${section}`, destination: `/en/${section}`, permanent: true },
+  { source: `/${section}/:path*`, destination: `/en/${section}/:path*`, permanent: true },
+]);
+
 const nextConfig: NextConfig = {
   images: {
     qualities: [75, 92],
@@ -179,6 +205,7 @@ const nextConfig: NextConfig = {
         destination,
         permanent: true,
       })),
+      ...noLocaleRedirects,
       // Safety nets for old WordPress pages not listed above (specific rules above win)
       { source: "/our-services/:slug", destination: "/en/treatments", permanent: true },
       { source: "/tag/:slug", destination: "/en/blogs", permanent: true },

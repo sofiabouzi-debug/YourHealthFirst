@@ -1609,7 +1609,7 @@ export default async function TreatmentPage({ params }: Props) {
                           ))}
                         {row.link && (
                           <a
-                            href={row.link.href}
+                            href={row.link.href.startsWith("/") && !row.link.href.startsWith(`/${locale}`) ? `/${locale}${row.link.href}` : row.link.href}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="font-nav text-[15px] font-semibold text-tan underline decoration-tan/40 underline-offset-4 transition-colors hover:text-forest"
@@ -2824,7 +2824,7 @@ export default async function TreatmentPage({ params }: Props) {
             })()}
             <div className="mt-8 text-center">
               <Link
-                href={`/gallery?treatment=${treatment.slug}`}
+                href={`/${locale}/gallery?treatment=${treatment.slug}`}
                 className="inline-flex h-12 items-center justify-center rounded-[8px] bg-[#a8896a] px-7 font-nav text-[14px] font-semibold tracking-[-0.3px] text-cream transition-opacity hover:opacity-90"
               >
                 {t("viewGalleryCta")}
@@ -2884,7 +2884,7 @@ export default async function TreatmentPage({ params }: Props) {
                 return (
                   <Link
                     key={tItem.slug}
-                    href={`/treatments/${tItem.slug}`}
+                    href={`/${locale}/treatments/${tItem.slug}`}
                     className="group flex flex-col gap-3 rounded-[12px] bg-white p-6 transition-shadow hover:shadow-md"
                   >
                     <p className="font-subheading text-[14px] font-semibold tracking-[-0.5px] text-forest uppercase">
