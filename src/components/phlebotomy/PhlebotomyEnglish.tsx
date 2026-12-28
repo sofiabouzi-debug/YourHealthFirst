@@ -114,6 +114,16 @@ const faqSource: { question: string; answer: string; draft?: string }[] = [
       "Yes, on request. Mobile visits are priced separately. Please call us with your postcode and kit details, and we will tell you the availability, notice and cost. Some tests need immediate processing on site and are better done at the clinic.",
   },
   {
+    question: "Do you offer phlebotomy, centrifuging and freezing in London?",
+    answer:
+      "Yes. Our phlebotomy service is at 2 Wimpole Street, in the Harley Street medical district. We take the blood, centrifuge it on site when your kit requires it, and freeze the sample if your requisition form asks for it.",
+  },
+  {
+    question: "Can you freeze my blood sample?",
+    answer:
+      "Yes, when your requisition form requires it. We can freeze the sample and keep it at the clinic until it is collected by courier. Tell us when you book, and bring the complete kit and form.",
+  },
+  {
     question: "Do I need to fast?",
     answer:
       "Only if your requisition form says so. Plain water is fine, and it helps. Never stop prescribed medication unless your doctor tells you to.",
@@ -137,6 +147,12 @@ const guides: { slug: string; title: string; blurb: string }[] = [
   { slug: "what-to-expect-home-phlebotomy-visit", title: "What to expect during a home phlebotomy visit", blurb: "A patient's guide" },
   { slug: "manage-anxiety-during-blood-collection", title: "Tips for managing anxiety during blood collection", blurb: "Practical techniques for nervous patients" },
   { slug: "why-book-private-phlebotomy-london", title: "Why book a private phlebotomy service in London?", blurb: "The advantages of a private appointment" },
+];
+
+const services: { icon: IconName; title: string; text: string }[] = [
+  { icon: "drop", title: "Phlebotomy", text: "Private blood draws for adults and children at 2 Wimpole Street. Adults from £80, children under 16 from £120." },
+  { icon: "layers", title: "Centrifuging", text: "We centrifuge your tubes on site when your laboratory's instructions require it. £10 per tube." },
+  { icon: "box", title: "Freezing", text: "If your requisition form asks for it, we freeze the sample and keep it at the clinic until it is collected by courier." },
 ];
 
 const guideIcons: IconName[] = ["shield", "clipboard", "child", "truck", "chat", "check"];
@@ -360,6 +376,29 @@ export default async function PhlebotomyEnglish() {
                 <span className="text-[14px] leading-[21px] text-body-text">Our phlebotomist is a registered member.</span>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Phlebotomy, centrifuging and freezing: the three services Sofia wants found */}
+      <section className="w-full px-5">
+        <div className="mx-auto max-w-[1400px] pb-[70px] lg:pb-[90px]">
+          <h2 className="text-center font-display text-[28px] font-bold leading-[34px] tracking-[-1px] text-forest uppercase lg:text-[40px] lg:leading-[46px]">
+            Phlebotomy, Centrifuging and Freezing Service
+          </h2>
+          <p className="mx-auto mt-4 max-w-[720px] text-center text-[16px] leading-[27px] text-body-text">
+            A phlebotomy service in London where your blood is taken and, if your laboratory asks for it, centrifuged and frozen at the same clinic.
+          </p>
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {services.map((s) => (
+              <div key={s.title} className="flex flex-col items-center gap-4 rounded-[18px] border border-tan/30 bg-cream px-7 py-9 text-center shadow-sm">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-tan text-white">
+                  <Icon name={s.icon} className="h-7 w-7" />
+                </span>
+                <h3 className="font-display text-[23px] font-bold leading-[28px] text-forest uppercase">{s.title}</h3>
+                <p className="text-[15px] leading-[25px] text-body-text">{s.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -597,6 +636,9 @@ export default async function PhlebotomyEnglish() {
               </span>
               <SectionBars>Mobile visits</SectionBars>
             </div>
+            <h2 className="font-display text-[24px] font-bold leading-[30px] tracking-[-0.5px] text-forest lg:text-[28px] lg:leading-[34px]">
+              Mobile phlebotomy and blood tests in London
+            </h2>
             <p className="text-[16px] leading-[27px] text-body-text">
               {"Can't come to Wimpole Street? We can travel to you. Mobile visits are available on request."}{" "}
               They are priced separately from clinic appointments, so please call us with your postcode and kit details and we will tell you the availability, notice and cost.

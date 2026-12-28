@@ -142,9 +142,9 @@ export const seoMeta = {
         "Learn about B12 injections and the menopause at YourHealthFirst Clinic in London. Arrange a consultation to discuss your needs and if treatment suits you.",
     },
     phlebotomy: {
-      title: "Private Blood Tests London | Phlebotomy | YourHealthFirst",
+      title: "Phlebotomy & Centrifuge London | Private Blood Tests",
       description:
-        "Private blood tests in London at YourHealthFirst Clinic near Harley Street, with phlebotomy appointments. Contact the clinic about tests and preparation.",
+        "Phlebotomy service in London with centrifuging and freezing of samples. Private blood tests for adults and children near Harley Street. Book by email or phone.",
     },
   },
 } satisfies {
