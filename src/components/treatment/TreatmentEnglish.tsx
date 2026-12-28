@@ -1045,7 +1045,7 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                       ))
                     ) : c.price ? (
                       <>
-                        {c.priceLabel ?? "From"} <strong className="font-subheading text-[16px] font-semibold text-forest">{c.price}</strong>
+                        {(c.priceLabel ?? "From") === "From" && /^From|–/.test(c.price) ? null : <>{c.priceLabel ?? "From"} </>}<strong className="font-subheading text-[16px] font-semibold text-forest">{c.price}</strong>
                       </>
                     ) : c.noPrice ? null : (
                       "Price confirmed at your consultation"
@@ -1113,8 +1113,18 @@ export default async function TreatmentEnglish(props: TemplateProps) {
                   </div>
                 </div>
               ))}
+              {/* With five pictures, a sixth tile completes the second row and carries the gallery link */}
+              {galleryImages.length === 5 ? (
+                <Link href={`/gallery?treatment=${slug}`} className="group flex min-h-[220px] flex-col items-center justify-center gap-5 rounded-[12px] bg-[#16100a] p-8 text-center shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
+                  <span className="font-nav text-[12px] font-semibold tracking-[3px] text-tan uppercase">{t("galleryTitle")}</span>
+                  <span className="font-subheading text-[24px] leading-[32px] font-medium tracking-[-0.5px] text-cream uppercase">See more real results</span>
+                  <span className="inline-flex h-12 items-center justify-center rounded-[8px] bg-[#a8896a] px-7 font-nav text-[14px] font-semibold tracking-[-0.3px] text-cream transition-opacity group-hover:opacity-90">
+                    {t("viewGalleryCta")}
+                  </span>
+                </Link>
+              ) : null}
             </div>
-            <div className="mt-8 text-center">
+            <div className={galleryImages.length === 5 ? "hidden" : "mt-8 text-center"}>
               <Link href={`/gallery?treatment=${slug}`} className="inline-flex h-12 items-center justify-center rounded-[8px] bg-[#a8896a] px-7 font-nav text-[14px] font-semibold tracking-[-0.3px] text-cream transition-opacity hover:opacity-90">
                 {t("viewGalleryCta")}
               </Link>

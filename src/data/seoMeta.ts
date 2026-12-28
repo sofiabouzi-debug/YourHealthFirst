@@ -132,9 +132,9 @@ export const seoMeta = {
         "Sclerotherapy in London for spider veins and thread veins at YourHealthFirst Clinic. Book a consultation to discuss suitability and treatment options.",
     },
     cryopen: {
-      title: "CryoPen Skin Tag Removal London | YourHealthFirst",
+      title: "CryoPen London | Skin Tag & Wart Removal | YourHealthFirst",
       description:
-        "Find out about CryoPen treatment at YourHealthFirst Clinic in London. Arrange an assessment to discuss the skin concern, suitability and treatment options.",
+        "CryoPen treatment in London for skin tags and warts at YourHealthFirst Clinic. Arrange an assessment to discuss the skin concern, suitability and options.",
     },
     "vitamin-b12": {
       title: "B12 Injection London | Vitamin B12 Shots | YourHealthFirst",

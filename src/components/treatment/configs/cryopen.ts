@@ -12,12 +12,14 @@ const cherry = priceOf("cryopen", /^Cherry angioma/i);
 const verrucae = priceOf("cryopen", /^Viral verrucae/i);
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
+  hideName: true,
+  priceFrom: "From £25",
   whoImage: { src: "/images/treatments/cryopen/who-panel.jpg", alt: "A slim precise steel instrument with a wisp of cold vapour on ivory silk beside eucalyptus in warm golden light" },
   emailSubject: "CryoPen consultation",
   facts: [
     { label: "Results", value: "Lesion falls away within 1–4 weeks post-treatment", icon: "calendar" },
-    { label: "Starting from", value: `${tags} per lesion`, sub: `Age spots ${age}, verrucae ${verrucae}`, icon: "target" },
+    { label: "Starting from", value: "From £25", icon: "target" },
     { label: "Speed", value: "A 2mm lesion can be treated in as little as 10 seconds", sub: "Assessment and preparation come first", icon: "clock" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
@@ -131,7 +133,7 @@ const cfg: NewPageConfig = {
       },
     ],
     footnote: "The final price depends on the lesion, which your practitioner confirms at your assessment.",
-    footnoteConfirm: `the price list gives a ${consult} CryoPen consultation, while our general consultation is £50 (free if you go ahead). Which one applies to CryoPen? Is the consultation fee taken off if you treat the lesion?`,
+    footnoteConfirm: "is the CryoPen consultation fee taken off the treatment price if the patient goes ahead?",
     consultationText: "At YourHealthFirst the practitioner checks every lesion before treatment. Anything changing, bleeding, irregular or painful is referred for medical assessment first.",
   },
   compare: {
@@ -205,7 +207,11 @@ const cfg: NewPageConfig = {
     },
     {
       question: "Who carries out the treatment?",
-      answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, assesses you and carries out your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
+      answer: `Our Aesthetic Practitioner & Clinical Director assesses you and carries out your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
+    },
+    {
+      question: "Is there a CryoPen clinic near me in London?",
+      answer: "Yes. If you are searching for CryoPen near me in central London, at YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
     },
   ],
   sofia: {
@@ -223,7 +229,6 @@ const cfg: NewPageConfig = {
       "Nine more questions, including price, aftercare and who should not have it",
     ],
     questions: [
-      `The price list gives a ${consult} CryoPen consultation, while the general consultation is £50 (free if you go ahead). Which applies to CryoPen?`,
       'Your page says "-89°C", "725 PSI", "safe near the eyes" and "no follow-up care needed". These are technical and safety claims. Are they all from the manufacturer? We have not changed anything.',
       "Do you treat anything beyond the lesions listed, such as seborrhoeic keratosis or molluscum? The live page lists them. Do they have a price?",
       "Do you have before and after photos with written consent? CryoPen pages work well with them.",
