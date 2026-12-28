@@ -249,10 +249,10 @@ export default async function PhlebotomyEnglish() {
               </span>
             </div>
             <h1 className="font-display text-[38px] leading-[42px] font-bold tracking-[-1px] text-cream uppercase lg:text-[58px] lg:leading-[64px]">
-              Private Phlebotomy in London
+              Private Phlebotomy &amp; <br className="hidden lg:block" /><span className="text-[#f2c14e]">Centrifugation</span> in London
             </h1>
             <p className="max-w-[640px] font-serif text-[20px] leading-[30px] text-white/75 italic lg:text-[22px] lg:leading-[32px]">
-              Blood draws and sample centrifugation for adults and children, at 2 Wimpole Street in the Harley Street medical district.
+              Blood draws and <strong className="rounded-[6px] bg-[#f2c14e] px-2 py-0.5 font-nav text-[18px] font-semibold tracking-[1px] text-forest uppercase not-italic lg:text-[20px]">centrifugation</strong> for adults and children, at 2 Wimpole Street in the Harley Street medical district.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <a href={EMAIL_HREF} className={primaryBtn}>
