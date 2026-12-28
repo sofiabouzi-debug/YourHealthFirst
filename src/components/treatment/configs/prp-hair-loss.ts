@@ -157,6 +157,10 @@ const cfg: NewPageConfig = {
   approach: "A personalised medical-aesthetic approach to hair loss. Sofia has over 10 years of experience in hair loss and PRP hair restoration.",
   extraFaqs: [
     {
+      question: "Do you offer PRP injections for hair loss in London?",
+      answer: `Yes. PRP injections for hair loss are given at 2 Wimpole Street. A small amount of blood is taken from your arm, processed to concentrate the platelet-rich plasma and injected into the scalp. Standard PRP with manual injections is from ${stdAmt}.`,
+    },
+    {
       question: "How much does PRP hair loss treatment cost in London?",
       answer: `At YourHealthFirst PRP hair restoration is from ${stdAmt} for Standard PRP with manual injections, ${standardU225} for Standard PRP of the full scalp injected with U225, ${advanced} for Advanced PRP Cellular Matrix + Biotin, and ${supreme} for Supreme PRP Cellular Matrix + Biotin + Exosomes. The consultation is ${consultationLine()}. See the price table on this page or our full price list.`,
     },

@@ -319,8 +319,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
                   </ul>
                 </div>
 
-                {/* Link to the phlebotomy page near the top, so readers and Google reach it early */}
-                {post.relatedTreatment?.href === "/treatments/phlebotomy" && (
+                {/* Link to the treatment page near the top, so readers and Google reach it early */}
+                {post.relatedTreatment && ["/treatments/phlebotomy", "/treatments/prp-hair-loss"].includes(post.relatedTreatment.href) && (
                   <p className="-mt-4 rounded-[12px] border border-tan/40 bg-cream/60 px-5 py-4 text-[15px] leading-[24px] text-body-text">
                     <span className="font-semibold text-forest">{tBlog("relatedTreatment")}: </span>
                     <Link
@@ -329,7 +329,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
                     >
                       {post.relatedTreatment.title}
                     </Link>
-                    <span className="mt-1 block">{post.relatedTreatment.description}</span>
+                    <span className="mt-1 block">{post.relatedTreatment.description.replace(" with Sofia Bouzian", "")}</span>
                   </p>
                 )}
 

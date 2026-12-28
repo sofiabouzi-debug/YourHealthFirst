@@ -89,7 +89,7 @@ export const seoMeta = {
     "prp-hair-loss": {
       title: "PRP Hair Treatment London | Hair Loss | YourHealthFirst",
       description:
-        "PRP hair treatment in London for thinning hair and hair loss at YourHealthFirst Clinic. Book a consultation to discuss whether PRP may be right for you.",
+        "PRP injections for hair loss and thinning hair: PRP hair treatment in London at 2 Wimpole Street. Book a consultation to see if PRP suits you.",
     },
     exosome: {
       title: "Exosome Therapy London | Skin & Hair | YourHealthFirst",
@@ -139,7 +139,7 @@ export const seoMeta = {
     "vitamin-b12": {
       title: "B12 Injection London | Vitamin B12 Shots | YourHealthFirst",
       description:
-        "Learn about B12 injections and the menopause at YourHealthFirst Clinic in London. Arrange a consultation to discuss your needs and if treatment suits you.",
+        "B12 injections and B12 shots in London at 2 Wimpole Street, with advice on B12 and the menopause. Book a consultation to see if treatment suits you.",
     },
     phlebotomy: {
       title: "Phlebotomy & Centrifuge London | Private Blood Tests",
