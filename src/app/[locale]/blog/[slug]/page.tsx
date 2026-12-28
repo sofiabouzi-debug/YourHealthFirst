@@ -319,6 +319,20 @@ export default async function BlogDetailPage({ params }: PageProps) {
                   </ul>
                 </div>
 
+                {/* Link to the phlebotomy page near the top, so readers and Google reach it early */}
+                {post.relatedTreatment?.href === "/treatments/phlebotomy" && (
+                  <p className="-mt-4 rounded-[12px] border border-tan/40 bg-cream/60 px-5 py-4 text-[15px] leading-[24px] text-body-text">
+                    <span className="font-semibold text-forest">{tBlog("relatedTreatment")}: </span>
+                    <Link
+                      href={`/${locale}${post.relatedTreatment.href}`}
+                      className="font-semibold text-forest underline underline-offset-4 hover:text-tan"
+                    >
+                      {post.relatedTreatment.title}
+                    </Link>
+                    <span className="mt-1 block">{post.relatedTreatment.description}</span>
+                  </p>
+                )}
+
                 {/* Article Body Sections */}
                 <div className="flex flex-col gap-10">
                   {postSections.map((sec: any, sIdx: number) => (

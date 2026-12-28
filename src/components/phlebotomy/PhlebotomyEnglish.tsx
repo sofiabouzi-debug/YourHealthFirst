@@ -8,6 +8,7 @@ import type { TreatmentFaq } from "@/data/treatments";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { Icon, type IconName } from "./icons";
+import SampleJourney from "./SampleJourney";
 import AppointmentSteps, { type JourneyStep } from "./AppointmentSteps";
 import { ACCENTS, accentGradient } from "./accents";
 import KitSending from "./KitSending";
@@ -112,6 +113,16 @@ const faqSource: { question: string; answer: string; draft?: string }[] = [
     question: "Do you offer mobile or home blood draws?",
     answer:
       "Yes, on request. Mobile visits are priced separately. Please call us with your postcode and kit details, and we will tell you the availability, notice and cost. Some tests need immediate processing on site and are better done at the clinic.",
+  },
+  {
+    question: "Do you offer phlebotomy, centrifuging and freezing in London?",
+    answer:
+      "Yes. Our phlebotomy service is at 2 Wimpole Street, in the Harley Street medical district. We take the blood, centrifuge it on site when your kit requires it, and freeze the sample if your requisition form asks for it.",
+  },
+  {
+    question: "Can you freeze my blood sample?",
+    answer:
+      "Yes, when your requisition form requires it. We can freeze the sample and keep it at the clinic until it is collected by courier. Tell us when you book, and bring the complete kit and form.",
   },
   {
     question: "Do I need to fast?",
@@ -249,10 +260,10 @@ export default async function PhlebotomyEnglish() {
               </span>
             </div>
             <h1 className="font-display text-[38px] leading-[42px] font-bold tracking-[-1px] text-cream uppercase lg:text-[58px] lg:leading-[64px]">
-              Private Phlebotomy in London
+              Private Phlebotomy &amp; <br className="hidden lg:block" /><span className="text-[#f2c14e]">Centrifugation</span> in London
             </h1>
             <p className="max-w-[640px] font-serif text-[20px] leading-[30px] text-white/75 italic lg:text-[22px] lg:leading-[32px]">
-              Blood draws and sample centrifugation for adults and children, at 2 Wimpole Street in the Harley Street medical district.
+              Blood draws and <strong className="rounded-[6px] bg-[#f2c14e] px-2 py-0.5 font-nav text-[18px] font-semibold tracking-[1px] text-forest uppercase not-italic lg:text-[20px]">centrifugation</strong> for adults and children, at 2 Wimpole Street in the Harley Street medical district.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <a href={EMAIL_HREF} className={primaryBtn}>
@@ -363,6 +374,9 @@ export default async function PhlebotomyEnglish() {
           </div>
         </div>
       </section>
+
+      {/* Phlebotomy, centrifuging and freezing, shown with a 3D sample */}
+      <SampleJourney />
 
       {/* Who it is for */}
       <section className={creamBg}>
@@ -597,6 +611,9 @@ export default async function PhlebotomyEnglish() {
               </span>
               <SectionBars>Mobile visits</SectionBars>
             </div>
+            <h2 className="font-display text-[24px] font-bold leading-[30px] tracking-[-0.5px] text-forest lg:text-[28px] lg:leading-[34px]">
+              Mobile phlebotomy and blood tests in London
+            </h2>
             <p className="text-[16px] leading-[27px] text-body-text">
               {"Can't come to Wimpole Street? We can travel to you. Mobile visits are available on request."}{" "}
               They are priced separately from clinic appointments, so please call us with your postcode and kit details and we will tell you the availability, notice and cost.
