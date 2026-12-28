@@ -12,7 +12,7 @@ const cherry = priceOf("cryopen", /^Cherry angioma/i);
 const verrucae = priceOf("cryopen", /^Viral verrucae/i);
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
   hideName: true,
   priceFrom: "From £25",
   whoImage: { src: "/images/treatments/cryopen/who-panel.jpg", alt: "A slim precise steel instrument with a wisp of cold vapour on ivory silk beside eucalyptus in warm golden light" },
@@ -208,6 +208,10 @@ const cfg: NewPageConfig = {
     {
       question: "Who carries out the treatment?",
       answer: `Our Aesthetic Practitioner & Clinical Director assesses you and carries out your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
+    },
+    {
+      question: "Is there a CryoPen clinic near me in London?",
+      answer: "Yes. If you are searching for CryoPen near me in central London, at YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
     },
   ],
   sofia: {

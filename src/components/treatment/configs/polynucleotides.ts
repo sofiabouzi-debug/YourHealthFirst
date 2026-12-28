@@ -8,7 +8,8 @@ const neck = priceOf("polynucleotides", /^Neck/i);
 const hair = priceOf("polynucleotides", /^Hair/i);
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
+  priceFrom: `From ${eyes}`,
   hideName: true,
   whoImage: { src: "/images/treatments/polynucleotides/who-panel.jpg", alt: "A gold-capped glass vial of clear serum and a fine sterile syringe on ivory silk beside eucalyptus in warm golden light" },
   emailSubject: "Polynucleotides consultation",
@@ -207,6 +208,10 @@ const cfg: NewPageConfig = {
     {
       question: "Who gives the treatment?",
       answer: `Our Aesthetic Practitioner & Clinical Director assesses you and gives your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
+    },
+    {
+      question: "Is there a polynucleotide treatment clinic near me in London?",
+      answer: "Yes. If you are searching for polynucleotides near me in central London, at YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
     },
   ],
   sofia: {

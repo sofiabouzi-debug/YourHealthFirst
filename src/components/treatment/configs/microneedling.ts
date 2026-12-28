@@ -7,7 +7,7 @@ const largeArea = "£250";
 const sizeRows = [{ l: "Small area", p: `From ${session}` }, { l: "Large area", p: `From ${largeArea}` }];
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
   h1Suffix: ", collagen induction therapy in London",
   priceFrom: `From ${session}`,
   whoImage: { src: "/images/treatments/microneedling/who-panel.jpg", alt: "A slim steel microneedling pen and a gold-capped vial of serum on ivory silk beside eucalyptus in warm golden light" },
@@ -185,6 +185,14 @@ const cfg: NewPageConfig = {
     {
       question: "Who carries out the treatment?",
       answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, assesses you and carries out your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
+    },
+    {
+      question: "Is there a microneedling clinic near me in London?",
+      answer: "Yes. If you are searching for microneedling near me in central London, at YourHealthFirst Clinic, 2 Wimpole Street, Marylebone, London W1G 0EB, in the Harley Street medical district of central London. We are a few minutes' walk from Oxford Circus and Bond Street stations, and you can book by email, phone or WhatsApp.",
+    },
+    {
+      question: "Can I see microneedling before and after photos?",
+      answer: "Yes. The before and after photos on this page show results from patients treated with microneedling at YourHealthFirst Clinic in London. Results vary from person to person, and we talk through what to expect at your consultation.",
     },
   ],
   sofia: {
