@@ -133,7 +133,7 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
 
           <div>
             <a
-              href="/about-us"
+              href={`/${locale}/about-us`}
               data-sanity={getSanityAttribute("homePage", "homePage", "heroCtaText")}
               className="inline-flex items-center gap-2.5 sm:gap-3 rounded-[8px] border-[2px] border-[#c9a84c] px-5 py-2.5 sm:px-7 sm:py-3.5 font-display text-[13.5px] sm:text-[15px] font-semibold tracking-[1px] text-[#c9a84c] uppercase transition-all duration-200 hover:bg-[#c9a84c] hover:text-[#4a3826] cursor-pointer"
             >
