@@ -11,7 +11,7 @@ const one = priceOf("photodynamic-therapy", /^1 treatment/i);
 const four = priceOf("photodynamic-therapy", /^4 treatments/i);
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
   hideName: true,
   whoImage: { src: "/images/treatments/photo-aging/who-panel.jpg", alt: "A small amber glass bottle and a dish of pale peel solution on ivory silk, with a soft green and amber glow in warm golden light" },
   emailSubject: "Photodynamic peel consultation",

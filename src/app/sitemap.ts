@@ -3,6 +3,7 @@ import { treatmentDetails } from "@/data/treatments";
 import { getAllBlogPosts } from "@/data/blogs";
 import { routing } from "@/i18n/routing";
 import { comingSoonPaths } from "@/data/comingSoon";
+import { peelHref, peels } from "@/components/treatment/configs/peels";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.yourhealthfirst.uk";
@@ -84,6 +85,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       });
     }
+  }
+
+  // The four chemical peel pages are written in English only
+  for (const peel of peels) {
+    entries.push({ url: `${baseUrl}/en${peelHref(peel)}`, lastModified, changeFrequency: "weekly", priority: 0.7 });
   }
 
   return entries;
