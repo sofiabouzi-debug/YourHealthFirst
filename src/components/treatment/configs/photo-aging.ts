@@ -27,7 +27,7 @@ const cfg: NewPageConfig = {
       { label: "Dark Spots Peel", value: spots },
       { label: "Rosacea Peel", value: rosacea },
       { label: "Blemish Peel", value: blemish },
-      { label: "4 treatments", value: four },
+      { label: "4 treatments, any of the above", value: four },
     ],
   },
   whoForExtra: [
@@ -112,7 +112,7 @@ const cfg: NewPageConfig = {
         accent: 2,
         rows: [
           { l: "1 treatment", p: one },
-          { l: "4 treatments", p: four },
+          { l: "4 treatments, any peel", p: four },
         ],
         note: "Your practitioner advises how many treatments suit your skin.",
       },
@@ -161,7 +161,7 @@ const cfg: NewPageConfig = {
   extraFaqs: [
     {
       question: "How much does a chemical peel cost in London?",
-      answer: `At YourHealthFirst the Anti Wrinkles, Dark Spots, Rosacea and Blemish peels are each ${one} per treatment, and a course of 4 treatments is ${four}. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says the price varies by small, medium or large area. Please confirm the current prices")}`,
+      answer: `At YourHealthFirst the Anti Wrinkles, Dark Spots, Rosacea and Blemish peels are each ${one} per treatment, and a course of 4 treatments, using any of these peels, is ${four}. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says the price varies by small, medium or large area. Please confirm the current prices")}`,
     },
     {
       question: "Where can I have a chemical peel in London?",
