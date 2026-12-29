@@ -375,9 +375,6 @@ export default async function PhlebotomyEnglish() {
         </div>
       </section>
 
-      {/* Phlebotomy, centrifuging and freezing, shown with a 3D sample */}
-      <SampleJourney />
-
       {/* Who it is for */}
       <section className={creamBg}>
         <div className="pointer-events-none absolute -left-[10%] -top-[20%] h-[500px] w-[500px] rounded-full bg-tan/15 blur-[110px]" />
@@ -600,6 +597,9 @@ export default async function PhlebotomyEnglish() {
           </div>
         </div>
       </section>
+
+      {/* Phlebotomy, centrifuging and freezing, shown with a 3D sample */}
+      <SampleJourney />
 
       {/* Mobile visits and prices */}
       <section className="w-full px-5">
