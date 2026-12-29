@@ -36,6 +36,7 @@ const cfg: NewPageConfig = {
     "You have dark spots on the face and neckline, or redness, that you want to treat without a harsh peel.",
     "You have type I or type II acne and want a non-invasive option.",
   ],
+  taglineExtra: "Pigmentation Treatment",
   featureLinks: Object.fromEntries(peels.map((p) => [p.name, peelHref(p)])),
   areas: {
     title: "Chemical peels in London: four peels for four concerns",

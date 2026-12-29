@@ -63,7 +63,7 @@ export const peels: Peel[] = [
     image: "/images/treatments/photo-aging/skinox-dark-spots.jpg",
     price: price(/^Dark Spots Peel/i),
     light: { name: "Green", nm: 530, colour: "#17702f", bright: "#7fe09a", tint: "#edf6ee" },
-    suitedTo: "Dark spots and uneven tone, including sun spots, melasma and marks left after inflammation.",
+    suitedTo: "Pigmentation, dark spots and uneven tone, including sun spots, melasma and marks left after inflammation.",
     howItWorks: ["The Dark Spots Peel is a depigmenting treatment that is activated by light. It is made for hyperpigmentation and dark spots, to help the complexion look clearer, more even and more radiant.", "The light helps carry the active ingredients into the upper layer of the skin, where the pigment cells sit. The ingredients are chosen to slow the enzymes that make melanin, including tyrosinase, and to break up clusters of pigment that are already there."],
     benefits: ["Targets hyperpigmentation and dark spots", "Light activation helps the brightening ingredients go deeper into the skin", "Addresses several kinds of pigmentation: melasma, sun spots and marks left after inflammation", "Works on new pigment production as well as existing patches", "Helps even out skin tone", "Combines light with targeted ingredients in a professional treatment"],
     whoFor: ["You have melasma", "You have sun spots (solar lentigines)", "You have marks left after inflammation or breakouts", "Creams on their own have not done enough", "You have stubborn pigmentation and want light and active ingredients together"],

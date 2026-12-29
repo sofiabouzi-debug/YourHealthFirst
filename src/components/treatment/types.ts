@@ -62,6 +62,8 @@ export type NewPageConfig = {
   video?: { src: string; poster: string; label: string; heading: string; paragraphs: string[]; bullets: string[]; closing?: string };
   /** A button inside each of the existing picture cards, matched by card title, leading to that item's own page */
   featureLinks?: Record<string, string>;
+  /** Words added to the end of the existing subheading under the page title */
+  taglineExtra?: string;
   /** Small price list in the sidebar */
   sidebar: { title: string; rows: { label: string; value: string }[] };
   /** Extra bullet points added under the existing Suitable For list */

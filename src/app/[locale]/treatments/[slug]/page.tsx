@@ -903,7 +903,7 @@ export default async function TreatmentPage({ params }: Props) {
         slug={slug}
         treatment={treatment}
         title={pageTitle}
-        tagline={pageTagline}
+        tagline={newPageConfig.taglineExtra ? [pageTagline, newPageConfig.taglineExtra].filter(Boolean).join(", ") : pageTagline}
         intro={pageIntro}
         body={pageBodyParagraphs}
         benefits={pageBenefits}
