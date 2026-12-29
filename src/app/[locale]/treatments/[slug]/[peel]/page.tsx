@@ -23,8 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!item) return {};
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.yourhealthfirst.uk";
   const url = `${baseUrl}/en/treatments/${PARENT}/${item.slug}`;
-  const title = `${item.name} London | YourHealthFirst Clinic`;
-  const description = `${item.name} in London: Skinox photodynamic peel with ${item.light.name.toLowerCase()} LED light at 2 Wimpole Street. See what is in it and book a consultation.`;
+  const long = `${item.heading} London | YourHealthFirst Clinic`;
+  const title = long.length > 60 ? `${item.heading} London | YourHealthFirst` : long;
+  const description = `${item.heading} in London: Skinox photodynamic peel with ${item.light.name.toLowerCase()} LED light at 2 Wimpole Street. See what is in it and book a consultation.`;
   return {
     title: { absolute: title },
     description,

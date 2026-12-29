@@ -37,6 +37,7 @@ const cfg: NewPageConfig = {
     "You have type I or type II acne and want a non-invasive option.",
   ],
   taglineExtra: "Anti Wrinkle, Hyperpigmentation, Dark Spots, Blemish (Acne)",
+  featureTitles: Object.fromEntries(peels.map((p) => [p.name, p.heading])),
   featureLinks: Object.fromEntries(peels.map((p) => [p.name, peelHref(p)])),
   areas: {
     title: "Chemical peels in London: four peels for four concerns",

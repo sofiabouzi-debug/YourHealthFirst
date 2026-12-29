@@ -710,6 +710,7 @@ export default async function TreatmentPage({ params }: Props) {
       );
 
   const featureLinks = locale === "en" ? getNewPageConfig(slug)?.featureLinks : undefined;
+  const featureTitles = locale === "en" ? getNewPageConfig(slug)?.featureTitles : undefined;
   const featureImagesSection = (
     <>
       {treatment.featureImages && treatment.featureImages.length > 0 && (
@@ -756,7 +757,7 @@ export default async function TreatmentPage({ params }: Props) {
                   </div>
                   <div className={`p-6 ${featureLinks ? "flex flex-1 flex-col" : ""}`}>
                     <h3 className="font-subheading text-[16px] font-semibold leading-[22px] text-forest">
-                      {feature.title}
+                      {featureTitles?.[feature.title] ?? feature.title}
                     </h3>
                     <p className="mt-2 text-[14px] leading-[22px] text-body-text">
                       {feature.description}
@@ -775,9 +776,9 @@ export default async function TreatmentPage({ params }: Props) {
                       <div className="mt-auto pt-5">
                         <Link
                           href={`/${locale}${featureLinks[feature.title]}`}
-                          className="inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-tan px-4 font-nav text-[13px] font-semibold tracking-[0.3px] text-forest uppercase transition-opacity hover:opacity-90"
+                          className="inline-flex min-h-11 py-2 text-center w-full items-center justify-center rounded-[8px] bg-tan px-4 font-nav text-[13px] font-semibold tracking-[0.3px] text-forest uppercase transition-opacity hover:opacity-90"
                         >
-                          View {feature.title}
+                          View {featureTitles?.[feature.title] ?? feature.title}
                         </Link>
                       </div>
                     ) : null}

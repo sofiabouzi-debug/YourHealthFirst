@@ -60,7 +60,7 @@ type Props = {
 
 export default function PeelPage({ peel, description, notSuitable, draft, sanitySettings }: Props) {
   const { light } = peel;
-  const emailHref = `mailto:info@yourhealthfirst.uk?subject=${encodeURIComponent(`${peel.name} enquiry`)}`;
+  const emailHref = `mailto:info@yourhealthfirst.uk?subject=${encodeURIComponent(`${peel.heading} enquiry`)}`;
 
   const facts: { label: string; value: string; icon: IconName }[] = [
     { label: "One treatment", value: peel.price, icon: "target" },
@@ -104,7 +104,7 @@ export default function PeelPage({ peel, description, notSuitable, draft, sanity
               </Link>
             </div>
             <h1 className="font-display text-[38px] leading-[42px] font-bold tracking-[-1px] text-cream uppercase lg:text-[58px] lg:leading-[64px]">
-              {peel.name} in London
+              {peel.heading} in London
             </h1>
             <p className="max-w-[760px] font-serif text-[20px] leading-[30px] text-white/85 italic lg:text-[22px] lg:leading-[32px]">{peel.suitedTo}</p>
             <div className="mt-4 flex flex-wrap gap-3">
@@ -146,7 +146,7 @@ export default function PeelPage({ peel, description, notSuitable, draft, sanity
       <section className="w-full px-5">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 py-[56px] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:py-[72px]">
           <div className="flex flex-col gap-12">
-            <TextBlock title={`About the ${peel.name}`} paragraphs={[description, peel.about]} />
+            <TextBlock title={`About the ${peel.heading}`} paragraphs={[description, peel.about]} />
             <TextBlock
               title="How it works"
               paragraphs={[...peel.howItWorks, "Once the treatment is finished, results can last from 1 to 3 years depending on the indication and your habits."]}
@@ -154,7 +154,7 @@ export default function PeelPage({ peel, description, notSuitable, draft, sanity
           </div>
           <div className="self-start overflow-hidden rounded-[18px] border border-tan/40 bg-white p-4 shadow-md lg:sticky lg:top-[130px]">
             <div className="relative w-full" style={{ aspectRatio: "4/3" }}>
-              <Image src={peel.image} alt={`Skinox kit used for the ${peel.name}`} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" />
+              <Image src={peel.image} alt={`Skinox kit used for the ${peel.heading}`} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" />
             </div>
           </div>
         </div>
@@ -213,14 +213,14 @@ export default function PeelPage({ peel, description, notSuitable, draft, sanity
               .map((p) => (
                 <li key={p.slug} className="flex flex-col overflow-hidden rounded-[18px] border border-tan/40 bg-white shadow-md">
                   <div className="relative w-full" style={{ aspectRatio: "16/10" }}>
-                    <Image src={p.image} alt={`Skinox kit used for the ${p.name}`} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-contain" />
+                    <Image src={p.image} alt={`Skinox kit used for the ${p.heading}`} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-contain" />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-subheading text-[17px] leading-[23px] font-semibold text-forest">{p.name}</h3>
+                    <h3 className="font-subheading text-[17px] leading-[23px] font-semibold text-forest">{p.heading}</h3>
                     <p className="mt-2 text-[14px] leading-[22px] text-body-text">{p.suitedTo}</p>
                     <div className="mt-auto pt-5">
-                      <Link href={peelHref(p)} className="inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-tan px-4 font-nav text-[13px] font-semibold tracking-[0.3px] text-forest uppercase transition-opacity hover:opacity-90">
-                        View {p.name}
+                      <Link href={peelHref(p)} className="inline-flex min-h-11 w-full items-center justify-center py-2 text-center rounded-[8px] bg-tan px-4 font-nav text-[13px] font-semibold tracking-[0.3px] text-forest uppercase transition-opacity hover:opacity-90">
+                        View {p.heading}
                       </Link>
                     </div>
                   </div>

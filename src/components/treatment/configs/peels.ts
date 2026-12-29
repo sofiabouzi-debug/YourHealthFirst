@@ -8,6 +8,8 @@ export type Peel = {
   slug: string;
   /** Same as the picture card title on the Chemical Peels page */
   name: string;
+  /** The heading shown on the site, with the search words for the concern */
+  heading: string;
   image: string;
   price: string;
   light: { name: string; nm: number; colour: string; bright: string; tint: string };
@@ -33,6 +35,7 @@ export const peels: Peel[] = [
   {
     slug: "anti-wrinkles-peel",
     name: "Anti Wrinkles Peel",
+    heading: "Anti Wrinkle Peel",
     image: "/images/treatments/photo-aging/skinox-wrinkles.jpg",
     price: price(/^Anti Wrinkles Peel/i),
     light: { name: "Red", nm: 630, colour: "#b4121f", bright: "#ff7a7a", tint: "#fbeeed" },
@@ -48,6 +51,7 @@ export const peels: Peel[] = [
   {
     slug: "blemish-peel",
     name: "Blemish Peel",
+    heading: "Blemish (Acne) Peel",
     image: "/images/treatments/photo-aging/skinox-blemish.jpg",
     price: price(/^Blemish Peel/i),
     light: { name: "Blue", nm: 410, colour: "#17489c", bright: "#8cc2ff", tint: "#edf2fb" },
@@ -63,6 +67,7 @@ export const peels: Peel[] = [
   {
     slug: "dark-spots-peel",
     name: "Dark Spots Peel",
+    heading: "Hyperpigmentation & Dark Spot Peel",
     image: "/images/treatments/photo-aging/skinox-dark-spots.jpg",
     price: price(/^Dark Spots Peel/i),
     light: { name: "Green", nm: 530, colour: "#17702f", bright: "#7fe09a", tint: "#edf6ee" },
@@ -79,6 +84,7 @@ export const peels: Peel[] = [
   {
     slug: "rosacea-peel",
     name: "Rosacea Peel",
+    heading: "Rosacea Peel",
     image: "/images/treatments/photo-aging/skinox-redness.jpg",
     price: price(/^Rosacea Peel/i),
     light: { name: "Yellow", nm: 590, colour: "#8a5d00", bright: "#ffd24d", tint: "#fcf4e2" },
