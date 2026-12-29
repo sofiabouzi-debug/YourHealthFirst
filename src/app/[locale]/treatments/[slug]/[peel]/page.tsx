@@ -14,9 +14,8 @@ type Props = { params: Promise<{ locale: string; slug: string; peel: string }> }
 const PARENT = "photo-aging";
 const find = (slug: string, peel: string) => (slug === PARENT ? peels.find((p) => p.slug === peel) : undefined);
 
-export function generateStaticParams() {
-  return peels.map((p) => ({ slug: PARENT, peel: p.slug }));
-}
+// Rendered on each visit, like the other treatment pages: the header cannot be built ahead of time
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, peel } = await params;
