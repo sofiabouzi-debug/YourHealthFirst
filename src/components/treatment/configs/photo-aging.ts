@@ -1,6 +1,7 @@
 import type { NewPageConfig } from "../types";
 import { registerNewPage } from "../registry";
 import { consultationLine, draftNote, priceOf } from "./util";
+import { peelHref, peels } from "./peels";
 
 const wrinkles = priceOf("photodynamic-therapy", /^Anti Wrinkles Peel/i);
 const spots = priceOf("photodynamic-therapy", /^Dark Spots Peel/i);
@@ -10,13 +11,14 @@ const one = priceOf("photodynamic-therapy", /^1 treatment/i);
 const four = priceOf("photodynamic-therapy", /^4 treatments/i);
 
 const cfg: NewPageConfig = {
-  status: "draft",
+  status: "live",
+  hideName: true,
   whoImage: { src: "/images/treatments/photo-aging/who-panel.jpg", alt: "A small amber glass bottle and a dish of pale peel solution on ivory silk, with a soft green and amber glow in warm golden light" },
   emailSubject: "Photodynamic peel consultation",
   facts: [
     { label: "Results", value: "Results last from 1 to 3 years depending on indication and patient habits", icon: "calendar" },
     { label: "Starting from", value: `${one} for one treatment`, sub: `Course of 4 treatments ${four}`, icon: "target" },
-    { label: "Appointment", value: "4 simple phases, about 45 minutes", sub: "Avoid the sun for 48 hours afterwards", icon: "clock" },
+    { label: "Appointment", value: "About 45 minutes", sub: "Avoid the sun for 48 hours afterwards", icon: "clock" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
   sidebar: {
@@ -26,7 +28,7 @@ const cfg: NewPageConfig = {
       { label: "Dark Spots Peel", value: spots },
       { label: "Rosacea Peel", value: rosacea },
       { label: "Blemish Peel", value: blemish },
-      { label: "4 treatments", value: four },
+      { label: "4 treatments, any of the above", value: four },
     ],
   },
   whoForExtra: [
@@ -34,6 +36,9 @@ const cfg: NewPageConfig = {
     "You have dark spots on the face and neckline, or redness, that you want to treat without a harsh peel.",
     "You have type I or type II acne and want a non-invasive option.",
   ],
+  taglineExtra: "Anti Wrinkle, Hyperpigmentation, Dark Spots, Blemish (Acne)",
+  featureTitles: Object.fromEntries(peels.map((p) => [p.name, p.heading])),
+  featureLinks: Object.fromEntries(peels.map((p) => [p.name, peelHref(p)])),
   areas: {
     title: "Chemical peels in London: four peels for four concerns",
     intro:
@@ -81,7 +86,7 @@ const cfg: NewPageConfig = {
   },
   moments: {
     title: "What to expect from a photodynamic peel",
-    intro: "The complete treatment has 4 simple phases and takes about 45 minutes. This is how it usually goes.",
+    intro: "The complete treatment takes about 45 minutes. This is how it usually goes.",
     items: [
       { when: "Your consultation", icon: "clipboard", text: "Your practitioner assesses your skin and recommends the peel for your concern, and tells you whether it is suitable." },
       { when: "The treatment", icon: "target", text: "The photosensitive peel is applied, then activated with the matching colour of light from the Fotoage LED mask." },
@@ -111,9 +116,9 @@ const cfg: NewPageConfig = {
         accent: 2,
         rows: [
           { l: "1 treatment", p: one },
-          { l: "4 treatments", p: four },
+          { l: "4 treatments, any peel", p: four },
         ],
-        note: "Sofia advises how many treatments suit your skin.",
+        note: "Your practitioner advises how many treatments suit your skin.",
       },
     ],
     footnote: "Combining peels or treating several areas is agreed with your practitioner.",
@@ -129,7 +134,7 @@ const cfg: NewPageConfig = {
         lead: true,
         rows: [
           { k: "What it is", v: "A photosensitive medical peel, with a different peel for wrinkles, blemishes, dark spots and redness." },
-          { k: "Duration", v: "4 simple phases, about 45 minutes." },
+          { k: "Duration", v: "About 45 minutes." },
           { k: "Price", v: `${one} for one treatment, ${four} for 4` },
         ],
       },
@@ -146,7 +151,7 @@ const cfg: NewPageConfig = {
   },
   steps: {
     title: "How the photodynamic peel works in London",
-    note: "Four simple phases, about 45 minutes",
+    note: "About 45 minutes",
     items: [
       { icon: "consult", title: "Book", text: "Email us (preferred), or call or WhatsApp. Tell us what you would like to improve." },
       { icon: "assess", title: "Consultation", text: "Your practitioner assesses your skin and chooses the peel for your concern." },
@@ -156,11 +161,15 @@ const cfg: NewPageConfig = {
       { icon: "results", title: "Results", text: "Results can last from 1 to 3 years, depending on the indication and your habits." },
     ],
   },
-  approach: "A personalised approach. Sofia chooses the peel for your concern, and treatment is only recommended if it is suitable for you.",
+  approach: "A personalised approach. Your practitioner chooses the peel for your concern, and treatment is only recommended if it is suitable for you.",
+  // The answer saved in the content editor still mentions four phases; Sofia says that is wrong
+  faqAnswerOverrides: {
+    "What is the treatment procedure of Fotoage and Skinox?": "The complete treatment lasts about 45 minutes.",
+  },
   extraFaqs: [
     {
       question: "How much does a chemical peel cost in London?",
-      answer: `At YourHealthFirst the Anti Wrinkles, Dark Spots, Rosacea and Blemish peels are each ${one} per treatment, and a course of 4 treatments is ${four}. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says the price varies by small, medium or large area. Please confirm the current prices")}`,
+      answer: `At YourHealthFirst the Anti Wrinkles, Dark Spots, Rosacea and Blemish peels are each ${one} per treatment, and a course of 4 treatments, using any of these peels, is ${four}. The consultation is ${consultationLine()}. See the price table on this page or our full price list.${draftNote("the live page says the price varies by small, medium or large area. Please confirm the current prices")}`,
     },
     {
       question: "Where can I have a chemical peel in London?",
@@ -180,7 +189,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "How many treatments do I need?",
-      answer: "Sofia agrees this with you at your consultation. A course of 4 treatments is available on our price list, and results can last from 1 to 3 years after treatment.",
+      answer: "Your practitioner agrees this with you at your consultation. A course of 4 treatments is available on our price list, and results can last from 1 to 3 years after treatment.",
     },
     {
       question: "Can I have the peel with other treatments?",
@@ -188,7 +197,7 @@ const cfg: NewPageConfig = {
     },
     {
       question: "Who carries out the treatment?",
-      answer: `Sofia Bouzian, Aesthetic Practitioner & Clinical Director, assesses you and carries out your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
+      answer: `Our Aesthetic Practitioner & Clinical Director assesses you and carries out your treatment at YourHealthFirst Clinic.${draftNote("please confirm how you want your title written")}`,
     },
   ],
   sofia: {
