@@ -1,6 +1,7 @@
 import type { NewPageConfig } from "../types";
 import { registerNewPage } from "../registry";
 import { consultationLine, draftNote, priceOf } from "./util";
+import { peelHref, peels } from "./peels";
 
 const wrinkles = priceOf("photodynamic-therapy", /^Anti Wrinkles Peel/i);
 const spots = priceOf("photodynamic-therapy", /^Dark Spots Peel/i);
@@ -35,6 +36,7 @@ const cfg: NewPageConfig = {
     "You have dark spots on the face and neckline, or redness, that you want to treat without a harsh peel.",
     "You have type I or type II acne and want a non-invasive option.",
   ],
+  featureLinks: Object.fromEntries(peels.map((p) => [p.name, peelHref(p)])),
   areas: {
     title: "Chemical peels in London: four peels for four concerns",
     intro:

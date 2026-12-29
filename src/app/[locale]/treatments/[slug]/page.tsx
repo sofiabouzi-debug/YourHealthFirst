@@ -709,6 +709,7 @@ export default async function TreatmentPage({ params }: Props) {
         </section>
       );
 
+  const featureLinks = locale === "en" ? getNewPageConfig(slug)?.featureLinks : undefined;
   const featureImagesSection = (
     <>
       {treatment.featureImages && treatment.featureImages.length > 0 && (
@@ -739,7 +740,7 @@ export default async function TreatmentPage({ params }: Props) {
                 return (
                 <div
                   key={feature.title}
-                  className={`overflow-hidden rounded-[12px] border border-black/8 shadow-sm ${cardCls}`}
+                  className={`overflow-hidden rounded-[12px] border border-black/8 shadow-sm ${featureLinks ? "flex flex-col" : ""} ${cardCls}`}
                 >
                   <div
                     className={`relative w-full ${treatment.featureImagesContain ? "bg-white" : ""} ${imgCls}`}
@@ -753,7 +754,7 @@ export default async function TreatmentPage({ params }: Props) {
                       className={treatment.featureImagesContain ? "object-contain" : "object-cover"}
                     />
                   </div>
-                  <div className="p-6">
+                  <div className={`p-6 ${featureLinks ? "flex flex-1 flex-col" : ""}`}>
                     <h3 className="font-subheading text-[16px] font-semibold leading-[22px] text-forest">
                       {feature.title}
                     </h3>
@@ -769,6 +770,16 @@ export default async function TreatmentPage({ params }: Props) {
                           </li>
                         ))}
                       </ul>
+                    ) : null}
+                    {featureLinks?.[feature.title] ? (
+                      <div className="mt-auto pt-5">
+                        <Link
+                          href={`/${locale}${featureLinks[feature.title]}`}
+                          className="inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-tan px-4 font-nav text-[13px] font-semibold tracking-[0.3px] text-forest uppercase transition-opacity hover:opacity-90"
+                        >
+                          View {feature.title}
+                        </Link>
+                      </div>
                     ) : null}
                   </div>
                 </div>
