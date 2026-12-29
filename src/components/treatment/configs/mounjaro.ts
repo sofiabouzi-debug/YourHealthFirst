@@ -37,10 +37,6 @@ const cfg: NewPageConfig = {
     "You want to talk through whether Mounjaro is right for you.",
   ],
   whoInColumn: true,
-  gallery: {
-    heading: "Mounjaro before and after in London",
-    note: "Individual results vary, and these photos are not a guarantee of the weight an individual patient will lose.",
-  },
   prices: {
     title: "Mounjaro — price list in London",
     intro:
