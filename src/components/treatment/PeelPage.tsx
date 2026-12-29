@@ -142,6 +142,11 @@ export default function PeelPage({ peel, description, notSuitable, draft, sanity
           <div>
             <SectionBars>About the {peel.name}</SectionBars>
             <p className="mt-5 text-[17px] leading-[29px] text-body-text">{description}</p>
+            {peel.howItWorks.map((para) => (
+              <p key={para} className="mt-4 text-[17px] leading-[29px] text-body-text">
+                {para}
+              </p>
+            ))}
             <p className="mt-4 text-[17px] leading-[29px] text-body-text">
               Once the treatment is finished, results can last from 1 to 3 years depending on the indication and your habits.
             </p>
@@ -155,6 +160,29 @@ export default function PeelPage({ peel, description, notSuitable, draft, sanity
       </section>
 
       <section className={creamBg}>
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 py-[56px] lg:grid-cols-2 lg:py-[72px]">
+          {[
+            { title: "Key benefits", items: peel.benefits },
+            { title: "Who is it for", items: peel.whoFor },
+          ].map((box) => (
+            <div key={box.title} className="flex flex-col rounded-[18px] border border-tan/40 bg-white p-6 shadow-md lg:p-8">
+              <SectionBars>{box.title}</SectionBars>
+              <ul className="mt-6 divide-y divide-tan/30">
+                {box.items.map((item) => (
+                  <li key={item} className="flex items-start gap-3 py-3.5 text-[16px] leading-[25px] text-body-text">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full" style={{ background: accentGradient(GOLD), color: GOLD.ink }}>
+                      <Icon name="check" className="h-3.5 w-3.5" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="w-full px-5">
         <div className="mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
           <SectionBars>How your session goes</SectionBars>
           <p className="mt-4 max-w-[760px] text-[16px] leading-[26px] text-body-text">What goes on your skin at each step, and for how long.</p>
@@ -183,13 +211,13 @@ export default function PeelPage({ peel, description, notSuitable, draft, sanity
         </div>
       </section>
 
-      <section className="w-full px-5">
+      <section className={creamBg}>
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 py-[56px] lg:grid-cols-2 lg:py-[72px]">
           {[
             {
               title: "After your peel",
               icon: "drop" as const,
-              items: ["It is advisable not to expose yourself to the sun for 48 hours after treatment.", "Your practitioner advises how many treatments suit your skin."],
+              items: ["It is advisable not to expose yourself to the sun for 48 hours after treatment.", "Your practitioner advises how many treatments suit your skin.", `Home care in the Skinox range for this peel: ${peel.homeCare} Ask your practitioner what suits you.`],
             },
             {
               title: "Who should not have it",
@@ -212,7 +240,7 @@ export default function PeelPage({ peel, description, notSuitable, draft, sanity
         </div>
       </section>
 
-      <section className={creamBg}>
+      <section className="w-full px-5">
         <div className="mx-auto max-w-[1400px] py-[56px] lg:py-[72px]">
           <SectionBars>Our other peels</SectionBars>
           <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
