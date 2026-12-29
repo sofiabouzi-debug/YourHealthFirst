@@ -3995,7 +3995,7 @@ export const treatmentDetails: TreatmentDetail[] = [
       },
     ],
     body: [
-      "The complete treatment consists of 4 simple phases and lasts about 45 minutes. Photodynamic therapy can be combined with other treatments including mesotherapy, fillers, anti-wrinkle treatment, microneedling, laser and carboxytherapy, among others.",
+      "The complete treatment lasts about 45 minutes. Photodynamic therapy can be combined with other treatments including mesotherapy, fillers, anti-wrinkle treatment, microneedling, laser and carboxytherapy, among others.",
       "Once the treatment is finished, results can last from 1 to 3 years depending on the indication and the habits of the patient. It is advisable not to expose yourself to the sun during the 48 hours after treatment.",
     ],
     contraindications: {
@@ -4054,7 +4054,7 @@ export const treatmentDetails: TreatmentDetail[] = [
       },
       {
         question: "What is the treatment procedure of Fotoage and Skinox?",
-        answer: "The complete treatment consists of 4 simple phases and lasts about 45 minutes.",
+        answer: "The complete treatment lasts about 45 minutes.",
       },
     ],
   },

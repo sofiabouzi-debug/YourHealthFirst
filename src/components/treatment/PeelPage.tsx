@@ -21,8 +21,6 @@ const ghostBtn =
 const goldBand = "bg-[linear-gradient(90deg,#7a6248_0%,#b49b7d_50%,#7a6248_100%)]";
 const creamBg = "relative w-full overflow-hidden bg-[linear-gradient(135deg,#faf4ea_0%,#f0e0c8_100%)] px-5";
 
-/** Gold from the site palette */
-const GOLD = ACCENTS[1];
 
 function SectionBars({ children, light }: { children: ReactNode; light?: boolean }) {
   return (
@@ -65,7 +63,7 @@ export default function PeelPage({ peel, description, notSuitable, draft, sanity
   const facts: { label: string; value: string; icon: IconName }[] = [
     { label: "One treatment", value: peel.price, icon: "target" },
     { label: "4 treatments, any peel", value: coursePrice, icon: "layers" },
-    { label: "Appointment", value: "4 simple phases, about 45 minutes", icon: "clock" },
+    { label: "Appointment", value: "About 45 minutes", icon: "clock" },
     { label: "Light colour", value: `${light.name}, ${light.nm}nm`, icon: "sparkle" },
   ];
 
@@ -128,9 +126,9 @@ export default function PeelPage({ peel, description, notSuitable, draft, sanity
       <section className="relative z-10 w-full px-5">
         <div className="mx-auto -mt-[60px] max-w-[1400px]">
           <dl className="grid grid-cols-1 overflow-hidden rounded-[20px] border border-tan/30 bg-white shadow-xl sm:grid-cols-2 lg:grid-cols-4">
-            {facts.map((f) => (
+            {facts.map((f, i) => (
               <div key={f.label} className="flex items-start gap-4 border-b border-tan/20 p-6 lg:border-b-0 lg:border-r lg:last:border-r-0">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(GOLD), color: GOLD.ink }}>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: accentGradient(ACCENTS[i]), color: ACCENTS[i].ink }}>
                   <Icon name={f.icon} className="h-5 w-5" />
                 </span>
                 <div>

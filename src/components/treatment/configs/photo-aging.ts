@@ -18,7 +18,7 @@ const cfg: NewPageConfig = {
   facts: [
     { label: "Results", value: "Results last from 1 to 3 years depending on indication and patient habits", icon: "calendar" },
     { label: "Starting from", value: `${one} for one treatment`, sub: `Course of 4 treatments ${four}`, icon: "target" },
-    { label: "Appointment", value: "4 simple phases, about 45 minutes", sub: "Avoid the sun for 48 hours afterwards", icon: "clock" },
+    { label: "Appointment", value: "About 45 minutes", sub: "Avoid the sun for 48 hours afterwards", icon: "clock" },
     { label: "Location", value: "2 Wimpole Street, London W1G 0EB", icon: "pin" },
   ],
   sidebar: {
@@ -86,7 +86,7 @@ const cfg: NewPageConfig = {
   },
   moments: {
     title: "What to expect from a photodynamic peel",
-    intro: "The complete treatment has 4 simple phases and takes about 45 minutes. This is how it usually goes.",
+    intro: "The complete treatment takes about 45 minutes. This is how it usually goes.",
     items: [
       { when: "Your consultation", icon: "clipboard", text: "Your practitioner assesses your skin and recommends the peel for your concern, and tells you whether it is suitable." },
       { when: "The treatment", icon: "target", text: "The photosensitive peel is applied, then activated with the matching colour of light from the Fotoage LED mask." },
@@ -134,7 +134,7 @@ const cfg: NewPageConfig = {
         lead: true,
         rows: [
           { k: "What it is", v: "A photosensitive medical peel, with a different peel for wrinkles, blemishes, dark spots and redness." },
-          { k: "Duration", v: "4 simple phases, about 45 minutes." },
+          { k: "Duration", v: "About 45 minutes." },
           { k: "Price", v: `${one} for one treatment, ${four} for 4` },
         ],
       },
@@ -151,7 +151,7 @@ const cfg: NewPageConfig = {
   },
   steps: {
     title: "How the photodynamic peel works in London",
-    note: "Four simple phases, about 45 minutes",
+    note: "About 45 minutes",
     items: [
       { icon: "consult", title: "Book", text: "Email us (preferred), or call or WhatsApp. Tell us what you would like to improve." },
       { icon: "assess", title: "Consultation", text: "Your practitioner assesses your skin and chooses the peel for your concern." },
@@ -162,6 +162,10 @@ const cfg: NewPageConfig = {
     ],
   },
   approach: "A personalised approach. Your practitioner chooses the peel for your concern, and treatment is only recommended if it is suitable for you.",
+  // The answer saved in the content editor still mentions four phases; Sofia says that is wrong
+  faqAnswerOverrides: {
+    "What is the treatment procedure of Fotoage and Skinox?": "The complete treatment lasts about 45 minutes.",
+  },
   extraFaqs: [
     {
       question: "How much does a chemical peel cost in London?",
